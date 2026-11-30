@@ -1,6 +1,6 @@
 # UX Patterns
 
-Read this before building loading states, interactions, notices or flows.
+Read this before building loading states, interactions, notices, or flows.
 
 ## Loaders
 Use only these:
@@ -23,10 +23,10 @@ Banned: looping arrow indicators, and any thin bar or line along the top edge of
 3. Send an idempotency key so the server rejects duplicates.
 4. If the server refuses, roll back the UI, preserve the user's input, and show a clear message.
 
-Payments, deletions and other irreversible actions wait for the server before updating the UI.
+Payments, deletions, and other irreversible actions wait for the server before updating the UI.
 
 ## Interaction States
-Every interactive element has distinct hover, active/pressed, focus-visible, disabled and loading states, as defined in `components.md`.
+Every interactive element has distinct hover, active/pressed, focus-visible, disabled, and loading states, as defined in `components.md`.
 
 ## No Dead Zones
 - Anything that looks interactive is interactive, across its whole visible area.
@@ -43,7 +43,7 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 
 ## Dragging and Gestures
 - While something is being dragged, turn off text selection and make the rest of the page `inert`, so selection and hover effects don't happen at the same time.
-- Every drag, swipe, pinch or path-based action also works with a click or tap control and with the keyboard, unless the gesture is the point of the feature (such as drawing).
+- Every drag, swipe, pinch, or path-based action also works with a click or tap control and with the keyboard, unless the gesture is the point of the feature (such as drawing).
 
 ## Keyboard Shortcuts
 - Shortcuts work on non-QWERTY keyboard layouts.
@@ -54,6 +54,21 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 - Animate movement and scaling with CSS `transform`, and fades with `opacity`. Simple color transitions are allowed. JavaScript is only a helper, never the main source of an animation.
 - Animate only when it clarifies cause and effect (such as interaction states and items entering or leaving) or adds deliberate, occasional delight. Never animate just to decorate.
 - Choose easing for what is changing: ease-out for things entering or responding to input, ease-in for things leaving, and a gentler curve for large movements.
+
+### Animate Every Change (IMPORTANT)
+- Anything that changes state or content because of a user action animates. Examples:
+  - A checkbox animates its check, and a switch slides its knob.
+  - The theme toggle fades the colors smoothly from one theme to the other.
+  - Tabs, mode switches, and filters that change the content on the page crossfade or slide between the old and new content, instead of swapping instantly.
+  - Accordions, menus, dropdowns, and panels open and close with motion.
+  - Route changes use the View Transitions API where supported.
+- The exceptions are the text the user types and live data the user didn't trigger.
+- Durations: about 150 to 250 ms for small controls (checkboxes, switches, and buttons), and 200 to 350 ms for panels and content swaps.
+- With reduced motion on, use a quick fade or an instant change instead.
+
+### Same Animation Both Ways
+- Anything that opens and closes, or turns on and off, uses the same type of animation at the same speed in both directions: a fade in closes with a fade out, and a slide in closes with a slide out.
+- The animations don't need to be identical. Easing may mirror (ease-out when opening and ease-in when closing).
 - Start motion from where it physically comes from: set `transform-origin` so a menu grows from its button and a tooltip from its anchor.
 - Never use `transition: all`. List only the properties being animated (usually `opacity` and `transform`).
 - To animate SVG, put the parts in a `<g>` wrapper, animate the wrapper, and set `transform-box: fill-box` and `transform-origin: center` (this avoids a Safari bug).
@@ -71,7 +86,7 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 - Flexible input formats (see `forms-and-data.md`).
 
 ## Allowed Notices
-Nothing appears on page load except these state-triggered notices:
+Nothing appears on page load except these state-triggered notices and the one-time feature introductions below:
 
 | Notice | Trigger | Form |
 |---|---|---|
@@ -79,7 +94,26 @@ Nothing appears on page load except these state-triggered notices:
 | Email verification reminder | Signed in with an unverified email | Inline non-modal banner |
 | Offline message | Connection lost | Inline non-modal banner |
 | Idle warning | 2 minutes before idle logout | Modal (it needs a response) |
+| Trial ending | The last 3 days of a free trial | Inline non-blocking banner |
+| Payment problem | A failed charge on a subscription | Inline non-blocking banner |
 
+### One-Time Feature Introductions
+- A short introduction may appear the first time a user opens a new section: a page of a website or web app, or a tab in an app, that they have never opened before.
+- Use these rarely. A tutorial flow is usually better. Save introductions for features that work differently from the rest of the application.
+- It appears only once. Remember that the user has seen it: on their account when they're signed in (so it doesn't return on another device), in the browser for signed-out web users, and in the app's local settings in desktop and mobile apps.
+- It animates in cleanly after the page has settled, and only one shows at a time.
+- It closes with a close button, Escape, and a click outside.
+
+### Popups After Page Load
+- Newsletter, discount, and permission popups never appear on page load.
+- They may appear after the page has loaded, as long as they are non-invasive:
+  - They animate in cleanly (such as a fade or an eased slide), with no layout shift. Never a sudden popup with no animation.
+  - They never block the content or task the user is working on, and never interrupt typing. Discount prompts are the one exception: they may block the content (such as a modal), as long as they animate in cleanly and close easily.
+  - They close easily (a close button and Escape), and don't return after being closed.
+  - They follow the dark pattern bans below, including no confirmshaming.
+- Ask for browser permissions (such as notifications or location) only after the user has had a reason to want them, never on page load.
+
+### Rules for Every Notice
 - No notice ever covers a focused input.
 - No notice is a thin strip along the top edge of the page.
 - The PWA install option, when a PWA exists, sits in a menu and never appears as a prompt.
@@ -88,8 +122,8 @@ Nothing appears on page load except these state-triggered notices:
 Never use:
 - Pre-checked opt-in boxes.
 - Confirmshaming (such as "No thanks, I don't like saving money").
-- Hidden or hard-to-find cancel, unsubscribe or account deletion options.
-- Fake urgency, countdowns or scarcity.
+- Hidden or hard-to-find cancel, unsubscribe, or account deletion options.
+- Fake urgency, countdowns, or scarcity.
 - Visually weaker "reject" or "decline" buttons.
 - Trick questions and double negatives.
 - Items or add-ons sneaked into a cart.
@@ -97,11 +131,11 @@ Never use:
 
 ## Harmful or Unnecessary UX
 Never use:
-- Popups, newsletter modals or permission prompts on page load.
-- Auto-playing media with sound. Only muted, non-essential loops may play automatically, and any motion that plays automatically for more than 5 seconds next to other content has a pause, stop or hide control.
+- Popups, newsletter modals, or permission prompts on page load (after the page has loaded, see Popups After Page Load).
+- Auto-playing media with sound. Only muted, non-essential loops may play automatically, and any motion that plays automatically for more than 5 seconds next to other content has a pause, stop, or hide control.
 - Forced account creation just to browse.
 - Disabled paste in any field, including passwords.
-- Scroll-jacking.
+- Scroll-jacking. Smooth scrolling on landing pages is allowed under the rules in `layout-patterns.md`.
 - Infinite scroll that makes the footer unreachable.
 - Product tours that start on their own. A guided tour is allowed only when the user starts it, and it must be keyboard accessible and close with Escape.
 
@@ -114,5 +148,5 @@ Never use:
 - Handle failed requests and API timeouts cleanly on both frontend and backend.
 - Retry only safe requests, with increasing delays and at most three attempts. Then show a clear message with a manual retry option.
 - Leave no fixable console errors behind.
-- Prevent memory leaks: clean up event listeners, timers, observers and pending requests when a component or page closes.
+- Prevent memory leaks: clean up event listeners, timers, observers, and pending requests when a component or page closes.
 - Cache repeat requests and handle them cleanly. Write efficient scripts and bundles, and optimize database queries.

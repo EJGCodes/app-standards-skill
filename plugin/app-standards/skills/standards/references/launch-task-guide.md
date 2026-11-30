@@ -20,7 +20,7 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 - **What:** Add the production API keys and secrets to the host's environment settings.
 - **Why:** Secrets never live in the code, so the deployed site cannot reach Supabase, payments or email without them.
 - **How:** In the host's project settings, add each variable listed in the project's `.env.example` with its production value. Redeploy afterward.
-- **Done when:** The deployed site signs in, saves data and sends email without errors.
+- **Done when:** The deployed site signs in, saves data, and sends email without errors.
 
 ## Email
 
@@ -35,7 +35,7 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 ### Create sign-in provider apps
 - **What:** Register the app with each sign-in provider and add the credentials to Supabase.
 - **Why:** Provider buttons do not work until each provider knows the app's address.
-- **How:** Create an OAuth client in Google Cloud, Apple Developer, Microsoft Entra, GitHub or Discord as applicable. Use the callback URL that Supabase shows in its authentication provider settings, then paste the client ID and secret into Supabase.
+- **How:** Create an OAuth client in Google Cloud, Apple Developer, Microsoft Entra, GitHub, or Discord as applicable. Use the callback URL that Supabase shows in its authentication provider settings, then paste the client ID and secret into Supabase.
 - **Done when:** Each provider button signs a test user in on the production domain.
 
 ### Set up an SMS provider
@@ -58,6 +58,12 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 - **How:** In the payment provider's dashboard, activate the account, copy the live keys into the host's environment settings, and add a webhook endpoint pointing to the production webhook URL. Copy its signing secret into the environment settings too.
 - **Done when:** A real low-value purchase completes, appears in the app, and can be refunded.
 
+### Confirm trial and renewal emails
+- **What:** Check that trial reminders, renewal notices, price change notices, and receipts send from the live account.
+- **Why:** These emails are legally required for trials and renewing plans, and a missing one can mean an unexpected charge.
+- **How:** Start a trial with a real card on a short test plan, or use the payment provider's test tools on the live configuration, and confirm each email arrives with the price, date and cancel link.
+- **Done when:** Every reminder and notice arrives on time with correct details and a working cancel link.
+
 ## Search and Sharing
 
 ### Submit the sitemap
@@ -68,12 +74,12 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 
 ### Check real-world performance
 - **What:** Run PageSpeed Insights on the deployed public pages, then watch the Core Web Vitals report.
-- **Why:** Local tests cannot measure real networks, devices or hosting.
+- **Why:** Local tests cannot measure real networks, devices, or hosting.
 - **How:** Enter each main public URL at pagespeed.web.dev and check the mobile and desktop scores. After a few weeks of traffic, open the Core Web Vitals report in Search Console.
 - **Done when:** Mobile and desktop scores are 90+ and the Core Web Vitals report shows good URLs.
 
 ### Check link previews
-- **What:** Confirm shared links show the right title, description and image.
+- **What:** Confirm shared links show the right title, description, and image.
 - **Why:** Social apps cache previews, so a wrong first preview can stick.
 - **How:** Paste key URLs into the Facebook Sharing Debugger and LinkedIn Post Inspector, and refresh their cache if needed.
 - **Done when:** Each preview shows the correct image and text.
@@ -101,7 +107,7 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 ### Complete humans.txt
 - **What:** Fill in the TEAM and THANKS sections of `/humans.txt`.
 - **Why:** It credits the people behind the site.
-- **How:** Edit the file and add the names, roles and links each person agrees to share.
+- **How:** Edit the file and add the names, roles, and links each person agrees to share.
 - **Done when:** No placeholders remain in the file.
 
 ### Publish security.txt
@@ -113,15 +119,15 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 ## Testing
 
 ### Test on real devices and browsers
-- **What:** Use the main flows on real phones, tablets and computers.
-- **Why:** Emulators miss touch, keyboard and rendering differences.
+- **What:** Use the main flows on real phones, tablets, and computers.
+- **Why:** Emulators miss touch, keyboard, and rendering differences.
 - **How:** Test on at least one iPhone, one Android phone, and Windows and macOS computers, or use a service such as BrowserStack.
 - **Done when:** Every main flow works on each device and browser in the support list.
 
 ### Test with screen readers
-- **What:** Complete the main flows with VoiceOver, NVDA, JAWS and TalkBack.
+- **What:** Complete the main flows with VoiceOver, NVDA, JAWS, and TalkBack.
 - **Why:** Automated tools catch only part of what blocks screen reader users.
-- **How:** Turn on each screen reader and complete sign-up, the main task and checkout (if any) without looking at the screen.
+- **How:** Turn on each screen reader and complete sign-up, the main task, and checkout (if any) without looking at the screen.
 - **Done when:** Every flow can be completed and every control is announced with a clear name.
 
 ## Optional

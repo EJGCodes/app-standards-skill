@@ -1,12 +1,12 @@
 # Security
 
-Read this before building any backend, authentication, session or data storage.
+Read this before building any backend, authentication, session, or data storage.
 
 ## Default Backend: Supabase
 Use Supabase (Postgres) in most cases, unless the user specifies otherwise or the project requires something else.
 - Enable row-level security on every table in an exposed schema, with policies that limit each user to their own rows (using `auth.uid()`).
 - Give the `anon` role no access to any user data. Logged-out visitors have no access to any data that would normally require an account.
-- Use Supabase Auth for sign-up, sign-in and sessions (account rules in `accounts-and-onboarding.md`).
+- Use Supabase Auth for sign-up, sign-in, and sessions (account rules in `accounts-and-onboarding.md`).
 - The `anon` key may appear in the client only because RLS protects every table. The `service_role` key stays on the server.
 - Run privileged operations in Edge Functions or server-side code, never in the client.
 - Keep user files in private storage buckets with access policies.
@@ -26,13 +26,13 @@ With a different backend, apply the equivalent per-user authorization check on e
 - **[Payments]** Verify the signature on every payment webhook and process each event only once.
 
 ## Rate Limiting
-- Rate-limit everything possible, strictest on sign-in, sign-up, password reset and form submissions.
-- Rate-limit every feature that connects to an external API or service (AI, email, SMS, payments, maps and similar), with per-user limits and an overall cap, within each provider's limits.
+- Rate-limit everything possible, strictest on sign-in, sign-up, password reset, and form submissions.
+- Rate-limit every feature that connects to an external API or service (AI, email, SMS, payments, maps, and similar), with per-user limits and an overall cap, within each provider's limits.
 - Sign-in and code-sending limits are in `accounts-and-onboarding.md` (brute-force protection).
 
 ## Sessions and Storage
 - Use cookie-based sessions with `@supabase/ssr`, never the default localStorage session storage.
-- Session cookies are HttpOnly, Secure and SameSite. Scope them to the exact subdomain that needs them.
+- Session cookies are HttpOnly, Secure, and SameSite. Scope them to the exact subdomain that needs them.
 - In native apps, store tokens in the OS keychain or platform secure storage.
 - Browser storage (localStorage, sessionStorage, IndexedDB) holds only non-sensitive interface preferences.
 - Drafts and onboarding progress for logged-in users save to the server. Drafts for logged-out users stay in memory only.
@@ -49,8 +49,8 @@ When the app has accounts and the user chooses a client-only frontend (such as R
 Protect every state-changing request (create, update, delete, payments, settings changes): SameSite session cookies, plus a CSRF token or Origin header check on the server.
 
 ## Data Exposure
-Never expose user data, tokens or secure database content anywhere a user could find it:
-- localStorage, sessionStorage or IndexedDB.
+Never expose user data, tokens, or secure database content anywhere a user could find it:
+- localStorage, sessionStorage, or IndexedDB.
 - URL parameters or query strings.
 - Page source or JavaScript bundles.
 - Console output.
@@ -61,7 +61,7 @@ Never expose user data, tokens or secure database content anywhere a user could 
 ## Cross-Site Scripting
 - Sanitize all user content and submissions.
 - Encode output for its context (HTML, attribute, URL, JavaScript).
-- Never use `innerHTML`, `dangerouslySetInnerHTML`, `v-html` or `eval` on user content. When user HTML or Markdown must be rendered, sanitize it with DOMPurify.
+- Never use `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, or `eval` on user content. When user HTML or Markdown must be rendered, sanitize it with DOMPurify.
 - Use Trusted Types where supported.
 - Block `javascript:` URLs anywhere user input becomes a link.
 
@@ -97,10 +97,10 @@ Never expose user data, tokens or secure database content anywhere a user could 
 
 ## Never Ship to Production
 - Source maps (.map files), and builds configured to generate them.
-- Exposed source directories, `.git`, `.env` files or server directory listings.
-- `console.log`, `debugger` statements and verbose debug output.
-- Test accounts, seed data, mock data and test API keys.
-- Debug routes, test pages, Storybook and other development tools.
+- Exposed source directories, `.git`, `.env` files, or server directory listings.
+- `console.log`, `debugger` statements, and verbose debug output.
+- Test accounts, seed data, mock data, and test API keys.
+- Debug routes, test pages, Storybook, and other development tools.
 - Detailed error pages or stack traces.
 - Development builds or unminified bundles.
 - Hardcoded `localhost` URLs.

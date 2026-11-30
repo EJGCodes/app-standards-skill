@@ -1,6 +1,6 @@
 # Layout Patterns
 
-Read this before laying out any page, navbar or app shell. People expect a product to work the way the other products they use already work (Jakob's law). Follow the standard layout for the app type and the standard placement for each element. Any layout that departs from these standards requires the user's approval.
+Read this before laying out any page or app shell. The navbar and footer are in `navigation.md`. People expect a product to work the way the other products they use already work (Jakob's law). Follow the standard layout for the app type and the standard placement for each element. Any layout that departs from these standards requires the user's approval.
 
 ## Layout by App Type
 
@@ -16,20 +16,15 @@ Read this before laying out any page, navbar or app shell. People expect a produ
 | Mobile app | Top app bar, content, bottom tab bar with at most 5 tabs |
 | Desktop app | Platform-standard window chrome and menus, sidebar navigation, content area |
 
-## Navbar
-
-**Desktop order, left to right:**
-1. Logo (links home, or to the dashboard when signed in).
-2. Main navigation links, ordered from most to least used.
-3. Right-hand group: search, theme toggle, cart, notifications, account menu.
-4. The main call to action, as the last item on the right (such as "Start free trial" or "Book a demo").
-
-**Mobile:** logo on the left, menu icon on the right. The menu holds the main links, then the utility links, then the call to action.
-
-**Rules:**
-- Navbar icon buttons follow `components.md`.
-- Keep the main navigation to about 7 links or fewer. Group the rest under a menu.
-- Show the current page in the navigation with weight or a tonal background, never a colored side strip.
+## Responsive Layout
+- Every element resizes with the screen and window. Use relative units (`%`, `fr`, `rem`, `clamp()`, and viewport units); fixed pixels only for borders, hairlines, and minimum tap targets.
+- Align elements of the same type, and make sure long text never breaks the layout.
+- When an onscreen keyboard opens, scroll the focused input into view above it. Nothing fixed or sticky may cover it, and only the scroll position changes: no layout shift.
+- On mobile and narrow windows, table rows become cards with the same fields, in the same order, labeled with the column headers.
+- Table rows never wrap text. Keep row content short.
+- No dead space: purposeless empty areas such as oversized hero padding, empty columns on wide screens, or sections stretched to fill the viewport.
+- No horizontal page scroll at any width.
+- Verify at 320, 375, 768, 1024, 1440, and 1920 px, and while resizing between them.
 
 ## Element Placement
 
@@ -38,10 +33,10 @@ Read this before laying out any page, navbar or app shell. People expect a produ
 | Logo | Top left |
 | Search | Header (center or right); in dashboards, the top bar |
 | Cart | Top right |
-| Account and sign-in | Top right; the account menu holds profile, settings, billing and sign out |
+| Account and sign-in | Top right; the account menu holds profile, settings, billing, and sign out |
 | Notifications | Next to the account menu |
-| Theme toggle | Navbar right-hand group |
-| Accessibility options | Account section under "Appearance and accessibility" when signed in; on public sites, an "Accessibility" page linked from the footer |
+| Theme toggle | Right edge of the navbar, after the call to action |
+| Accessibility options | Account section under "Appearance and accessibility" when signed in; on public sites, an "Accessibility" page linked from the bottom right of the footer |
 | Settings | Account menu, opening the account section |
 | Help and FAQ | Footer and account menu |
 | Legal links and copyright | Bottom of the footer |
@@ -51,20 +46,21 @@ Read this before laying out any page, navbar or app shell. People expect a produ
 | Destructive actions | Last in their group, separated from safe actions, with confirmation |
 | Back navigation | Top left |
 
-## Accessibility Settings
-
-- The theme toggle lives in the navbar.
-- Text size, high contrast and reduced motion live in the account section under "Appearance and accessibility" for signed-in users.
-- Public sites put the same options on an "Accessibility" page linked from the footer, together with an accessibility statement.
-- Never use a floating accessibility widget or overlay button.
-
 ## Common Pages
 - Recommend a FAQ page for any application that may benefit from one (products, services, pricing, accounts, bookings). Answers come from the builder or are clearly marked placeholders.
-- Add breadcrumbs to any page more than two levels deep.
 
-## Footer
+## Landing Pages
+Landing pages are the one place these effects are allowed:
+- **An animated background gradient** across the whole page: slow and soft (waves or softly blended color fields), using the accent color's shades and the neutrals. Never gradient blobs, straight-line gradients, or harsh multicolor gradients. It stops with reduced motion.
+- **Smooth scrolling** (such as Lenis), as long as keyboard scrolling, anchor links, and the browser's scroll position keep working. It turns off with reduced motion.
 
-- Columns of grouped links (such as Product, Company, Resources, Legal) on desktop, stacked on mobile.
-- Bottom row: copyright with the year generated automatically, legal links and cookie settings.
-- Every footer link works and leads where its text says.
-- Social links use official brand logos (Section 4).
+**Every landing page and home page** opens with:
+- The title (the product or site name, or a short headline) and a short tagline.
+- One or two buttons below them, such as a primary "Buy now" and a secondary "See features." Two is the maximum.
+- A grand visual the user can look at, even when the product isn't physical: a product photo, a screenshot or device mockup of the app, or an animated or interactive visual that shows what the product does. It follows the image rules in `icons-and-media.md`, so no AI-generated images unless the user asks.
+
+**Physical products** follow the style of a new phone or laptop launch page:
+- The opening shows a large picture of the product as its grand visual.
+- Scrolling then presents each part or feature of the product in turn.
+- On small screens, where smooth scrolling may not work well, the sections and cards animate in slowly as they appear instead.
+

@@ -1,6 +1,6 @@
 # Forms and Data
 
-Read this before building any form, input, data display or database schema.
+Read this before building any form, input, data display, or database schema.
 
 ## Input Reference
 
@@ -24,9 +24,9 @@ Read this before building any form, input, data display or database schema.
 | Username | text | | username | next | false |
 | New password | password | | new-password | done | |
 | Current password | password | | current-password | go | |
-| Message, comment or description | textarea | | off | (see Enter Key) | true |
+| Message, comment, or description | textarea | | off | (see Enter Key) | true |
 
-- The last field in a form uses `enterkeyhint="send"`, `"go"` or `"done"` to match its action.
+- The last field in a form uses `enterkeyhint="send"`, `"go"`, or `"done"` to match its action.
 - Never use `type="number"` for digit-only values that aren't quantities (ZIP codes, card numbers, phone numbers).
 - Every field has a visible label. Placeholder text never replaces a label.
 - Placeholders show an example of the expected format (such as "name@example.com"). They never end with an ellipsis.
@@ -89,12 +89,27 @@ Accept every correct format, then normalize on the server.
 - Check file format and size in the browser for fast feedback, then again on the server to block dangerous files.
 
 ## Data Display
-- Format dates, numbers and currency with the `Intl` APIs in the user's locale.
+- Format dates, numbers, and currency with the `Intl` APIs in the user's locale.
 - Never show ambiguous dates such as 10/11/26. Write "Oct 11, 2026" or follow the user's locale.
 - Show currency with its symbol or code. Within one context, use either 0 or 2 decimal places for every price, never a mix.
 - Put machine-readable values in `<time datetime>` and `<data value>`.
-- Right-align numeric table columns and use tabular figures.
+- Right-align numeric table columns.
+
+## Tabular Numbers
+Use tabular (fixed-width) numbers with `font-variant-numeric: tabular-nums` wherever numbers are compared, aligned, or change in place, so digits line up and nothing shifts:
+- Table columns, lists of amounts, and any numbers stacked in a column.
+- Prices, totals, balances, and order summaries.
+- Stats, counters, scores, ratings, and percentages.
+- Timers, countdowns, clocks, durations, and progress values.
+- Dates and times shown in lists or tables.
+- Numbers that update live (such as a cart count, a stock level, or a running total).
+- Numeric inputs (quantities, amounts, codes).
+
+Keep the font's default proportional numbers for numbers inside running text (such as "founded in 2019" or "3 new messages"), where they read more naturally.
+
+The chosen font must support tabular figures. Check that `tabular-nums` changes the digit widths in the chosen font before relying on it (see `typography.md`).
 - Use one display format for each data type across the whole application.
+- File sizes never use a thousands separator. Below 1 MB, show kilobytes as a plain number ("850 KB"). From 1 MB up, switch to the larger unit with at most one decimal ("1.5 MB," "2.3 GB").
 
 ## Data Storage
 Backend and database formatting must be as clean as the frontend.
@@ -102,7 +117,7 @@ Backend and database formatting must be as clean as the frontend.
 - Store money as integer minor units (cents) or `numeric`, always with a currency code. Never as floating point.
 - Store phone numbers in E.164.
 - Use consistent `snake_case` names for tables and columns.
-- Use foreign keys, `NOT NULL`, `CHECK` and unique constraints so invalid data cannot be saved.
+- Use foreign keys, `NOT NULL`, `CHECK`, and unique constraints so invalid data cannot be saved.
 - Use enums or lookup tables for fixed values such as statuses.
 - Make every schema change through a versioned migration.
 - API responses use one consistent JSON shape across all endpoints, with ISO 8601 dates and no fields the screen doesn't need.

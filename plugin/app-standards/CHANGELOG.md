@@ -16,11 +16,48 @@ Several rules in this release are adapted from Vercel's [Web Interface Guideline
 - Visual rules: nested corner radius, hue-tinted borders and text, stronger contrast for interaction states, APCA contrast checks alongside WCAG, `color-scheme`, and `theme-color` matching the page background.
 - Web rules: no desktop rubber-banding, only needed scrollbars, CSS-driven layout, language chosen from browser settings, font subsetting, Web Workers, list virtualization, fast inputs, re-render checks, a 500 ms target for write requests, and Safari looping video.
 - Builders can choose dark mode as the default theme; the other theme always remains available.
-- Lint checks: `transition-all`, `title-tooltip` and `outline-removed`.
-- Testing conditions: throttling, macOS Safari, iOS Low Power Mode and always-visible scrollbars.
+- Font Awesome Free is now the default icon set for every application, replacing Material Symbols for professional apps. Only the Free styles are used (Classic Solid, Classic Regular, and Brands), with a style and treatment chosen by app type. Another set is used only when the user asks, and is recorded in the project file's new `iconSet` field.
+- Brand logos are always the official logo. Outside sign-in buttons they match the style of the project's other icons; sign-in buttons keep each provider's official assets.
+- Icon rules for installing only the icons used, license comments, and icon accessibility under Font Awesome 7.
+- Free trials and subscriptions (`trials-and-subscriptions.md` and a new **[Trials]** tag): server-side trial tracking, disclosure and consent before payment details, reminders before the first charge, an in-app trial banner, easy cancellation, early upgrades, what happens when a trial ends (including 30-day data retention for trials without a card), one trial per person, renewal and price change notices, failed payment handling, and lifecycle testing. Claude always recommends collecting a card for trials, and the rules are written to meet US federal law and California's automatic renewal law.
+- Tabular numbers wherever numbers are compared, aligned, or change in place (tables, prices, stats, counters, timers, dates in lists, numeric inputs), with proportional numbers kept in running text. Fonts must support tabular figures.
+- Lint checks: `transition-all`, `title-tooltip`, `outline-removed`, and `icon-bundle`, and the `icon-set` check now also flags paid Font Awesome styles.
+- Testing conditions: throttling, macOS Safari, iOS Low Power Mode, and always-visible scrollbars.
+- Layout rules for the navbar: one vertical center line, equal gaps between links, 1.5 times that gap next to the logo and the buttons, links centered or starting from the left, and buttons on the right. On mobile, the theme toggle comes before the menu icon.
+- The accessibility page is linked from the bottom right of the footer, never the navbar.
+- The mobile menu drops down from the navbar as a full-width panel with separator lines, animates in and out at the same speed, and swaps its icon for a close icon instead of morphing. Dropdowns animate in and out at the same speed with a simple chevron.
+- Footer links change pages smoothly, without the browser's loading bar, and footer columns sit side by side on small screens as far as the width allows.
+- Card rules: most cards include a visual (icon, image, or an animated or interactive visual of the content), card icons are never tilted or animated, buttons line up across cards in a section, and cards that aren't clickable don't animate on hover. Vague animation requests fade the section in, and requested hover animations play once or have a cooldown.
+- Bento grids and visuals break up large blocks of text, and pages that are mostly a timeline or a list of steps use a card for each step.
+- Landing pages may use a slow, soft, animated gradient and smooth scrolling. Physical products get a launch-style landing page, with sections animating in on small screens.
+- The theme toggle uses Lucide's `Sun` and `Moon`, and switching themes fades the colors smoothly.
+- Writing rules: the Oxford comma, title case for footer section titles and navbar labels, properly punctuated titles, no numbers in section titles, and buttons instead of links in a sentence for actions.
+- File sizes have no thousands separators and switch from KB to MB at 1 MB.
+- Images the builder provides are never visually changed without permission; web-ready copies are fine.
+- A spacing scale in 4 or 8 px steps.
+- Without a logo, the wordmark is the site name in the main font with nothing beside it, and it looks the same everywhere.
+- Lint check: `font-stream`, which flags fonts loaded from a font service.
+- Visual style clarifications: focus rings use `outline`, never `box-shadow`; loaders animate in their standard way and aren't bound by the visual style rules; soft gradient overlays may sit behind text on images; backdrop blur is allowed behind modals; shadows drawn by the operating system and the user's own images are exempt; pill-shaped controls are fine within the radius scale; colored strips are banned on any edge except the active tab underline; counts, statuses, real "New" labels, and meaningful post tags are allowed badges; and neutrals may be tinted slightly.
+- Color balance: one main color with a single shade scale of 9 to 11 steps, balanced as a general guide at 60% neutral backgrounds, 30% main color surfaces, and 10% accent. Dark mode raises layers with lighter surfaces and adjusts the shades.
+- Landing pages and home pages open with a title, a tagline, one or two buttons, and a grand visual, even when the product isn't physical.
+- Any rule can be set aside when the user asks for something that breaks it, with the exception recorded in the project file.
+- The `shadow` lint check now flags Tailwind `ring` classes, and the `gradient` check skips loaders.
+- Popups: one-time feature introductions may appear the first time a user opens a page or tab they've never visited, used rarely and mainly for features that work differently from the rest of the app. Newsletter, discount, and permission popups may appear after the page has loaded if they animate in cleanly and close easily; only discount prompts may block the content.
+- Navbar: the logo at the left edge, links centered by default (the 1.5 times gap applies only to left-aligned links), and the theme toggle at the right edge after a gap 3 times the link gap. On mobile, a small gap separates the theme toggle from the menu icon.
+- Every change of state or content caused by the user animates, with durations of about 150 to 250 ms for small controls and 200 to 350 ms for panels and content swaps. Opening and closing use the same type of animation at the same speed.
+- Symmetric spacing: equal space above and below sections, equal side margins, and matching horizontal and vertical gaps where that fits.
+- Grids never leave an empty space where a card could go, and never stretch a card to fill one.
+- Popouts from a screen corner sit flush against the nearest edges, with square corners on those sides unless rounded ones are requested.
+- Footer columns are at least 40 px apart on desktop and 32 px on small screens.
 
 ### Changed
-- SKILL.md now holds the key rules only, cut from about 6,500 words to about 3,200. Setup, tools, verification and the delivery summary moved to a new `references/workflow.md`, and details that were repeated in SKILL.md now live only in their reference files. Every rule was checked to still exist after the move.
+- SKILL.md now holds the key rules only, cut from about 6,500 words to about 3,200. Setup, tools, verification, and the delivery summary moved to a new `references/workflow.md`, and details that were repeated in SKILL.md now live only in their reference files. Every rule was checked to still exist after the move.
+- Fonts are always self-hosted and never streamed from a font service.
+- Navbar icon buttons now grow slightly on hover as well as showing the tonal rounded square.
+- No eyebrow labels on timelines or numbered cards either.
+- The skill's own text now uses the Oxford comma.
+- SKILL.md is down to about 2,600 words. Its sections now hold the key rules, and the details moved to five new reference files: `visual-style.md` (color, contrast, layers, radius, spacing, badges, and banned effects), `typography.md` (replacing `fonts.md`, and adding text styling and title rules), `icons-and-media.md` (logo and wordmark, icons, images, and charts), `navigation.md` (navbar, icon buttons, mobile menu, dropdowns, footer, and breadcrumbs), and `accessibility-and-theming.md` (contrast, keyboard, semantics, assistive technology, accessibility options, themes, and the theme toggle). Each moved rule was checked against the old version to confirm nothing was lost.
+- `components.md` now covers interaction states, cards, bento grids, timelines, tooltips, and download buttons, and `layout-patterns.md` now holds the responsive layout rules. Section 15 is renamed Components, and the navbar and footer checks moved to Section 8 of the verification checklist.
 
 ## 2.2
 
@@ -28,24 +65,24 @@ Several rules in this release are adapted from Vercel's [Web Interface Guideline
 - `/app-standards:fix` fixes audit findings in small phases, and runs an audit first when there isn't one, so a single command can find and fix problems.
 - `standards-fixer` agent fixes one phase at a time in a fresh context, changing only the listed findings and never making judgment calls on its own.
 - `audit-and-fix.md` reference: one procedure for every environment. Claude Code and Cowork run all phases automatically with fresh agents; regular chat runs one phase per message and suggests a new chat after about 8 phases.
-- Findings are saved with evidence (file, line and exact text) to `.app-standards/audit.json`, which is added to `.gitignore`. Fixes locate each problem by its evidence and skip anything that moved or needs an unmade decision.
+- Findings are saved with evidence (file, line, and exact text) to `.app-standards/audit.json`, which is added to `.gitignore`. Fixes locate each problem by its evidence and skip anything that moved or needs an unmade decision.
 - Every judgment call is asked once, before any fixing starts.
 - The standalone skill follows the same audit and fix procedure when asked, without slash commands.
 - The findings file is deleted once every finding is fixed or kept on purpose, and kept when work remains. `/app-standards:fix clear` deletes it on demand.
-- The plugin folder includes its own README, license and changelog, so it works as a repository on its own.
+- The plugin folder includes its own README, license, and changelog, so it works as a repository on its own.
 
 ### Changed
 - `/app-standards:audit` now saves its findings for `/app-standards:fix`.
-- `standards-reviewer` has audit, verify and build review modes, returns structured results, and is the only one that can confirm a fix.
+- `standards-reviewer` has audit, verify, and build review modes, returns structured results, and is the only one that can confirm a fix.
 - The lint script moved into the standards skill (`skills/standards/scripts/`), so it is available in chat and in the standalone skill. The hooks call that copy.
 - The lint skips the `.app-standards/` folder.
 
 ## 2.1
 
 ### New
-- Section 15, Components and Layouts, with two reference files: `components.md` (cards, interaction states, titles, navbar icon buttons, theme toggle, download buttons, icons and image data) and `layout-patterns.md` (standard layouts by app type, navbar order and element placement).
+- Section 15, Components and Layouts, with two reference files: `components.md` (cards, interaction states, titles, navbar icon buttons, theme toggle, download buttons, icons, and image data) and `layout-patterns.md` (standard layouts by app type, navbar order, and element placement).
 - Card rules: when to use cards, an image or icon on every card, single-link clickable cards, equal-height grids, consistent padding, no overlapping text, and testing with longer text and larger text sizes.
-- An interaction state table defining hover, pressed, focus, disabled and loading for every control.
+- An interaction state table defining hover, pressed, focus, disabled, and loading for every control.
 - Brand colors and the logo are now project-start questions; Claude no longer picks a color scheme without asking.
 - Titles stay on one line on typical displays and two lines at most on small ones, without ellipses.
 - Writing rules for counts that match their titles, separator characters, and banned vague section titles.
@@ -53,8 +90,8 @@ Several rules in this release are adapted from Vercel's [Web Interface Guideline
 - Accessibility settings and the theme toggle follow standard placement, with standard sun and moon icons and no floating widgets.
 - Download buttons with a download icon and a file name and format label.
 - Rewritten Vercel rules with a validated template, the `$schema` line, no legacy properties, and a build check.
-- New lint checks: `separator`, `vague-title`, `encoded-asset` and `vercel-config`.
-- End-of-turn check that requires fixes for dashes, separator characters, banned fonts, encoded assets and vague titles before a turn ends, with a two-attempt limit.
+- New lint checks: `separator`, `vague-title`, `encoded-asset`, and `vercel-config`.
+- End-of-turn check that requires fixes for dashes, separator characters, banned fonts, encoded assets, and vague titles before a turn ends, with a two-attempt limit.
 - `brand` fields in the project file, and launch tasks for checking deployed headers and replacing a placeholder favicon.
 
 ## 2.0
@@ -62,16 +99,16 @@ Several rules in this release are adapted from Vercel's [Web Interface Guideline
 The standards skill is now the app-standards plugin.
 
 ### New
-- `/app-standards:new-app` asks the project-start questions, recommends a stack and writes `.app-standards.json`.
+- `/app-standards:new-app` asks the project-start questions, recommends a stack, and writes `.app-standards.json`.
 - `/app-standards:audit` reviews an existing project and reports findings by severity without changing files.
 - `/app-standards:launch-tasks` writes `LAUNCH-CHECKLIST.md` and explains how to complete each task.
 - `standards-reviewer` agent verifies builds independently, read-only, with up to two fix rounds.
 - Lint hook flags violations after each edit (Node.js, with a bash fallback), and supports a full-project scan.
 - Session-start hook notes that the standards apply in application folders, and stays quiet in game engine projects.
-- `.app-standards.json` project file records tags, stack choices and approved rule exceptions.
+- `.app-standards.json` project file records tags, stack choices, and approved rule exceptions.
 - Reference files: `project-file.md` and `launch-task-guide.md`.
-- Builder launch tasks added for production environment variables, Supabase production settings, live payments, open legal fields and content placeholders.
-- Marketplace file, README and MIT license for sharing.
+- Builder launch tasks added for production environment variables, Supabase production settings, live payments, open legal fields, and content placeholders.
+- Marketplace file, README, and MIT license for sharing.
 
 ### Changed
 - The core skill is named `standards` inside the plugin. The standalone release keeps the name `professional-application-standards`.
@@ -80,14 +117,14 @@ The standards skill is now the app-standards plugin.
 ## 1.1
 
 ### New
-- Section 13: Web Compatibility and Delivery (browser support, no-JavaScript fallbacks, viewport, print styles, caching headers, favicon set and web manifest).
-- Section 14: Accounts, Sign-In and Onboarding (email normalization, provider sign-in, password requirements, two-factor authentication, interactive onboarding, account section, data export, easy exit, security notifications).
-- Reference files: `web-developer-checklist.md`, `writing.md`, `ux-patterns.md`, `forms-and-data.md`, `accounts-and-onboarding.md` and `legal-and-privacy.md`.
+- Section 13: Web Compatibility and Delivery (browser support, no-JavaScript fallbacks, viewport, print styles, caching headers, favicon set, and web manifest).
+- Section 14: Accounts, Sign-In, and Onboarding (email normalization, provider sign-in, password requirements, two-factor authentication, interactive onboarding, account section, data export, easy exit, security notifications).
+- Reference files: `web-developer-checklist.md`, `writing.md`, `ux-patterns.md`, `forms-and-data.md`, `accounts-and-onboarding.md`, and `legal-and-privacy.md`.
 - Link behavior rules, clean URLs with no trailing slash or extensions, subdomain organization, JSON-LD structured data, Open Graph tags, humans.txt, security.txt, and 500 and 503 error pages.
 - FAQ page recommendation.
-- Input reference table, flexible input formats, data display formatting and backend data storage standards.
+- Input reference table, flexible input formats, data display formatting, and backend data storage standards.
 - Keyboard accessibility, landmarks, and screen reader support including JAWS.
-- Strict CSP strategy, OWASP Top 10 coverage, email deliverability, analytics and offline rules.
+- Strict CSP strategy, OWASP Top 10 coverage, email deliverability, analytics, and offline rules.
 - Account deletion 14-day grace period and legal record retention.
 - Vercel as the default host.
 - Delivery summary headings for "Open content placeholders" and "Builder launch tasks."
@@ -97,11 +134,11 @@ The standards skill is now the app-standards plugin.
 - Public pages now require server rendering or static generation.
 - Performance targets use the right measurement tool per page and platform; the SEO target applies only to indexable public pages.
 - Official brand logos are allowed wherever they represent a third-party service.
-- Monospace is allowed for codes, keys and IDs as well as code.
+- Monospace is allowed for codes, keys, and IDs as well as code.
 - Theme preference is stored in an essential cookie so server-rendered pages show the right theme with no flash.
 - `supabase-security.md` is renamed to `security.md` and now holds all security rules; account rules moved to `accounts-and-onboarding.md`.
 - SKILL.md now states the key rules for each section, with full details in the reference files.
-- Description updated to cover SEO, sign-in and accounts.
+- Description updated to cover SEO, sign-in, and accounts.
 
 ## 1.0
 - Initial release.

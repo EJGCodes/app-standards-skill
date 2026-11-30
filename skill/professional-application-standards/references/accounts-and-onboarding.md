@@ -1,10 +1,10 @@
 # Accounts and Onboarding
 
-Read this before building sign-up, sign-in, onboarding or account pages. Every rule here applies to [Accounts] builds.
+Read this before building sign-up, sign-in, onboarding, or account pages. Every rule here applies to [Accounts] builds.
 
 ## Email Normalization
 - Store two columns: `email` (as entered, trimmed, Unicode NFC-normalized) for sending, and `email_normalized` (fully lowercased, unique) for lookups.
-- Look up accounts by `email_normalized` on sign-in, sign-up and password reset.
+- Look up accounts by `email_normalized` on sign-in, sign-up, and password reset.
 - Never strip Gmail dots or `+tags` by default. In apps where repeat sign-ups are abused (free trials, referral rewards, giveaways), also store a duplicate-detection key with dots and `+tags` removed, and check it on sign-up.
 - Changing an email requires the password and a confirmation link sent to the new address. The old address gets a notification with a way to undo the change.
 
@@ -26,12 +26,12 @@ Read this before building sign-up, sign-in, onboarding or account pages. Every r
 - In native apps, use each platform's native provider sign-in flow.
 
 ## Provider Buttons
-- Use each provider's official logo, colors and required wording (such as "Continue with Google"), following the Google Identity branding guidelines and Apple's Human Interface Guidelines. This is an exception to the icon set and single-accent-color rules.
+- Use each provider's official logo, colors, and required wording (such as "Continue with Google"), following the Google Identity branding guidelines and Apple's Human Interface Guidelines. This is an exception to the icon set and single-accent-color rules.
 - All provider buttons share the same size and layout, and none is styled to look more important than the others.
 
 ## Passwords
 - At least 12 characters, with a maximum of at least 64.
-- At least one capital letter, one number and one symbol.
+- At least one capital letter, one number, and one symbol.
 - Checked against known breached passwords (Supabase leaked password protection, or the Have I Been Pwned range API).
 - All characters allowed, paste always allowed, and no forced periodic changes.
 - The checklist under the field shows each requirement, including "Not found in known data breaches," updating on every keystroke.
@@ -47,7 +47,7 @@ These flows never reveal whether an account exists:
 - Apply strict per-recipient and per-country limits to text message codes and per-address limits to email codes, to block fraud and runaway sending costs.
 
 ## Two-Factor Authentication
-- Offer it in every app with accounts, supporting authenticator app codes, text message codes, email codes and passkeys.
+- Offer it in every app with accounts, supporting authenticator app codes, text message codes, email codes, and passkeys.
 - Require it for admins, and for every user in apps handling sensitive data.
 - Authenticator codes and text message codes: Supabase Auth MFA. Email codes and passkeys: Supabase Auth where supported, otherwise a well-maintained library (such as SimpleWebAuthn for passkeys).
 - Users can register more than one method, and get one-time recovery codes when they first enable it. Recovery codes are shown once, stored hashed, and each works only once.
@@ -60,7 +60,7 @@ These flows never reveal whether an account exists:
 
 ## Email Verification
 - Users can enter the app and start onboarding before verifying their email, with an inline reminder banner.
-- Messaging other users, payments and sensitive features stay locked until the email is verified.
+- Messaging other users, payments, and sensitive features stay locked until the email is verified.
 - Apps handling sensitive data require verification before any access.
 
 ## Onboarding
@@ -75,16 +75,16 @@ These flows never reveal whether an account exists:
 
 ## Account Section
 A dedicated account area (such as `/account`; a settings screen in native apps), reachable from the user menu on every page. Include each area only when the app uses that feature:
-- **Profile:** name, avatar and email.
+- **Profile:** name, avatar, and email.
 - **Security:** password, connected sign-in providers, two-factor methods, passkeys, trusted devices, and active sessions with "Sign out of all other devices."
 - **Notifications:** message preferences (see `legal-and-privacy.md`).
 - **Appearance and accessibility:** theme and accessibility options.
-- **Privacy and data:** cookie settings, "Download my data" and account deletion.
-- **[Payments] Billing:** current plan, payment method, printable invoices and cancellation.
+- **Privacy and data:** cookie settings, "Download my data", and account deletion.
+- **[Payments] Billing:** current plan, payment method, printable invoices, and cancellation.
 
 Rules:
 - Users can connect and disconnect sign-in providers. Disconnecting the last sign-in method is blocked.
-- Changing the password, email, two-factor settings or connected providers, deleting the account, and changing payment details all require re-entering the password (or a two-factor check for accounts without a password).
+- Changing the password, email, two-factor settings, or connected providers, deleting the account, and changing payment details all require re-entering the password (or a two-factor check for accounts without a password).
 - After a password change or "Sign out of all other devices," revoke every other session immediately.
 
 ## Data Export
@@ -93,7 +93,7 @@ Rules:
 - Package it as JSON or CSV and deliver it through a private, expiring download link. Rate-limit exports per user.
 
 ## Easy Exit
-Cancelling a subscription, deleting an account and requesting data deletion each:
+Cancelling a subscription or trial, deleting an account, and requesting data deletion each:
 - Take no more steps than signing up did. One re-authentication and one confirmation don't count.
 - Never require contacting support.
 - Clearly state what will happen and when.
@@ -101,4 +101,4 @@ Cancelling a subscription, deleting an account and requesting data deletion each
 Account deletion details (14-day grace period, retained records) are in `legal-and-privacy.md`.
 
 ## Security Notifications
-Email the user when their password, email, two-factor settings or connected providers change, and when someone signs in from a new device. These are required transactional messages and cannot be unsubscribed from.
+Email the user when their password, email, two-factor settings, or connected providers change, and when someone signs in from a new device. These are required transactional messages and cannot be unsubscribed from.

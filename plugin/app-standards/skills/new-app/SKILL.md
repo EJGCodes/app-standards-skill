@@ -1,6 +1,6 @@
 ---
 name: new-app
-description: Sets up a new application project under the app-standards rules by asking the project-start questions, recommending a stack and writing the .app-standards.json project file.
+description: Sets up a new application project under the app-standards rules by asking the project-start questions, recommending a stack, and writing the .app-standards.json project file.
 argument-hint: "[short description of the app]"
 disable-model-invocation: true
 ---
@@ -21,7 +21,7 @@ If `.app-standards.json` already exists in the project root, read it, show the u
 ## 3. Ask the setup questions
 Use the description in `$ARGUMENTS` (if given) to skip anything it already answers. Ask the rest in as few rounds as possible, using AskUserQuestion when available:
 1. **Platforms:** web, desktop, iOS, Android.
-2. **Features:** accounts, payments, file uploads, email or text messages, public pages or public user content. Derive the applicability tags from the answers. Add `Backend` when any feature needs a server or database, and `Data` when personal data or non-essential cookies are involved.
+2. **Features:** accounts, payments, a free trial, file uploads, email or text messages, public pages or public user content. For a free trial, also ask whether it collects a card (always recommend it), its length and the price after it. Derive the applicability tags from the answers. Add `Backend` when any feature needs a server or database, and `Data` when personal data or non-essential cookies are involved.
 3. **Sensitive data:** health, financial, precise location, government ID, or anything involving minors.
 4. **App type:** professional or creative. Ask only if the description doesn't make it clear.
 5. **Frontend:** recommend per the Frontend and Hosting section of `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/workflow.md`, and let the user choose.
@@ -36,12 +36,12 @@ Use the description in `$ARGUMENTS` (if given) to skip anything it already answe
 Summarize the recommended stack (frontend, backend, host, email provider if messaging applies, payment provider if payments apply) with one line on why each fits, and name the standard layout for the app type.
 
 ## 5. Write the project file
-Write `.app-standards.json` in the project root following `project-file.md`, including the `brand` fields. Do not store legal details, personal information or secrets in it.
+Write `.app-standards.json` in the project root following `project-file.md`, including the `brand` fields, `trial` when the app has one, and `iconSet` (`"font-awesome-free"` unless the user asked for another icon set). Do not store legal details, personal information, or secrets in it.
 
 ## 6. Confirm and stop
 Tell the user:
 - The settings recorded, including the chosen accent color.
-- Which rule groups apply because of their answers (for example, "Accounts rules apply: social sign-in, two-factor authentication and an account section").
+- Which rule groups apply because of their answers (for example, "Accounts rules apply: social sign-in, two-factor authentication, and an account section").
 - That nothing has been built yet.
 
 Ask whether to start building. Scaffold the project only when the user says to, and then follow the standards skill for every file.

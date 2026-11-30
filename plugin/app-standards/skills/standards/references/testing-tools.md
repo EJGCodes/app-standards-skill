@@ -1,12 +1,12 @@
 # Testing Tools
 
-Read this before testing performance, accessibility or security.
+Read this before testing performance, accessibility, or security.
 
 ## Web Applications
 
 | Area | Tools |
 |---|---|
-| Layout, interaction and visual checks | Playwright, run in Chromium, Firefox and WebKit |
+| Layout, interaction, and visual checks | Playwright, run in Chromium, Firefox, and WebKit |
 | Links | lychee or linkinator |
 | HTML validity | W3C Nu HTML Checker |
 | Page performance (public pages) | PageSpeed Insights (mobile and desktop scores), WebPageTest |

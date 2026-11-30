@@ -1,6 +1,6 @@
 # Project File
 
-Read this before reading or writing `.app-standards.json`. The file lives in the project root. `/app-standards:new-app` creates it; the lint hook, the reviewer agent and every later session read it.
+Read this before reading or writing `.app-standards.json`. The file lives in the project root. `/app-standards:new-app` creates it; the lint hook, the reviewer agent, and every later session read it.
 
 ## Format
 
@@ -14,6 +14,7 @@ Read this before reading or writing `.app-standards.json`. The file lives in the
   "frontend": "Next.js",
   "host": "Vercel",
   "backend": "Supabase",
+  "iconSet": "font-awesome-free",
   "regions": ["United States"],
   "legalDetails": "pending",
   "brand": {
@@ -38,22 +39,24 @@ Read this before reading or writing `.app-standards.json`. The file lives in the
 | Field | Values | Meaning |
 |---|---|---|
 | `schemaVersion` | `1` | Format version of this file |
-| `appType` | `"professional"` or `"creative"` | Decides the icon set, 404 tone and session length |
+| `appType` | `"professional"` or `"creative"` | Decides the icon treatment, 404 tone, and session length |
+| `iconSet` | `"font-awesome-free"` (default), `"material-symbols"`, or another set's name | The project's one icon set. Anything other than Font Awesome Free is used only when the user asked for it |
 | `platforms` | Any of `"web"`, `"desktop"`, `"ios"`, `"android"` | Where the application runs |
-| `tags` | Any of `"Accounts"`, `"Data"`, `"Payments"`, `"Uploads"`, `"Messaging"`, `"Backend"`, `"Public"`, `"Web"` | Applicability tags that are true for this project |
-| `sensitiveData` | `true` or `false` | Health, financial, precise location, government ID or anything involving minors |
+| `tags` | Any of `"Accounts"`, `"Data"`, `"Payments"`, `"Trials"`, `"Uploads"`, `"Messaging"`, `"Backend"`, `"Public"`, `"Web"` | Applicability tags that are true for this project |
+| `trial` | `{ "cardRequired": true, "lengthDays": 14, "priceAfter": "$12 per month" }` | **[Trials]** The trial setup. Present only when the app offers a trial |
+| `sensitiveData` | `true` or `false` | Health, financial, precise location, government ID, or anything involving minors |
 | `frontend` | Framework name | The chosen frontend |
 | `host` | Host name | The chosen host (Vercel by default) |
 | `backend` | Backend name | The chosen backend (Supabase by default) |
 | `regions` | List of countries or regions | Decides legal content and minimum age |
-| `legalDetails` | `"provided"`, `"pending"` or `"declined"` | Whether the builder has answered the legal questions. When `"pending"`, ask again after the first build |
+| `legalDetails` | `"provided"`, `"pending"`, or `"declined"` | Whether the builder has answered the legal questions. When `"pending"`, ask again after the first build |
 | `brand.accentColor` | `"user-chosen"` or `"claude-chosen"` | Whether the user picked the accent color. `"claude-chosen"` means the user didn't answer, so offer the options again at the next chance |
 | `brand.logo` | `"provided"` or `"text"` | Whether the header uses the user's logo or the site name as text |
 | `brand.favicon` | `"provided"` or `"placeholder"` | Whether the favicon is the user's or a generic placeholder |
 | `brand.defaultTheme` | `"light"` or `"dark"` | The theme shown on first visit. Light unless the builder asked for dark; the other theme is always available |
 | `exceptions` | List | Rule exceptions the user explicitly approved |
 
-Never store legal business details, personal information or secrets in this file. Legal details go directly into the legal pages.
+Never store legal business details, personal information, or secrets in this file. Legal details go directly into the legal pages.
 
 Audit findings and fix progress are kept separately, in `.app-standards/audit.json` (see `audit-and-fix.md`). That folder is listed in `.gitignore`.
 
@@ -72,17 +75,19 @@ Record an exception only when the user explicitly asks for something a rule bans
 
 | ID | What it flags |
 |---|---|
-| `banned-font` | Inter, Geist, Space Grotesk and their lookalikes in font declarations and imports |
-| `shadow` | Box, text and drop shadows, including Tailwind shadow classes |
-| `gradient` | CSS gradients and Tailwind gradient classes |
-| `icon-set` | Lucide, Feather, Heroicons, Tabler, Phosphor, Radix and other non-approved icon packages |
+| `banned-font` | Inter, Geist, Space Grotesk, and their lookalikes in font declarations and imports |
+| `shadow` | Box, text, and drop shadows, including Tailwind shadow and ring classes (focus rings use `outline`) |
+| `gradient` | CSS gradients and Tailwind gradient classes. Lines that mention skeletons, shimmer, loaders, or spinners are skipped; soft overlays behind text on images and the landing page gradient are flagged for review and recorded as exceptions when approved |
+| `icon-set` | Icon packages other than Font Awesome Free (Lucide, Feather, Heroicons, Tabler, Phosphor, Radix, Material Symbols, and others), skipped when `iconSet` names another set; Lucide imports other than `Sun` and `Moon`, which the theme toggle uses; and paid Font Awesome styles, packages, or Kit scripts |
+| `font-stream` | Fonts loaded from a font service (Google Fonts, Adobe Fonts, Bunny Fonts, Fontshare, and similar) instead of self-hosted files. Material Symbols links are reported under `icon-set` instead |
+| `icon-bundle` | The full Font Awesome stylesheet (`all.min.css` or `all.css`), or Font Awesome loaded from a CDN |
 | `dash` | Em dashes, and en dashes used as dashes |
 | `zoom-disabled` | `user-scalable=no` or `maximum-scale=1` |
-| `unsafe-html` | `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html}`, `set:html`, `eval` and similar, without visible sanitization |
+| `unsafe-html` | `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html}`, `set:html`, `eval`, and similar, without visible sanitization |
 | `sensitive-storage` | Tokens or user data written to localStorage or sessionStorage |
 | `csp-unsafe` | `'unsafe-inline'` or `'unsafe-eval'` in a script source |
-| `number-input` | `type="number"` on ZIP, phone, card, code or PIN fields |
-| `separator` | Middle dots, bullets and dot operators used as inline separators, including their HTML entities |
+| `number-input` | `type="number"` on ZIP, phone, card, code, or PIN fields |
+| `separator` | Middle dots, bullets, and dot operators used as inline separators, including their HTML entities |
 | `vague-title` | Banned vague or dramatic section titles in headings |
 | `encoded-asset` | Images or fonts encoded as `data:` strings, and pasted SVG icon drawing data |
 | `vercel-config` | A `vercel.json` that is not valid JSON, lacks the `$schema` line, or uses legacy properties |
@@ -90,4 +95,4 @@ Record an exception only when the user explicitly asks for something a rule bans
 | `title-tooltip` | The HTML `title` attribute used as a tooltip |
 | `outline-removed` | `outline: none` or `outline: 0`, which needs a visible `:focus-visible` replacement |
 
-The end-of-turn check requires fixes for `dash`, `separator`, `banned-font`, `encoded-asset` and `vague-title` in files changed during the turn. All other checks only flag.
+The end-of-turn check requires fixes for `dash`, `separator`, `banned-font`, `encoded-asset`, and `vague-title` in files changed during the turn. All other checks only flag.

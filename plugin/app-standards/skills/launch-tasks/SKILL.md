@@ -9,7 +9,7 @@ disable-model-invocation: true
 Produce the checklist of tasks the builder must complete before launch, and explain each one.
 
 ## 1. Gather the project context
-- Read `.app-standards.json` if it exists for the tags, host, backend and `legalDetails` status. If it doesn't exist, infer the tags from the code and say which you inferred.
+- Read `.app-standards.json` if it exists for the tags, host, backend, and `legalDetails` status. If it doesn't exist, infer the tags from the code and say which you inferred.
 - Read the Builder Launch Tasks section of `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/web-developer-checklist.md`.
 - Read `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/launch-task-guide.md`.
 

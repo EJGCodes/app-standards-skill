@@ -40,10 +40,19 @@ const fontPattern = (name) => name.split(' ').map(escapeRe).join('[\\s+_-]?');
 const FONT_RE = new RegExp('(?<![A-Za-z])(' + BANNED_FONTS.slice().sort((a, b) => b.length - a.length).map(fontPattern).join('|') + ')(?![A-Za-z])', 'gi');
 const FONT_CONTEXT_RE = /font|family|typeface|@fontsource|next\/font|fonts\.googleapis|fonts\.bunny|fontshare/i;
 
-const ICON_PKG = '(?:lucide(?:-react|-vue(?:-next)?|-svelte|-solid|-angular|-static)?|@lucide\\/[\\w-]+|@heroicons\\/[\\w-]+|heroicons|react-feather|feather-icons|vue-feather|@tabler\\/icons[\\w-]*|@phosphor-icons\\/[\\w-]+|phosphor-react|@radix-ui\\/react-icons|ionicons|@ionic\\/icons|react-icons\\/(?:lu|hi2?|fi|tb|pi|io5?|ri|bs|go|ci|rx))';
+const ICON_PKG = '(?:lucide(?:-react|-vue(?:-next)?|-svelte|-solid|-angular|-static)?|@lucide\\/[\\w-]+|@heroicons\\/[\\w-]+|heroicons|react-feather|feather-icons|vue-feather|@tabler\\/icons[\\w-]*|@phosphor-icons\\/[\\w-]+|phosphor-react|@radix-ui\\/react-icons|ionicons|@ionic\\/icons|react-icons\\/(?:lu|hi2?|fi|tb|pi|io5?|ri|bs|go|ci|rx|md)|material-symbols|@material-symbols\\/[\\w-]+|material-icons|@material-design-icons\\/[\\w-]+|@mui\\/icons-material|@fortawesome\\/(?:pro|sharp|duotone|sharp-duotone)-[\\w-]+|@awesome\\.me\\/kit-[\\w-]+)';
 const ICON_IMPORT_RE = new RegExp('(?:from\\s*|require\\(\\s*|import\\(\\s*|import\\s+)["\']' + ICON_PKG + '(?=["\'\\/])');
-const ICON_DEP_RE = new RegExp('"' + ICON_PKG + '"\\s*:');
+// Lucide packages are allowed as dependencies because the theme toggle uses Lucide's Sun and Moon.
+const ICON_DEP_RE = new RegExp('"(?!lucide|@lucide)' + ICON_PKG + '"\\s*:');
+const LUCIDE_IMPORT_RE = /(?:from\s*|require\(\s*|import\(\s*)["'](?:lucide(?:-[\w-]+)?|@lucide\/[\w-]+)["'\/]/;
+const LUCIDE_ALLOWED = new Set(['Sun', 'Moon', 'SunIcon', 'MoonIcon', 'LucideSun', 'LucideMoon']);
+const FONT_STREAM_RE = /(?:fonts\.googleapis\.com|fonts\.gstatic\.com|fonts\.bunny\.net|use\.typekit\.net|p\.typekit\.net|api\.fontshare\.com|fast\.fonts\.net|cloud\.typography\.com)/i;
 const ICON_CDN_RE = new RegExp('(?:src|href)\\s*=\\s*["\'][^"\']*(?:unpkg|jsdelivr|cdnjs)[^"\']*' + '(?:lucide|heroicons|feather|tabler|phosphor|ionicons)', 'i');
+const GOOGLE_ICON_FONT_RE = /fonts\.googleapis\.com\/(?:css2?|icon)\?family=Material\+(?:Symbols|Icons)/i;
+const FA_PAID_CLASS_RE = /(?:^|[\s"'`])fa-(?:light|thin|duotone|sharp|sharp-duotone|jelly|jelly-fill|jelly-duo|slab|slab-press|chisel|etch|graphite|notdog|notdog-duo|whiteboard|thumbprint|mosaic|pixel|utility|utility-fill|utility-duo|vellum)(?=$|[\s"'`])/;
+const FA_KIT_RE = /kit\.fontawesome\.com\//i;
+const FA_BUNDLE_RE = /font-?awesome[^"'`\s]*\/(?:css\/)?all(?:\.min)?\.css|@fortawesome\/fontawesome-free\/css\/all(?:\.min)?\.css/i;
+const FA_CDN_RE = /(?:cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome|cdn\.jsdelivr\.net\/npm\/@fortawesome|unpkg\.com\/@fortawesome|use\.fontawesome\.com)/i;
 
 // Checks that must be fixed before a turn ends (all others only flag).
 const GATE_CHECKS = new Set(['dash', 'separator', 'banned-font', 'encoded-asset', 'vague-title']);
@@ -63,7 +72,7 @@ const CLASS_CONTEXT_RE = /class(?:Name)?\s*=|:class\s*=|class:|@apply|\bcn\(|\bc
 const CHECKS = [
   {
     id: 'banned-font',
-    label: 'Banned font (Section 2, see fonts.md)',
+    label: 'Banned font (Section 2, see typography.md)',
     ext: CODE_EXT,
     extraFiles: ['tailwind.config.js', 'tailwind.config.ts', 'tailwind.config.cjs', 'tailwind.config.mjs'],
     test(line) {
@@ -77,7 +86,7 @@ const CHECKS = [
   },
   {
     id: 'shadow',
-    label: 'Shadow (Section 1 bans all shadows)',
+    label: 'Shadow (Section 1 bans all shadows; draw focus rings with outline, not box-shadow)',
     ext: CODE_EXT,
     test(line, ext) {
       const hits = [];
@@ -86,16 +95,21 @@ const CHECKS = [
       if (/\b(?:boxShadow|textShadow)\s*:\s*(?!\s*["'`]?\s*none\b)/.test(line)) hits.push('shadow style');
       if (MARKUP_EXT.has(ext) || ext === '.css' || ext === '.scss') {
         if (CLASS_CONTEXT_RE.test(line) && /(?:^|[\s"'`{])(?:[\w-]+:)*(?:shadow|drop-shadow|text-shadow)(?:-(?!none\b)[\w[\]/.#-]+)?(?=$|[\s"'`}])/.test(line)) hits.push('shadow class');
+        // Tailwind ring classes are drawn with box-shadow.
+        const classValues = [...line.matchAll(/(?:class|className)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{`([^`]*)`\})/g)].map((m) => m[1] || m[2] || m[3] || '');
+        if (classValues.some((v) => /(?:^|\s)(?:[\w-]+:)*ring(?:-(?!0\b|offset)[\w[\]/.#-]+)?(?=$|\s)/.test(v))) hits.push('ring class');
       }
       return hits;
     }
   },
   {
     id: 'gradient',
-    label: 'Gradient (Section 1 bans gradients)',
+    label: 'Gradient (Section 1 bans gradients; allowed only for the landing page background, soft overlays behind text on images, and loaders)',
     ext: CODE_EXT,
     test(line) {
       const hits = [];
+      // Loaders animate in their standard way, including gradient shimmer.
+      if (/skeleton|shimmer|loader|loading|spinner/i.test(line)) return hits;
       if (/(?:repeating-)?(?:linear|radial|conic)-gradient\(/i.test(line)) hits.push('CSS gradient');
       if (CLASS_CONTEXT_RE.test(line) && /(?:^|[\s"'`{])(?:[\w-]+:)*bg-(?:gradient|linear|radial|conic)-/.test(line)) hits.push('gradient class');
       return hits;
@@ -103,13 +117,38 @@ const CHECKS = [
   },
   {
     id: 'icon-set',
-    label: 'Non-approved icon set (Section 4 allows only Material Symbols or Font Awesome)',
+    label: 'Icon set other than Font Awesome Free, or a paid Font Awesome style (Section 4, see icons-and-media.md)',
     ext: new Set([...CODE_EXT, '.json']),
     test(line, ext, file) {
       if (ext === '.json' && path.basename(file) !== 'package.json') return [];
       const hits = [];
-      if (ICON_IMPORT_RE.test(line) || ICON_CDN_RE.test(line)) hits.push('icon import');
+      if (LUCIDE_IMPORT_RE.test(line)) {
+        // Only the theme toggle's Sun and Moon may come from Lucide.
+        const names = ((line.match(/\{([^}]*)\}/) || [])[1] || '').split(',').map((s) => s.trim().split(/\s+as\s+/)[0]).filter(Boolean);
+        if (!names.length || names.some((n) => !LUCIDE_ALLOWED.has(n))) hits.push('Lucide icon other than Sun or Moon');
+      } else if (ICON_IMPORT_RE.test(line) || ICON_CDN_RE.test(line) || GOOGLE_ICON_FONT_RE.test(line)) hits.push('icon import');
       if (ext === '.json' && ICON_DEP_RE.test(line)) hits.push('icon dependency');
+      if (ext !== '.json' && FA_PAID_CLASS_RE.test(line)) hits.push('paid Font Awesome style');
+      if (FA_KIT_RE.test(line)) hits.push('Font Awesome Kit script');
+      return hits;
+    }
+  },
+  {
+    id: 'font-stream',
+    label: 'Font streamed from a font service; self-host every font file (Section 2, see typography.md)',
+    ext: CODE_EXT,
+    test(line) {
+      return FONT_STREAM_RE.test(line) && !GOOGLE_ICON_FONT_RE.test(line) ? ['font service'] : [];
+    }
+  },
+  {
+    id: 'icon-bundle',
+    label: 'Full Font Awesome stylesheet or CDN copy; install only the icons used (Section 4, see icons-and-media.md)',
+    ext: CODE_EXT,
+    test(line) {
+      const hits = [];
+      if (FA_BUNDLE_RE.test(line)) hits.push('full stylesheet');
+      if (FA_CDN_RE.test(line)) hits.push('CDN copy');
       return hits;
     }
   },
@@ -286,7 +325,10 @@ function findProjectRoot(startDir, fallback) {
 function loadExceptions(root) {
   try {
     const cfg = JSON.parse(fs.readFileSync(path.join(root, '.app-standards.json'), 'utf8'));
-    return Array.isArray(cfg.exceptions) ? cfg.exceptions.filter((e) => e && typeof e.rule === 'string') : [];
+    const list = Array.isArray(cfg.exceptions) ? cfg.exceptions.filter((e) => e && typeof e.rule === 'string') : [];
+    // A project that chose another icon set on purpose skips the icon-set check.
+    if (typeof cfg.iconSet === 'string' && cfg.iconSet && cfg.iconSet !== 'font-awesome-free') list.push({ rule: 'icon-set', reason: 'iconSet: ' + cfg.iconSet });
+    return list;
   } catch (e) {
     return [];
   }

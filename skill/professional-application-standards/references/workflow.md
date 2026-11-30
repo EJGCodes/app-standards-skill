@@ -7,20 +7,22 @@ At the start of a new project, ask the builder (together with any other setup qu
 - The details needed for legal pages (listed in `legal-and-privacy.md`).
 - Brand colors. If the user has none, show a few accent color options as swatches and wait for a choice. If the user doesn't answer, pick one, say which and why, and record it in the project file.
 - The default theme: light unless the builder wants dark. The other theme is always available.
-- A logo and favicon. Without a logo, set the site name as text in the site's typeface. Without a favicon, use a generic neutral placeholder and list it under "Open content placeholders."
+- A logo and favicon. Without a logo, set the site name as text in the site's main font, with nothing beside it (see `icons-and-media.md`). Without a favicon, use a generic neutral placeholder and list it under "Open content placeholders."
 - Whether the application is creative, if unclear.
 - Which frontend to use, if unclear (see Frontend and Hosting).
+- Icons only if the user brings them up. Otherwise use Font Awesome Free without asking.
+- **[Trials]** Whether the trial collects a card (always recommend it), the trial length, and the price after the trial.
 
 If the builder does not answer the legal questions, build with labeled placeholder fields and ask again after the first build is done. Never ask for personal information about team members.
 
 ## Creative Applications
-Creative applications are those whose main purpose is art, design, media, games, entertainment or personal expression. If unclear, ask. Several rules differ for them: the icon set (Font Awesome), a more personal tone on error pages, and longer sessions.
+Creative applications are those whose main purpose is art, design, media, games, entertainment, or personal expression. If unclear, ask. Several rules differ for them: how icons are colored and framed, a more personal tone on error pages, and longer sessions.
 
 ## Frontend and Hosting
 - Leave the frontend choice open unless the user specifies one, with one requirement: **[Web] [Public]** public pages must be server-rendered or statically generated, so search engines and social preview bots can read them. A client-only app is allowed only for pages behind login.
-- Recommend **Next.js, SvelteKit or Nuxt** for apps with accounts or a backend, and **Astro** for content-focused public sites.
+- Recommend **Next.js, SvelteKit, or Nuxt** for apps with accounts or a backend, and **Astro** for content-focused public sites.
 - When the app has accounts and the user still chooses a client-only frontend, follow the client-side rules in `security.md` and note the tradeoff in the delivery summary.
-- **[Web]** Host on Vercel unless the user specifies otherwise. Always write the header, redirect and clean URL configuration for whichever host is used.
+- **[Web]** Host on Vercel unless the user specifies otherwise. Always write the header, redirect, and clean URL configuration for whichever host is used.
 
 ## Native and Desktop Applications
 - Skip rules tagged **[Web]**.
@@ -38,9 +40,9 @@ Creative applications are those whose main purpose is art, design, media, games,
 
 ## Plugin Tools
 When this skill is installed as part of the app-standards plugin, these tools are also available:
-- **Project file:** `.app-standards.json` in the project root records the project's tags, app type, frontend, host, brand choices and approved rule exceptions. Read it at the start of any work on the project. When the user explicitly overrides a rule, record the exception there. Format in `project-file.md`.
+- **Project file:** `.app-standards.json` in the project root records the project's tags, app type, frontend, host, brand choices, and approved rule exceptions. Read it at the start of any work on the project. When the user explicitly overrides a rule, record the exception there. Format in `project-file.md`.
 - **Lint hook:** after each file edit, a hook may report possible violations. Fix each one, or, if the user explicitly approved it, record it as an exception in the project file.
-- **End-of-turn check:** lists any dashes, separator characters, banned fonts, encoded images or pasted icon drawings, and banned section titles left in files changed during the turn. Fix every one before finishing. After two attempts, the check lets the turn end, and anything still open goes in the delivery summary.
+- **End-of-turn check:** lists any dashes, separator characters, banned fonts, encoded images, or pasted icon drawings, and banned section titles left in files changed during the turn. Fix every one before finishing. After two attempts, the check lets the turn end, and anything still open goes in the delivery summary.
 - **Commands:** `/app-standards:new-app` (project setup), `/app-standards:audit` (find problems and save them), `/app-standards:fix` (fix saved problems in phases, auditing first if needed) and `/app-standards:launch-tasks` (builder launch checklist).
 - **Agents:** `standards-reviewer` (read-only; audits and verifies) and `standards-fixer` (fixes one phase of findings at a time).
 

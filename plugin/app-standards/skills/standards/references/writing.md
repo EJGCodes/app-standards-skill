@@ -1,18 +1,27 @@
 # Writing
 
-Read this before writing any content, labels, messages or emails. These rules apply to visible content, code comments, commit messages, READMEs, documentation, email templates and legal pages. They do not apply to the delivery summary or chat messages after the build.
+Read this before writing any content, labels, messages, or emails. These rules apply to visible content, code comments, commit messages, READMEs, documentation, email templates, and legal pages. They do not apply to the delivery summary or chat messages after the build.
+
+## Lists, Case, and Punctuation
+- Use the Oxford comma before the last item in a list of three or more ("red, white, and blue"), unless the user says otherwise.
+- Use title case for footer section titles and navbar labels ("About Us," "Help Center"). Other titles keep their normal case.
+- Titles use proper punctuation, including apostrophes and question marks ("What's Included in the Pro Plan?").
+
+## Links and Buttons
+- Actions and next steps use buttons, not links inside a sentence, unless two or three buttons already sit below that text.
+- Long-form text (articles, documentation, legal pages, and help content) may still link to other pages within sentences.
 
 ## Quotes and Language
-- Visible text uses curly quotes and apostrophes (“ ” ‘ ’). Code, attribute values and data keep straight quotes.
-- Mark brand names, product names, code and technical identifiers with `translate="no"` so browser translation leaves them unchanged.
+- Visible text uses curly quotes and apostrophes (“ ” ‘ ’). Code, attribute values, and data keep straight quotes.
+- Mark brand names, product names, code, and technical identifiers with `translate="no"` so browser translation leaves them unchanged.
 
 ## Punctuation
-- No em dashes, en dashes used as dashes, or spaced hyphens used as dashes. Use commas, colons, periods or parentheses instead.
-- No separator characters between inline items: no middle dot (·), bullet (•), dot operator (⋅) or vertical bar (|), including their HTML entities (`&middot;`, `&bull;`). Instead of "5 min read · March 4," use spacing between separate elements, separate lines, or a divider drawn with CSS.
+- No em dashes, en dashes used as dashes, or spaced hyphens used as dashes. Use commas, colons, periods, or parentheses instead.
+- No separator characters between inline items: no middle dot (·), bullet (•), dot operator (⋅), or vertical bar (|), including their HTML entities (`&middot;`, `&bull;`). Instead of "5 min read · March 4," use spacing between separate elements, separate lines, or a divider drawn with CSS.
 - No half-sentences or sentence fragments for emphasis.
 
 ## Calls to Action and Buttons
-Every call to action, button and instruction names the action or the outcome.
+Every call to action, button, and instruction names the action or the outcome.
 
 **Good:** "Create account," "Download the report," "Book a 30-minute call," "Retry upload," "Save and continue," "Next: Choose your workspace," "Skip for now."
 
@@ -26,15 +35,16 @@ Every call to action, button and instruction names the action or the outcome.
 - Banned: a general message with nothing after it, such as "Something went wrong" or "An error occurred" on its own.
 - Write in a positive, problem-solving tone, including errors: focus on what the user can do next, never on blame.
 - Any button in a message names its action.
-- This applies to errors, notices, toasts, confirmations and empty states.
+- This applies to errors, notices, toasts, confirmations, and empty states.
 - Never show raw error codes or stack traces.
-- Exception: sign-in, sign-up and password reset use the generic messages in `accounts-and-onboarding.md` so they never reveal whether an account exists.
+- Exception: sign-in, sign-up, and password reset use the generic messages in `accounts-and-onboarding.md` so they never reveal whether an account exists.
 
 ## Content Volume
 - Include only as much content in each section as is necessary.
 - Choose the number of items from the content, never from habit. A section with 2 or 5 real items stays at 2 or 5.
 - Use three items only when the real content has exactly three. Never pad or trim content to reach three.
-- A number in a title or introduction ("4 steps," "Five reasons") must match the number of items that follow. Avoid numbers in titles unless the count helps the reader.
+- Avoid numbers in section titles. Write "The Components," not "The Six Components."
+- A number in an introduction must match the number of items that follow.
 
 ## Section Titles
 Section titles describe the actual content, ideally as a specific statement or a "how" or "what" question about it.
@@ -45,7 +55,7 @@ Section titles describe the actual content, ideally as a specific statement or a
 
 ## Truthfulness
 - All content must be truthful about the site.
-- No fake reviews, testimonials, user counts, client logos, statistics or other unsupported claims.
+- No fake reviews, testimonials, user counts, client logos, statistics, or other unsupported claims.
 - When real content isn't available, use clearly marked placeholders (such as "[Customer quote]"), and list every one under "Open content placeholders" in the delivery summary.
 - Never use placeholders in public machine-readable data (JSON-LD, Open Graph, security.txt). Leave unconfirmed fields out.
 

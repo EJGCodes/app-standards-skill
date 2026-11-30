@@ -1,30 +1,27 @@
 # Components
 
-Read this before building cards, buttons, navbar controls, tooltips, download buttons, the theme toggle, or any title. Every component also follows the color, typography and spacing rules in SKILL.md.
+Read this before building buttons, cards, bento grids, timelines, tooltips, or download buttons. Every component also follows `visual-style.md` and `typography.md`. Navbar controls are in `navigation.md`, icons in `icons-and-media.md`, and the theme toggle in `accessibility-and-theming.md`.
 
 ## Interaction States
 
-Every interactive element has every state below that applies to it. A component with no visible hover, pressed and focus response is incomplete.
+Every interactive element has every state below that applies to it. A component with no visible hover, pressed, and focus response is incomplete.
 
 | Component | Hover | Pressed | Keyboard focus | Disabled | Loading |
 |---|---|---|---|---|---|
 | Primary button | Darker shade of the accent | Scales to about 0.97 | Solid outline with an offset | Faded, `not-allowed` cursor | Spinner replaces the label; width stays the same |
 | Secondary button | Tonal background appears or darkens | Scales to about 0.97 | Solid outline with an offset | Faded, `not-allowed` cursor | Spinner |
-| Icon button | Tonal rounded square appears behind the icon | Scales to about 0.95 | Solid outline around the rounded square | Faded | Spinner in place of the icon |
-| Card | Border or background shade changes, and the card lifts 2 px with `transform` | Scales to about 0.99 | Solid outline around the whole card | Faded | Skeleton matching the card |
+| Icon button | Grows to about 1.08 and a tonal rounded square appears behind the icon | Scales to about 0.95 | Solid outline around the rounded square | Faded | Spinner in place of the icon |
+| Clickable card | Border or background shade changes, and the card lifts 2 px with `transform` | Scales to about 0.99 | Solid outline around the whole card | Faded | Skeleton matching the card |
+| Card that isn't clickable | No hover animation (see Cards) | Not applicable | Not applicable | Not applicable | Skeleton matching the card |
 | Link | Underline appears or thickens | Darker shade | Solid outline | Not applicable | Not applicable |
 | Input | Border darkens | Not applicable | Accent border plus solid outline | Faded, neutral background | Not applicable |
 | Toggle, checkbox, radio | Tonal ring or background | Scales slightly | Solid outline | Faded | Not applicable |
 
-- Hover, pressed and focus states always have more contrast than the resting state, never less.
-- Transitions last 120 to 200 ms with an ease-out curve, using `transform`, `opacity`, `background-color`, `border-color` and `color` only. Name each property; never `transition: all`.
-- States never use shadows (Section 1). Depth comes from shade, border and movement.
+- Hover, pressed, and focus states always have more contrast than the resting state, never less.
+- Transitions last 120 to 200 ms with an ease-out curve, using `transform`, `opacity`, `background-color`, `border-color`, and `color` only. Name each property; never `transition: all`.
+- States never use shadows (`visual-style.md`). Depth comes from shade, border, and movement.
 - With reduced motion on, keep the color changes and remove the movement and scaling.
 - Pointer-only states (hover) never carry information that keyboard and touch users can't get.
-
-## Corner Radius
-- Take every radius from the radius scale (Section 1).
-- A child element's radius is never larger than its parent's. When elements are nested with padding between them, make the curves concentric: inner radius = outer radius minus the padding (never below zero).
 
 ## Cards
 
@@ -33,10 +30,13 @@ Every interactive element has every state below that applies to it. A component 
 - Do not use a card for a single block of text, for data people compare across columns on desktop (use a table), or for long lists of simple items (use list rows).
 
 ### Structure
-- Every card shows an image or an icon from the project's icon set. Never a card with text alone.
+- Cards rarely contain only a heading and text. Use a text-only card only when the layout calls for simple cards. Most cards include a visual: a small icon from the project's icon set, an image, or an animated or interactive visual of what the card's text describes.
+- When the user hasn't provided visuals, fill the space with free stock images and animated or interactive cards instead of large blocks of text. Every visual shows what the card is about; decorative filler is still banned (`icons-and-media.md`).
 - Images use one fixed aspect ratio across a group (16:9 or 4:3), fill their area with `object-fit: cover` without stretching, and have alt text. When an item has no image, show a relevant icon in the same space.
+- Icons in cards are never tilted or rotated, and never animated.
 - Every card in a group has the same internal order: image or icon, title, details, actions.
 - At most one primary and one secondary action. More actions go in a "More options" menu.
+- Cards in the same section, or covering the same topic, have buttons of identical size in the same position, so they line up across the row.
 
 ### Clickable cards
 - When the whole card opens something, the card title is the one real link, stretched over the whole card with a positioned `::after`. Never put a link or button inside another link.
@@ -46,39 +46,32 @@ Every interactive element has every state below that applies to it. A component 
 ### Grids
 - Use CSS grid with `repeat(auto-fill, minmax(<min>, 1fr))` so columns adjust to the available width.
 - Cards in a row are the same height. Make each card a flex column and push the actions to the bottom with `margin-top: auto`, so actions line up even when the text above them differs in length.
-- Use the same gap between cards as the spacing scale defines for grids.
+- Use the same gap between cards as the spacing scale defines for grids, horizontally and vertically.
+- Grids and cards in a designated layout never leave an empty space where a card could go, such as a shorter card with blank space under it beside a taller one, or a gap in a bento grid.
+- When the cards don't fill the last row, first choose a column count that divides them evenly. Otherwise, let the last card span the row only when its design works at that width (such as a horizontal layout with the image beside the text), or rebalance the card sizes as a bento grid. Cards never look stretched: images keep their aspect ratio, and text lines stay a readable length.
+
+### Hover and animation
+- Clickable cards use the clickable card states in the interaction table.
+- Cards that aren't clickable never animate on hover unless the user asks for it. When the user asks vaguely for animation in an area, fade the section in as it enters the screen instead.
+- When the user does ask for hover animation on cards, it plays once, or has a cooldown before it can play again.
 
 ### Spacing and text
 - One padding size for all cards, from the spacing scale (16 px on mobile and 24 px on wider screens unless the design system says otherwise).
 - One consistent gap between every element inside a card.
-- Never position text absolutely inside a card. Text must never overlap images, badges, icons or other text.
+- Never position text absolutely inside a card. Text must never overlap images, badges, icons, or other text.
 - Body text in cards uses a line height between 1.4 and 1.6.
 - Descriptions longer than the card allows are shortened in the content itself, not hidden behind an ellipsis.
 - Test every card group with text 40% longer than normal, with the browser text size at 200%, and at every test width.
 
-## Titles
-
-- A title (page, section, card or navbar label) fits on one line on typical displays.
-- On small displays (under 768 px), a title may wrap to two lines at most. Never three.
-- Never cut a title off with an ellipsis.
-- Keep titles Claude writes short: about 40 characters or fewer for section titles, and short enough for the card width on card titles.
-- Shrink title sizes slightly on small screens with `clamp()`.
-- Titles that come from users or data (a long product name) may wrap to two lines inside cards, and the card leaves room so nothing overlaps.
-- Section titles describe the actual content (see `writing.md` for banned vague titles).
-
-## Navbar Icon Buttons
-
-Icon buttons in the navbar (search, theme toggle, menu, account, cart, notifications):
-- Show only the icon at rest: no border, outline or background.
-- Show a tonal rounded square behind the icon on hover and keyboard focus.
-- Keep an invisible tap area of at least 44×44 px.
-- Have an accessible name (`aria-label`) and a tooltip with the same text.
-- Use the project's icon set, referenced by name.
+## Bento Grids and Timelines
+- Use bento grids (cards of different sizes in one grid) where they fit the content, especially to break up what would otherwise be a wall of text.
+- A page that is entirely or mostly a timeline or a list of steps shows each step as a card.
+- Timeline and step cards never use eyebrow labels such as "Step 1" above their title.
 
 ## Tooltips
 
 ### When to use them
-- Inline help comes first. Anything the user needs to complete a task goes in a visible label, helper text or instructions, never only in a tooltip.
+- Inline help comes first. Anything the user needs to complete a task goes in a visible label, helper text, or instructions, never only in a tooltip.
 - Use tooltips only for short supplementary hints and to name icon-only buttons.
 - Every tooltip's information is also available on touch devices, which have no hover: through a visible label, or a help button that opens a popover when tapped.
 
@@ -96,29 +89,23 @@ Icon buttons in the navbar (search, theme toggle, menu, account, cart, notificat
 
 ### Content
 - A few words to one short sentence.
-- No links, buttons or other interactive elements. Content that needs them goes in a popover.
+- No links, buttons, or other interactive elements. Content that needs them goes in a popover.
 
 ### Position and style
 - Open above the element by default, and flip to another side near the edges of the screen so the whole tooltip stays visible.
 - Start the appear animation from the side nearest the element.
 - Use the theme's colors with a contrasting background or a border (never a shadow), meet the contrast requirements in light and dark mode, and use a radius from the scale.
 
-## Theme Toggle
-
-- Use the icon set's standard icons: `light_mode` and `dark_mode` in Material Symbols, or `sun` and `moon` in Font Awesome. Never custom-drawn or decorative icons.
-- The icon shows the mode the user will switch to, and the label matches ("Switch to dark mode").
-- It sits in the navbar's right-hand group (see `layout-patterns.md`).
-- It is a navbar icon button and follows those rules.
+## Corner and Edge Popouts
+- A popout that slides out from a screen corner or edge (such as a toast, a chat panel, or a cookie notice in a corner) sits flush against the screen edges nearest to it, with no gap.
+- Its corners that touch a screen edge are square, unless the user asks for them rounded. Its corners away from the edges may be rounded.
+- The content inside keeps its padding and respects safe areas (`env(safe-area-inset-*)`).
+- Dropdowns and tooltips are anchored to a control, not the screen, and aren't affected.
 
 ## Download Buttons
 
-- Downloads use a real button with a download icon (`download` in Material Symbols, `download` in Font Awesome) and a label naming the file and format, such as "Download report (PDF)". Never show the file size in the button.
+- Downloads use a real button with the icon set's download icon (`download` in Font Awesome) and a label naming the file and format, such as "Download report (PDF)". Never show the file size in the button.
 - The link uses the `download` attribute, and the server sends `Content-Disposition: attachment` with the correct `Content-Type`, so the file saves instead of opening.
 - Large files show download progress.
 - Never a bare text link such as "here" or "download."
 
-## Icons and Image Data
-
-- Reference every icon from the project's icon set by name, such as `<span class="material-symbols-rounded">download</span>` or the icon set's own component. Never paste an icon's SVG drawing data (`<path d="...">`) into the code.
-- Images, logos and fonts are always separate files referenced by path. Never encode them into the code as `data:` strings (such as `data:image/png;base64,...`).
-- A logo the user provides as an SVG file is used as that file, not pasted inline.

@@ -64,14 +64,22 @@ prepare() {
 }
 
 excepted() {
-  [ -n "$CONFIG" ] && grep -q "\"rule\"[[:space:]]*:[[:space:]]*\"$1\"" "$CONFIG"
+  [ -n "$CONFIG" ] || return 1
+  if [ "$1" = "icon-set" ] && grep -q '"iconSet"[[:space:]]*:' "$CONFIG" && ! grep -q '"iconSet"[[:space:]]*:[[:space:]]*"font-awesome-free"' "$CONFIG"; then
+    return 0
+  fi
+  grep -q "\"rule\"[[:space:]]*:[[:space:]]*\"$1\"" "$CONFIG"
 }
 
 REPORT=""
-add() { # id label pattern
+add() { # id label pattern [exclude pattern]
   excepted "$1" && return
   local hits
-  hits="$(grep -nE -- "$3" "$FILE" 2>/dev/null | head -5 | cut -c1-130)"
+  if [ -n "$4" ]; then
+    hits="$(grep -nE -- "$3" "$FILE" 2>/dev/null | grep -viE -- "$4" | head -5 | cut -c1-130)"
+  else
+    hits="$(grep -nE -- "$3" "$FILE" 2>/dev/null | head -5 | cut -c1-130)"
+  fi
   [ -n "$hits" ] && REPORT="$REPORT
   [$1] $2
 $(printf '%s\n' "$hits" | sed 's/^/    line /')"
@@ -91,7 +99,7 @@ gate_checks() {
     add separator "Separator character between inline items (Section 7)" "$SEP"
   fi
   if [ "$CODE" -eq 1 ]; then
-    add banned-font "Banned font (Section 2, see fonts.md)" "$CTX.*(^|[^A-Za-z])$FONTS([^A-Za-z]|$)|(^|[^A-Za-z])$FONTS([^A-Za-z]|$).*$CTX"
+    add banned-font "Banned font (Section 2, see typography.md)" "$CTX.*(^|[^A-Za-z])$FONTS([^A-Za-z]|$)|(^|[^A-Za-z])$FONTS([^A-Za-z]|$).*$CTX"
     add encoded-asset "Encoded image or font, or pasted icon drawing data (Section 4)" "data:(image|font|audio|video|application/(font|x-font|octet-stream))[^,[:space:]\"')]*[;,]|<path[^>]*[[:space:]]d[[:space:]]*=[[:space:]]*[{]?[[:space:]]*[\"'][^\"']{60,}"
   fi
   case "$EXT" in
@@ -102,9 +110,18 @@ gate_checks() {
 
 flag_checks() {
   if [ "$CODE" -eq 1 ]; then
-    add shadow "Shadow (Section 1 bans all shadows)" "(box|text)-shadow[[:space:]]*:[[:space:]]*[^n[:space:]]|drop-shadow\(|(boxShadow|textShadow)[[:space:]]*:|(class|className)[[:space:]]*=.*(^|[[:space:]\"'\`:])(drop-|text-)?shadow(-(sm|md|lg|xl|2xl|inner|xs|2xs)|[[:space:]\"'\`])"
-    add gradient "Gradient (Section 1 bans gradients)" "(linear|radial|conic)-gradient\(|bg-(gradient|linear|radial|conic)-"
-    add icon-set "Non-approved icon set (Section 4)" "(from|require\(|import)[[:space:]]*['\"](lucide|@lucide/|@heroicons/|react-feather|feather-icons|@tabler/icons|@phosphor-icons/|phosphor-react|@radix-ui/react-icons|ionicons)"
+    add shadow "Shadow (Section 1 bans all shadows; draw focus rings with outline, not box-shadow)" "(box|text)-shadow[[:space:]]*:[[:space:]]*[^n[:space:]]|drop-shadow\(|(boxShadow|textShadow)[[:space:]]*:|(class|className)[[:space:]]*=.*(^|[[:space:]\"'\`:])(drop-|text-)?shadow(-(sm|md|lg|xl|2xl|inner|xs|2xs)|[[:space:]\"'\`])|(class|className)[[:space:]]*=[[:space:]]*[{]?[\"'\`][^\"'\`]*(^|[[:space:]\"'\`:])ring(-[1-9][0-9]*|-inset|-[a-z]+-[0-9]{2,3})?([[:space:]\"'\`]|$)"
+    add gradient "Gradient (Section 1 bans gradients; allowed for the landing page background, soft overlays on images, and loaders)" "(linear|radial|conic)-gradient\(|bg-(gradient|linear|radial|conic)-" "skeleton|shimmer|loader|loading|spinner"
+    add icon-set "Icon set other than Font Awesome Free, or a paid Font Awesome style (Section 4)" "(from|require\(|import)[[:space:]]*['\"](@heroicons/|react-feather|feather-icons|@tabler/icons|@phosphor-icons/|phosphor-react|@radix-ui/react-icons|ionicons|material-symbols|@material-symbols/|material-icons|@mui/icons-material|@fortawesome/(pro|sharp|duotone|sharp-duotone)-)|fonts\.googleapis\.com/(css2?|icon)\?family=Material\+(Symbols|Icons)|kit\.fontawesome\.com/|(^|[[:space:]\"'\`])fa-(light|thin|duotone|sharp|sharp-duotone|jelly|slab|chisel|etch|graphite|notdog|whiteboard|thumbprint|mosaic|pixel|utility|vellum)([[:space:]\"'\`]|$)"
+    if ! excepted icon-set; then
+      hits="$(grep -nE -- "(from|require\(|import\()[[:space:]]*['\"](lucide|@lucide/)" "$FILE" 2>/dev/null \
+        | grep -vE -- "import[[:space:]]*\{[[:space:]]*(Sun|Moon|SunIcon|MoonIcon)([[:space:]]+as[[:space:]]+[A-Za-z_]+)?([[:space:]]*,[[:space:]]*(Sun|Moon|SunIcon|MoonIcon)([[:space:]]+as[[:space:]]+[A-Za-z_]+)?)*[[:space:]]*,?[[:space:]]*\}" | head -5 | cut -c1-130)"
+      [ -n "$hits" ] && REPORT="$REPORT
+  [icon-set] Lucide icon other than Sun or Moon (Section 4)
+$(printf '%s\n' "$hits" | sed 's/^/    line /')"
+    fi
+    add font-stream "Font streamed from a font service; self-host every font file (Section 2)" "fonts\.googleapis\.com/css2?\?family=([^M]|M[^a]|Ma[^t])|fonts\.gstatic\.com|fonts\.bunny\.net|use\.typekit\.net|p\.typekit\.net|api\.fontshare\.com|fast\.fonts\.net|cloud\.typography\.com"
+    add icon-bundle "Full Font Awesome stylesheet or CDN copy (Section 4)" "font-?awesome[^\"'[:space:]]*/(css/)?all(\.min)?\.css|cdnjs\.cloudflare\.com/ajax/libs/font-awesome|cdn\.jsdelivr\.net/npm/@fortawesome|unpkg\.com/@fortawesome|use\.fontawesome\.com"
     add zoom-disabled "Zoom disabled (Section 13)" "user-scalable[[:space:]]*=[[:space:]]*(no|0)|maximum-scale[[:space:]]*=[[:space:]]*1([^0-9.]|$)|userScalable[[:space:]]*:[[:space:]]*false"
     add unsafe-html "Raw HTML or eval (Section 11)" "dangerouslySetInnerHTML|\.(inner|outer)HTML[[:space:]]*=[^=]|v-html[[:space:]]*=|\{@html |set:html[[:space:]]*=|(^|[^A-Za-z0-9_.])eval[[:space:]]*\(|new[[:space:]]+Function[[:space:]]*\("
     add sensitive-storage "Sensitive data in browser storage (Section 11)" "(localStorage|sessionStorage)\.setItem\([[:space:]]*['\"\`][^'\"\`]*([Tt]oken|[Aa]uth|[Ss]ession|[Jj]wt|[Uu]ser|[Ee]mail|[Pp]assword|[Ss]ecret|[Rr]efresh)"
@@ -124,7 +141,7 @@ $(printf '%s\n' "$hits" | sed 's/^/    line /')"
       fi ;;
   esac
   if [ "$BASE" = "package.json" ]; then
-    add icon-set "Non-approved icon set (Section 4)" "\"(lucide[a-z-]*|@lucide/[a-z-]+|@heroicons/[a-z-]+|react-feather|feather-icons|@tabler/icons[a-z-]*|@phosphor-icons/[a-z-]+|phosphor-react|@radix-ui/react-icons|ionicons)\"[[:space:]]*:"
+    add icon-set "Icon set other than Font Awesome Free, or a paid Font Awesome style (Section 4)" "\"(@heroicons/[a-z-]+|react-feather|feather-icons|@tabler/icons[a-z-]*|@phosphor-icons/[a-z-]+|phosphor-react|@radix-ui/react-icons|ionicons|material-symbols|@material-symbols/[a-z-]+|material-icons|@mui/icons-material|@fortawesome/(pro|sharp|duotone|sharp-duotone)-[a-z-]+|@awesome\.me/kit-[a-z0-9-]+)\"[[:space:]]*:"
   fi
   if [ "$BASE" = "vercel.json" ] && ! excepted vercel-config; then
     local v=""

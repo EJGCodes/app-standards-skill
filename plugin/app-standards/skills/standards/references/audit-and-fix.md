@@ -2,7 +2,7 @@
 
 Read this before auditing a project or fixing audit findings. This one procedure serves every environment:
 - The plugin's `/app-standards:audit` and `/app-standards:fix` commands run it.
-- Without the plugin, run it when the user asks to audit, review, check or fix a project against these standards.
+- Without the plugin, run it when the user asks to audit, review, check, or fix a project against these standards.
 
 The procedure has three main stages: **audit**, **plan**, and **fix in phases**, followed by a final report and cleanup. The findings file is the source of truth throughout. Never work from memory of earlier messages when the file holds the answer.
 
@@ -105,7 +105,7 @@ Severity:
 1. Read the phase's findings and linked decisions from the file. Read nothing else from earlier work.
 2. Reread the SKILL.md sections and reference files for the phase's sections only.
 3. Before each edit, find the finding's evidence text in its file. If it isn't there, mark the finding `needs-re-audit` and move on. Never guess where it moved.
-4. Fix only the findings in the phase. No unrelated changes, refactors or cleanup.
+4. Fix only the findings in the phase. No unrelated changes, refactors, or cleanup.
 5. If a fix needs a choice that no decision covers, mark it `needs-decision` and move on. Never make the choice silently.
 6. Make small targeted edits. Never reprint whole files into the conversation.
 7. Verify (below), update each finding's status and the phase's status in the file, and give the user a summary of three lines or fewer: fixed, still open, and the next phase.
@@ -138,7 +138,7 @@ Build the report from the findings file, never from memory:
 Clean up only after the final report is written, because the report is built from the findings file.
 
 - **Every finding is `fixed` or `skipped`:** delete `.app-standards/audit.json`, and the `.app-standards/` folder if it is now empty. Keep the `.gitignore` entry for future audits. Say in one line that the findings file was removed.
-- **Any finding is `open`, `still-open`, `needs-decision` or `needs-re-audit`:** keep the file, because it holds the evidence and decisions needed to finish later. Say in one line that it was kept and why, and that `/app-standards:fix clear` (or asking to clear the audit) removes it.
+- **Any finding is `open`, `still-open`, `needs-decision`, or `needs-re-audit`:** keep the file, because it holds the evidence and decisions needed to finish later. Say in one line that it was kept and why, and that `/app-standards:fix clear` (or asking to clear the audit) removes it.
 - **On a linked computer where deleting needs permission:** request it once. If the user declines, tell them where the file is so they can delete it themselves.
 - **In chat mode:** the file exists only in your workspace. Leave it out of everything you send, and nothing reaches the user's computer.
 
