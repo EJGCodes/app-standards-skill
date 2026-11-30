@@ -425,7 +425,8 @@ function scan(target) {
       reports.push(formatFile(path.relative(root, file), results));
     }
   }
-  const header = `app-standards lint scan of ${root}: ${files.length} files checked, ${count} possible violations in ${reports.length} files. ${exceptions.length} approved exceptions applied.`;
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const header = `app-standards lint scan of ${root}: ${plural(files.length, 'file')} checked, ${plural(count, 'possible violation')} in ${plural(reports.length, 'file')}. ${plural(exceptions.length, 'approved exception')} applied.`;
   process.stdout.write(header + (reports.length ? '\n\n' + reports.join('\n\n') : '') + '\n');
   process.exit(0);
 }

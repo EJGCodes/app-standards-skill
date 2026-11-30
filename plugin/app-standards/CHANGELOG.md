@@ -49,6 +49,10 @@ Several rules in this release are adapted from Vercel's [Web Interface Guideline
 - Grids never leave an empty space where a card could go, and never stretch a card to fill one.
 - Popouts from a screen corner sit flush against the nearest edges, with square corners on those sides unless rounded ones are requested.
 - Footer columns are at least 40 px apart on desktop and 32 px on small screens.
+- The README is rewritten, with a quick start, a table of common AI defaults and what the rules do instead, a real lint demo, and a diagram of the audit and fix flow. Installation, usage, the project file, and lint checks moved to a `docs/` folder, and the folder layout moved to `CONTRIBUTING.md`.
+- A marketplace file at the top of the repository, so the plugin installs straight from GitHub with `/plugin marketplace add EJGCodes/professional-application-skill`.
+- The plugin's marketplace owner and author are filled in, replacing a placeholder.
+- The lint scan summary uses singular words for a count of one ("1 file checked").
 
 ### Changed
 - SKILL.md now holds the key rules only, cut from about 6,500 words to about 3,200. Setup, tools, verification, and the delivery summary moved to a new `references/workflow.md`, and details that were repeated in SKILL.md now live only in their reference files. Every rule was checked to still exist after the move.

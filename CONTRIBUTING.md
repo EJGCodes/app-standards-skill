@@ -1,0 +1,50 @@
+# Contributing
+
+Issues and pull requests are welcome, from typo fixes to new rules.
+
+## Changing a rule
+
+- Keep each rule in one section, and refer to it from other sections instead of repeating it.
+- Add or update its check in `verification-checklist.md`.
+- If a pattern search can check the rule without false alarms, add the check to both `lint.js` and `lint.sh`, and keep their results the same.
+- Make the same change in both copies of the rules, `plugin/app-standards/skills/standards/` and `skill/professional-application-standards/`. The two copies differ only in the `name` line of `SKILL.md`.
+- Write rule text the way the rules ask for app content: no dashes, the Oxford comma, and titles that describe what follows.
+
+## Releases
+
+- Update the version in `plugin.json` and in both `SKILL.md` files, and add an entry to `CHANGELOG.md`.
+- Versions use two numbers, such as 2.3. A third number is only for a fix to an existing release, such as 2.3.1.
+- The plugin folder keeps its own README, license, and changelog so it can work as a repository on its own. Keep them in step with the files at the top of the repository.
+
+## Folder layout
+
+```
+.
+├── README.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── .claude-plugin/
+│   └── marketplace.json                     lets Claude Code install from this repository
+├── docs/                                    installation, usage, the project file, and lint checks
+├── examples/
+│   └── lint-demo/                           the sample page scanned in the README demo
+├── plugin/
+│   └── app-standards/                       the plugin
+│       ├── .claude-plugin/                  plugin.json and marketplace.json
+│       ├── skills/
+│       │   ├── standards/                   the rules, 21 reference files, and the lint script
+│       │   ├── new-app/
+│       │   ├── audit/
+│       │   ├── fix/
+│       │   └── launch-tasks/
+│       ├── agents/                          standards-reviewer and standards-fixer
+│       └── hooks/
+│           ├── hooks.json
+│           └── scripts/                     hook launcher and session start, in Node and bash
+└── skill/
+    └── professional-application-standards/  the standalone skill
+        ├── SKILL.md
+        ├── references/
+        └── scripts/                         the lint script
+```
