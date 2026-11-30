@@ -19,7 +19,7 @@ It comes in two forms. The Claude plugin adds commands, a separate reviewer that
 In Claude Code:
 
 ```bash
-/plugin marketplace add EJGCodes/professional-application-skill
+/plugin marketplace add EJGCodes/app-standards-skill
 /plugin install app-standards@app-standards-marketplace
 ```
 
