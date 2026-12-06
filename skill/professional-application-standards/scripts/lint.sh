@@ -44,9 +44,13 @@ prepare() {
   if [ -n "$CLAUDE_PLUGIN_ROOT" ]; then
     case "$FILE" in "$CLAUDE_PLUGIN_ROOT"/*) return 1 ;; esac
   fi
+  ENVFILE=0
+  case "$(basename "$FILE")" in .env|.env.*) ENVFILE=1 ;; esac
   EXT=".${FILE##*.}"
   EXT="$(printf '%s' "$EXT" | tr 'A-Z' 'a-z')"
+  [ "$ENVFILE" -eq 1 ] && EXT=".env"
   case "$EXT" in
+    .env) CODE=0 ;;
     .html|.htm|.css|.scss|.sass|.less|.js|.jsx|.ts|.tsx|.mjs|.cjs|.vue|.svelte|.astro|.mdx) CODE=1 ;;
     .md|.txt|.json) CODE=0 ;;
     *) return 1 ;;
@@ -130,6 +134,19 @@ $(printf '%s\n' "$hits" | sed 's/^/    line /')"
     add transition-all "transition: all animates unintended properties (Section 5)" "transition(-property)?[[:space:]]*:[[:space:]]*all([^A-Za-z-]|$)|(^|[[:space:]\"'\`])transition-all([[:space:]\"'\`]|$)"
     add outline-removed "Focus outline removed; needs a visible :focus-visible replacement (Section 9)" "outline[[:space:]]*:[[:space:]]*(none|0)([^0-9.]|$)|(^|[[:space:]\"'\`:])outline-none([[:space:]\"'\`]|$)"
   fi
+  if [ "$CODE" -eq 1 ] || [ "$ENVFILE" -eq 1 ]; then
+    add public-secret "Secret exposed to the frontend; keep it on the server and read it at runtime (Section 11)" "(NEXT_PUBLIC|VITE|EXPO_PUBLIC|REACT_APP|NUXT_PUBLIC|PUBLIC|GATSBY|VUE_APP)_[A-Z0-9_]*(SECRET|PRIVATE|SERVICE_ROLE|PASSWORD|TOKEN|API_KEY|ACCESS_KEY|_KEY)([^A-Za-z0-9_]|$)|(sk|rk)_(live|test)_[A-Za-z0-9]{8,}|sb_secret_[A-Za-z0-9_-]{8,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC )?PRIVATE KEY-----" "(NEXT_PUBLIC|VITE|EXPO_PUBLIC|REACT_APP|NUXT_PUBLIC|PUBLIC|GATSBY|VUE_APP)_[A-Z0-9_]*(ANON|PUBLISHABLE|PUBLIC_KEY|SITE_KEY|MEASUREMENT_ID|CLIENT_ID|FIREBASE_API_KEY|MAPS_API_KEY|MAPBOX)"
+  fi
+  case "$EXT" in
+    .html|.htm|.jsx|.tsx|.vue|.svelte|.astro|.mdx|.js|.ts|.mjs|.cjs)
+      if ! excepted unicode-icon; then
+        hits="$(grep -nE -- "<(button|a|Button|IconButton|Link|NavLink)([[:space:]>]|$)|role[[:space:]]*=[[:space:]]*[\"']button[\"']" "$FILE" 2>/dev/null \
+          | grep -E -- "[>}][^<]*(✓|✔|✕|✖|✗|✘|×|←|↑|→|↓|➔|➜|➤|▲|▶|►|▼|◀|☰|⋮|⋯)" | head -5 | cut -c1-130)"
+        [ -n "$hits" ] && REPORT="$REPORT
+  [unicode-icon] Unicode character used as an icon in a control; use the icon set instead (Section 4)
+$(printf '%s\n' "$hits" | sed 's/^/    line /')"
+      fi ;;
+  esac
   case "$EXT" in
     .html|.htm|.jsx|.tsx|.vue|.svelte|.astro|.mdx)
       if ! excepted title-tooltip; then

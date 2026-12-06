@@ -26,6 +26,13 @@ const SKIP_FILES = new Set([
   '.app-standards.json'
 ]);
 
+const ENV_FILE_RE = /^\.env(?:\.[\w.-]+)?$/;
+// Frontend env prefixes expose a value to the browser; names like these must never hold a secret.
+const PUBLIC_ENV_SECRET_RE = /\b(?:NEXT_PUBLIC|VITE|EXPO_PUBLIC|REACT_APP|NUXT_PUBLIC|PUBLIC|GATSBY|VUE_APP)_(?![A-Z0-9_]*(?:ANON|PUBLISHABLE|PUBLIC_KEY|SITE_KEY|MEASUREMENT_ID|CLIENT_ID|FIREBASE_API_KEY|MAPS_API_KEY|MAPBOX))[A-Z0-9_]*(?:SECRET|PRIVATE|SERVICE_ROLE|PASSWORD|TOKEN|API_KEY|ACCESS_KEY|_KEY)\b/;
+const SECRET_VALUE_RE = /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{8,}|\bsb_secret_[A-Za-z0-9_-]{8,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/;
+// Unicode characters used as icons inside buttons, links, and controls.
+const UNICODE_ICON_RE = /[\u2713\u2714\u2715\u2716\u2717\u2718\u00D7\u2190-\u2193\u2794\u279C\u27A4\u25B2\u25B6\u25BA\u25BC\u25C0\u2630\u22EE\u22EF]/;
+const CONTROL_TAG_RE = /<(?:button|a|Button|IconButton|Link|NavLink)\b|role\s*=\s*["']button["']/;
 const CODE_EXT = new Set(['.html', '.htm', '.css', '.scss', '.sass', '.less', '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.vue', '.svelte', '.astro', '.mdx']);
 const TEXT_EXT = new Set([...CODE_EXT, '.md', '.txt', '.json']);
 const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.mdx', '.js', '.ts', '.mjs', '.cjs']);
@@ -273,6 +280,29 @@ const CHECKS = [
     }
   },
   {
+    id: 'public-secret',
+    label: 'Secret exposed to the frontend; keep it on the server and read it at runtime (Section 11, see security.md)',
+    ext: CODE_EXT,
+    envFiles: true,
+    test(line) {
+      const hits = [];
+      if (PUBLIC_ENV_SECRET_RE.test(line)) hits.push('secret in a public env variable');
+      if (SECRET_VALUE_RE.test(line)) hits.push('secret key value');
+      return hits;
+    }
+  },
+  {
+    id: 'unicode-icon',
+    label: 'Unicode character used as an icon in a control; use the icon set instead (Section 4, see icons-and-media.md)',
+    ext: MARKUP_EXT,
+    test(line) {
+      if (!CONTROL_TAG_RE.test(line)) return [];
+      // Look at the text between tags and in JSX expressions, not inside tag attributes.
+      const text = line.replace(/<[^>]*>/g, ' ');
+      return UNICODE_ICON_RE.test(text) ? ['unicode icon'] : [];
+    }
+  },
+  {
     id: 'transition-all',
     label: 'transition: all animates unintended properties (Section 5, see ux-patterns.md)',
     ext: CODE_EXT,
@@ -353,7 +383,7 @@ function shouldSkip(file, root) {
   if (/\.min\.(?:js|css)$/i.test(base) || /\.map$/i.test(base)) return true;
   const pluginRoot = process.env.CLAUDE_PLUGIN_ROOT;
   if (pluginRoot && path.resolve(file).startsWith(path.resolve(pluginRoot))) return true;
-  return !TEXT_EXT.has(path.extname(file).toLowerCase()) && !base.startsWith('tailwind.config');
+  return !TEXT_EXT.has(path.extname(file).toLowerCase()) && !base.startsWith('tailwind.config') && !ENV_FILE_RE.test(base);
 }
 
 function lintFile(file, root, exceptions) {
@@ -368,7 +398,7 @@ function lintFile(file, root, exceptions) {
   const lines = text.split(/\r?\n/);
   const results = [];
   for (const check of CHECKS) {
-    const applies = check.ext.has(ext) || (check.extraFiles && check.extraFiles.includes(base));
+    const applies = check.ext.has(ext) || (check.extraFiles && check.extraFiles.includes(base)) || (check.envFiles && ENV_FILE_RE.test(base));
     if (!applies) continue;
     const found = [];
     if (check.fileTest) {

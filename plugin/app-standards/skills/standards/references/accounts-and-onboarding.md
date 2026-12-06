@@ -43,8 +43,13 @@ These flows never reveal whether an account exists:
 - **Sign-up with a registered email:** show the normal "Check your email" screen. The email says "You already have an account" with a sign-in link.
 
 ## Brute-Force Protection
-- Slow down repeated failed sign-ins with increasing delays per account and per IP address. Never lock accounts outright.
+- Slow down repeated failed sign-ins with increasing delays per account and per IP address.
 - Apply strict per-recipient and per-country limits to text message codes and per-address limits to email codes, to block fraud and runaway sending costs.
+- Password reset links, email verification links, and email change links are single-use and expire after 15 minutes by default. One-time codes also expire after 15 minutes.
+- After 5 wrong sign-in attempts or code entries, or 5 requests for a new link or code, start a short cooldown (a wait, not a lockout). Tell the user exactly when they can try again, and never reveal whether the account exists.
+- A new link or code cancels the previous one.
+- Lock the account only after the cooldown has been triggered several times in a row (3 by default) with no successful attempt in between. Never lock it on the first failed attempts.
+- A lockout blocks password and code sign-in only. Email the owner right away with a secure unlock link, and unlock automatically after 24 hours, so an attacker can't keep the real owner out for good.
 
 ## Two-Factor Authentication
 - Offer it in every app with accounts, supporting authenticator app codes, text message codes, email codes, and passkeys.
@@ -84,7 +89,7 @@ A dedicated account area (such as `/account`; a settings screen in native apps),
 
 Rules:
 - Users can connect and disconnect sign-in providers. Disconnecting the last sign-in method is blocked.
-- Changing the password, email, two-factor settings, or connected providers, deleting the account, and changing payment details all require re-entering the password (or a two-factor check for accounts without a password).
+- Changing the password, email, two-factor settings, or connected providers, deleting the account, and changing payment details all require re-entering the password (or a two-factor check for accounts without a password), plus a two-factor check when the user has two-factor authentication turned on.
 - After a password change or "Sign out of all other devices," revoke every other session immediately.
 
 ## Data Export
@@ -101,4 +106,4 @@ Cancelling a subscription or trial, deleting an account, and requesting data del
 Account deletion details (14-day grace period, retained records) are in `legal-and-privacy.md`.
 
 ## Security Notifications
-Email the user when their password, email, two-factor settings, or connected providers change, and when someone signs in from a new device. These are required transactional messages and cannot be unsubscribed from.
+Email the user when their password, email, two-factor settings, connected providers, or payment details change, and when someone signs in from a new device. Each email says what changed and when, and links to a page for securing the account if it wasn't them. An email change notifies both the old and the new address. These are required transactional messages and cannot be unsubscribed from.

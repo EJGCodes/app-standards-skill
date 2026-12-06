@@ -19,6 +19,9 @@ With a different backend, apply the equivalent per-user authorization check on e
 ## Server Rules
 - Require authentication and authorization on API endpoints to send a request or return data.
 - Keep API keys and sensitive info on the server, and allow changes only through server-side access.
+- Secrets never reach the frontend in any form: not in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, and similar), the bundle, network responses, console output, logs, or browser storage.
+- Server functions read keys from the host's secret store when they run, never baked in at build time.
+- Keys that a service designs to be public and requires in the frontend are the exception, used only as that service documents: the Supabase anon (publishable) key with row-level security on, and the Stripe publishable key. Follow each external service's own requirements here.
 - The server makes the final decision on every action.
 - Protect admin routes and permission-restricted content on the server, not only by hiding them in the UI.
 - Encrypt sensitive data in transit and at rest, and lock record access.
@@ -27,6 +30,8 @@ With a different backend, apply the equivalent per-user authorization check on e
 
 ## Rate Limiting
 - Rate-limit everything possible, strictest on sign-in, sign-up, password reset, and form submissions.
+- Limit by user and by IP address, and return `429 Too Many Requests` with a `Retry-After` header.
+- Use the host's firewall and DDoS protection (such as the Vercel Firewall) in front of the app, with rate limit rules for the most-used and most expensive routes.
 - Rate-limit every feature that connects to an external API or service (AI, email, SMS, payments, maps, and similar), with per-user limits and an overall cap, within each provider's limits.
 - Sign-in and code-sending limits are in `accounts-and-onboarding.md` (brute-force protection).
 
@@ -34,15 +39,14 @@ With a different backend, apply the equivalent per-user authorization check on e
 - Use cookie-based sessions with `@supabase/ssr`, never the default localStorage session storage.
 - Session cookies are HttpOnly, Secure, and SameSite. Scope them to the exact subdomain that needs them.
 - In native apps, store tokens in the OS keychain or platform secure storage.
-- Browser storage (localStorage, sessionStorage, IndexedDB) holds only non-sensitive interface preferences.
-- Drafts and onboarding progress for logged-in users save to the server. Drafts for logged-out users stay in memory only.
-- Offline actions stay in memory until the connection returns.
+- Browser storage (localStorage, sessionStorage, IndexedDB) holds only non-sensitive interface preferences, plus the encrypted unsent work described in `connectivity-and-requests.md`.
+- Drafts and onboarding progress for logged-in users save to the server. While offline, and for logged-out users, unsent work is saved on the device, encrypted (see `connectivity-and-requests.md`). Every kind of saved draft expires (lifetimes in `ux-patterns.md`).
 - PWA offline caching covers only public pages and the app shell, never user data.
 
 ## Client-Only Frontends
 When the app has accounts and the user chooses a client-only frontend (such as React with Vite):
 - Route authentication through a small server-side function (such as a Supabase Edge Function) that sets HttpOnly session cookies.
-- Never fall back to storing tokens or user data in browser storage.
+- Never fall back to storing tokens or user data in browser storage. The encrypted unsent work in `connectivity-and-requests.md` is the only exception.
 - Note the tradeoff in the delivery summary.
 
 ## CSRF Protection
@@ -50,7 +54,7 @@ Protect every state-changing request (create, update, delete, payments, settings
 
 ## Data Exposure
 Never expose user data, tokens, or secure database content anywhere a user could find it:
-- localStorage, sessionStorage, or IndexedDB.
+- localStorage, sessionStorage, or IndexedDB (apart from the encrypted unsent work in `connectivity-and-requests.md`, which never holds sensitive data).
 - URL parameters or query strings.
 - Page source or JavaScript bundles.
 - Console output.
@@ -73,7 +77,15 @@ Never expose user data, tokens, or secure database content anywhere a user could
 - Auth and payment provider scripts (Google and Apple sign-in, Stripe.js) must load from the provider's servers. They are allowed by name in the CSP, exempt from self-hosting and Subresource Integrity, and loaded only on the pages that use them.
 
 ## OWASP Top 10
-- **Injection:** parameterized queries only, never string-built SQL.
+- **Injection:** treat every user input as data, never as code or commands, whatever field it comes from:
+  - SQL and NoSQL: parameterized queries only, never queries built from strings.
+  - HTML, CSS, and JavaScript: encode output for its context, and never insert user input into markup, style attributes, stylesheets, or scripts (see Cross-Site Scripting).
+  - Shell commands: never pass user input to a shell. Use APIs that take arguments as a list.
+  - File paths: never build a path from user input. Map it to an ID, and reject `..` and absolute paths.
+  - Email headers: strip line breaks from anything placed in a header.
+  - Templates: never compile user input as a template.
+  - CSV and spreadsheet exports: prefix cells starting with `=`, `+`, `-`, `@`, a tab, or a carriage return with an apostrophe so they can't run as formulas.
+  - Any other interpreter (regular expressions, LDAP, XML, log files): escape or validate input for it.
 - **Cross-site scripting:** see above.
 - **Broken access control:** row-level security and server-side authorization checks.
 - **Server-side request forgery:** block internal and private addresses in any feature that fetches a user-supplied URL.
@@ -112,11 +124,13 @@ Never expose user data, tokens, or secure database content anywhere a user could
 | Application type | Idle timeout | Maximum session |
 |---|---|---|
 | Financial, health, admin panels | 15 min | 12 hours |
-| Business and productivity apps | 30 min | 24 hours |
-| E-commerce and general consumer apps | 24 hours | 30 days |
-| Creative and low-risk apps | 7 days | 30 days |
+| Business and productivity apps | 45 min | None |
+| E-commerce and general consumer apps | 24 hours | None |
+| Creative and low-risk apps | 7 days | None |
 
+- A session ends only when the user is truly inactive: activity in any tab or on any device keeps it alive. Only financial, health, and admin apps also have a maximum session length.
 - Supabase's built-in inactivity timeout and session time-box are paid-plan features. Use them when available; otherwise enforce these timeouts in the application.
+- Signing out after an idle timeout is separate from the home screen reset in `ux-patterns.md`, which keeps the user signed in.
 - Warn the user 2 minutes before an idle logout, and save their unsaved work as a server-side draft.
 
 ## Logout and Expiry

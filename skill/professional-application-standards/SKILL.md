@@ -39,7 +39,8 @@ These rules keep applications professional, secure, and clean, and avoid the com
 | `references/typography.md` | Choosing any font, or styling any text or title |
 | `references/layout-patterns.md` | Laying out any page or app shell, or a landing page |
 | `references/icons-and-media.md` | Adding any icon, logo, image, video, or chart |
-| `references/ux-patterns.md` | Building loading states, interactions, motion, notices, flows, or error handling |
+| `references/ux-patterns.md` | Building loading states, interactions, motion, notices, permission requests, or flows |
+| `references/connectivity-and-requests.md` | Building anything that calls a server or API, saves the user's work, or takes payments |
 | `references/forms-and-data.md` | Building any form, input, data display, or database schema |
 | `references/writing.md` | Writing any content, labels, messages, or emails |
 | `references/navigation.md` | Building a navbar, mobile menu, dropdown, footer, or breadcrumbs |
@@ -68,181 +69,132 @@ When the user asks to audit, review, check, or fix a project against these stand
 
 Read `references/visual-style.md` first.
 
-### Musts
-- One main color and its shades, balanced as a general guide at 60% neutral backgrounds, 30% main color surfaces and elements, and 10% accent. Neutrals and status colors don't count as a second color.
-- Use the user's brand colors. Without them, offer main color options and let the user choose. Never pick a color scheme without asking.
-- Separate layers with borders, tonal shades, spacing, and a solid scrim behind modals. One corner radius scale and one spacing scale (4 or 8 px steps).
-
-### Don'ts
-- No shadows of any kind, including subtle ones. Focus rings use `outline`, never `box-shadow`.
-- No gradients, gradient blobs, liquid glass, radial orbs, dot grids, or grain textures, except the landing page gradient, soft overlays behind text on images, and loaders (see `references/visual-style.md`).
-- No highlighter pills, decorative pills or badges, or colored edge strips on any element.
-- No faint, nearly invisible textures or shapes in backgrounds.
+- One main color and its shades, balanced as a general guide at 60% neutrals, 30% main color, and 10% accent. Use the user's brand colors, or offer options for them to choose. Never pick a color scheme without asking.
+- No shadows of any kind (focus rings use `outline`), and no gradients outside the listed exceptions.
+- No liquid glass, radial orbs, dot grids, grain textures, highlighter pills, decorative badges, colored edge strips, or faint background textures.
 
 ## 2. Typography
 
 Read `references/typography.md` first.
 
-### Musts
-- One main typeface, two at most: an approved font, the user's font, or one that passes every criterion. Always self-host font files. Never stream fonts from a font service.
-- A clear size hierarchy, with text in clean contrast with whatever it sits on.
-- Tabular numbers (`font-variant-numeric: tabular-nums`) wherever numbers are compared, aligned, or change in place.
-- Monospace only for code, and for codes, keys, and IDs the user must read or copy.
-
-### Don'ts
-- No Inter, Geist, Space Grotesk, monospace UI fonts, or any listed lookalike. The system font stack is only a fallback.
-- No title longer than one line on typical displays, or two lines on small displays (under 768 px), and never an ellipsis.
-- No eyebrow labels (small text or badges above a heading), including on timelines and numbered cards.
-- No italics for emphasis, no double-accented phrases, and no orphan words.
+- One main typeface, two at most: an approved font, the user's font, or one that passes every criterion, always self-hosted. Never Inter, Geist, Space Grotesk, monospace UI fonts, or a listed lookalike.
+- Tabular numbers wherever numbers are compared, aligned, or change in place.
+- Titles fit on one line (two on small screens), with no eyebrow labels, italics for emphasis, double-accented phrases, or orphan words.
 
 ## 3. Layout and Responsiveness
 
 Read `references/layout-patterns.md` first.
 
-- Follow the standard layout for the app type and the standard element placement. Any other layout needs the user's approval.
-- Every element resizes with the screen and window, using relative units, with consistent spacing and no layout broken by long text.
-- Spacing is symmetric: equal space above and below each section, equal margins on the left and right, and the same gap between items horizontally and vertically where that fits the layout.
-- No dead space, no horizontal page scroll, and table rows that become cards on mobile.
-- Verify at 320, 375, 768, 1024, 1440, and 1920 px, and while resizing between them.
+- The standard layout for the app type, unless the user approves another.
+- Fully responsive with relative units and symmetric spacing. No dead space and no horizontal page scroll. Verify at the widths it lists.
 
 ## 4. Icons, Images, and Media
 
 Read `references/icons-and-media.md` first.
 
-### Musts
-- Icons come from Font Awesome Free (Classic Solid, Classic Regular, and Brands only), unless the user asks for another set. One set and one main style per project, referenced by name. The theme toggle's Lucide `Sun` and `Moon` are the one exception.
-- Brand logos are always the official logo, styled like the other icons outside sign-in buttons.
-- Use only the user's logo. Without one, the wordmark is the site name in the main font, with nothing beside it.
-- Images are the user's or free-to-use stock, or a clearly marked placeholder. Never visually change an image the builder provides without permission.
-- Images, logos, and fonts are separate files: never pasted SVG drawing data or `data:` strings.
-
-### Don'ts
-- No emojis as icons, no other icon sets unless the user asks (Lucide, Feather, Heroicons, and similar), and no paid Font Awesome styles.
-- No meaningless icons, such as a pulsing circle next to dates.
-- No licensed or unapproved media, and no AI-generated media unless requested.
-- No decorative charts, stat blocks, or diagrams that exist to look busy.
+- Font Awesome Free (Classic Solid, Classic Regular, and Brands) unless the user asks for another set, with Lucide's `Sun` and `Moon` only for the theme toggle. Never emojis, Unicode symbols, other icon sets, or paid Font Awesome styles as icons.
+- Only the user's logo. Without one, the wordmark is the site name in the main font, with nothing beside it.
+- The user's images or free stock, never AI-generated or licensed media unless requested, and never a visual change to the builder's images without permission.
+- Images, logos, and fonts are separate files, never pasted SVG drawing data or `data:` strings. No decorative charts or stat blocks.
 
 ## 5. Motion, Loading, and Interaction
 
 Read `references/ux-patterns.md` and the interaction state table in `references/components.md` first.
 
-### Musts
-- Every interactive element has visible hover, pressed, focus, disabled, and loading states, with more contrast than at rest.
-- Prevent double-clicks from creating duplicate actions (IMPORTANT): lock the control, send an idempotency key, and roll back with a clear message if the server refuses. Irreversible actions wait for the server.
-- Animate with `transform` and `opacity`, only to show cause and effect or for deliberate delight. Never `transition: all`. Respect reduced motion.
-- Anything that changes state or content because of a user action animates (IMPORTANT): checkboxes, switches, the theme change, tabs, and content swaps. Opening and closing (or on and off) use the same type of animation at the same speed.
-- Loaders follow the timing rules, view state lives in the URL, and every gesture has a click, tap, and keyboard alternative with 44×44 px tap targets.
-
-### Don'ts
-- No looping arrow loaders, and no thin bar along the top edge of the page for any purpose.
-- No popups, modals, or prompts on page load, except the allowed notices. One-time feature introductions and non-invasive popups after the page has loaded follow `references/ux-patterns.md`.
-- No dark or harmful UX patterns.
+- Every control has visible hover, pressed, focus, disabled, and loading states.
+- Prevent double-clicks from repeating an action (IMPORTANT): lock the control, send an idempotency key, and roll back with a clear message if the server refuses.
+- Every change a user causes animates (IMPORTANT), using `transform` and `opacity`, with the same type of animation at the same speed in both directions. Never `transition: all`, and always respect reduced motion.
+- No looping arrow loaders, bars along the top edge of the page, popups on page load beyond the allowed notices, or dark patterns.
+- After 30 minutes without interaction, the app returns to the home screen, and every kind of temporary data has a lifetime.
 
 ## 6. Forms and Input
 
 Read `references/forms-and-data.md` first.
 
-- Follow its input table for every field, with a visible label, text of at least 16 px, and placeholders that show an example format without an ellipsis.
-- Accept every correct way of typing a value, trim stray spaces, never block keystrokes, and normalize on the server.
-- Validate when a field is left, never on untouched fields. Never disable submit in advance; on submit, show errors beside their fields and focus the first.
-- Follow its rules for Enter, search timing, passwords, dates, age, and uploads.
+- Every field follows its input table, with a visible label, text of at least 16 px, the right keyboard, and a length limit enforced on the server.
+- Accept every correct format and block only characters that can never be valid. Validate when a field is left, and never disable submit because a form is incomplete (only while loading or submitting, when the page tints and a spinner shows in the middle of the screen).
+- Form results, especially errors, also show a toast from the top of the screen with a short summary and the next step, while field errors stay beside their fields.
+- The first incorrect field shakes briefly on a failed submit, a blocked character, or a wrong code, except with reduced motion.
+- Backspace never clears a whole field, and search ignores case, accents, extra spaces, and small typos.
+- Never rely on the device's clock for any check.
+- Deleting something deletes the data that belongs only to it.
 
 ## 7. Writing and Content
 
 Read `references/writing.md` first.
 
-### Musts
-- All content is truthful about the site. When real content isn't available, use clearly marked placeholders.
-- Every call to action, button, and instruction says exactly what to do or what happens next. Actions use buttons, not links in a sentence.
-- Every message says what happened and the next step, in a positive tone.
-- The Oxford comma, curly quotes, title case for footer section titles and navbar labels, and proper punctuation in titles.
-
-### Don'ts
-- No em dashes, en dashes used as dashes, or spaced hyphens used as dashes.
-- No separator characters between inline items (middle dot, bullet, vertical bar).
-- No vague or dramatic section titles (such as "Why it matters"), and no numbers in section titles.
-- No clichés, banned calls to action ("Get Started," "Learn More"), or padded content.
-- No raw error codes or stack traces shown to users.
-- No fake reviews, testimonials, user counts, logos, statistics, or other unsupported claims.
+- Content is truthful. When real content isn't available, use clearly marked placeholders, and never fake reviews, testimonials, user counts, logos, or statistics.
+- Every button and call to action says exactly what happens, and actions use buttons, not links in a sentence. Every message says what happened and the next step.
+- The Oxford comma, curly quotes, and title case for footer section titles and navbar labels.
+- No em dashes, en dashes, or spaced hyphens used as dashes, and no separator characters (middle dot, bullet, vertical bar) between inline items.
+- No vague or dramatic section titles (such as "Why it matters"), numbers in section titles, clichés, banned calls to action ("Get Started," "Learn More"), padded content, or raw error codes.
 
 ## 8. Navigation, Structure, and Search
 
 Read `references/navigation.md` and `references/web-developer-checklist.md` first.
 
-- A navbar in the standard order and spacing (links centered by default, the theme toggle at the right edge), a mobile menu panel, a logo linking home (or to the dashboard when signed in), and a working footer with an automatic copyright year.
-- Link text matches its destination and makes sense alone. New-tab links follow the link rules.
-- Custom 404, 500, and **[Backend]** 503 pages, with real status codes.
-- Page titles in the form "Site Name - Page Name."
-- **[Web]** Clean, extension-free URLs without trailing slashes, canonical tags, accurate meta descriptions, real `<a href>` links, and `noindex` on private pages.
-- **[Web] [Public]** JSON-LD (never microdata), Open Graph tags, a sitemap, robots.txt, and humans.txt. Never put placeholders in machine-readable data.
-- Choose the starting language from browser settings, never by IP address, with a visible way to change it.
+- The standard navbar order and spacing, a mobile menu panel, a logo linking home, and a working footer.
+- Link text that matches its destination, custom error pages with real status codes, and page titles in the form "Site Name - Page Name."
+- **[Web]** Clean URLs, canonical tags, meta descriptions, and real `<a href>` links. **[Web] [Public]** JSON-LD, Open Graph tags, a sitemap, robots.txt, and humans.txt.
+- The starting language comes from browser settings, never the IP address.
 
 ## 9. Accessibility and Theming
 
 Read `references/accessibility-and-theming.md` first.
 
-- Contrast meets WCAG 2.2 AA and passes APCA checks for text. High-contrast mode meets AAA. Never convey information by color alone.
-- Full keyboard access in visual order, with a visible solid focus outline on every focusable element. Nothing works only on hover.
-- Semantic HTML before ARIA, landmarks, ordered headings, a skip link, alt text, and `lang`.
-- Support screen readers, 400% zoom, voice control, and translation tools.
+- WCAG 2.2 AA contrast that also passes APCA, AAA in high-contrast mode, and never color alone.
+- Full keyboard access with a visible solid focus outline, nothing that works only on hover, semantic HTML before ARIA, and support for screen readers, zoom, and the device's text size.
 - Accessibility options in the standard places, never a floating accessibility widget.
-- Light mode by default, regardless of the device's setting, unless the builder asks for dark. The other theme is always available through the navbar toggle, and switching fades the colors smoothly.
+- Light mode by default, regardless of the device's setting, unless the builder asks for dark. The other theme is always available through the navbar toggle.
 
 ## 10. Legal, Privacy, and Compliance
 
 Read `references/legal-and-privacy.md` first.
 
-- **[Data]** A privacy policy, terms of service, and a data deletion system. **[Web] [Data]** A cookie policy and consent banner with per-category toggles whenever non-essential cookies are used. **[Payments]** A refund policy and the full total shown before paying.
+- **[Data]** A privacy policy, terms of service, and a data deletion system. **[Web] [Data]** Cookie consent with per-category toggles for non-essential cookies. **[Payments]** A refund policy, and the full total shown before paying.
 - Legal pages contain only confirmed details. Never invent names, addresses, jurisdictions, retention periods, or services.
-- Collect only the data a feature requires.
-- **[Messaging]** One-click unsubscribe in every message. **[Accounts] [Messaging]** A production email setup for account emails.
-- **[Trials] [Payments]** Read `references/trials-and-subscriptions.md` first. Disclose the price, renewal terms, and how to cancel before taking payment details, track trials on the server, and recommend collecting a card.
+- Collect only the data a feature requires. **[Messaging]** One-click unsubscribe in every message.
+- **[Trials] [Payments]** Read `references/trials-and-subscriptions.md` first: disclose the price, renewal terms, and how to cancel before taking payment details, and track trials on the server.
 
 ## 11. Security
 
 Read `references/security.md` first.
 
-- **[Backend]** Supabase by default, with row-level security on every table. Logged-out visitors can't reach any account data.
-- Authentication and authorization on every API endpoint, secrets on the server, server-side authority, and server-protected admin routes.
-- Rate limits everywhere possible, strictest on sign-in, sign-up, password reset, forms, and external API calls.
-- Sanitize user content, encode output, and never render user HTML without DOMPurify. Protect against CSRF.
-- HttpOnly, Secure, SameSite session cookies over HTTPS. Never expose user data or tokens in browser storage, URLs, page source or logs.
-- **[Web]** A strict Content-Security-Policy and the full security header set.
-- Cover the OWASP Top 10, scan dependencies and secrets, and ship nothing on the Never Ship list.
+- **[Backend]** Supabase by default, with row-level security on every table, and authorization on every endpoint on the server.
+- Secrets never reach the frontend in any form. Only keys a service designs to be public (such as Supabase's anon key and Stripe's publishable key) may.
+- Rate limits by user and IP address, and every input treated as data, never code.
+- HttpOnly, Secure, SameSite session cookies, and no user data or tokens in browser storage, URLs, page source, or logs.
+- **[Web]** A strict Content-Security-Policy and the full security header set. Cover the OWASP Top 10, and ship nothing on the Never Ship list.
 
 ## 12. Performance and Reliability
 
-- Handle failures cleanly with limited retries, no fixable console errors, no memory leaks, and a clear offline message (details in `references/ux-patterns.md`).
-- **[Web]** PageSpeed or Lighthouse scores of 90+ (SEO on indexable public pages), Core Web Vitals in the "good" range, and at most 170 KB of first-party initial JavaScript (techniques in `references/web-developer-checklist.md`).
-- **[Backend]** Create, update, and delete requests finish in under 500 ms.
-- **[Accounts]** Sessions follow the idle timeouts and logout rules in `references/security.md`.
+Read `references/connectivity-and-requests.md` first for anything that calls a server.
+
+- The app keeps working through connection loss and network changes, resumes from the background without losing the user's place, never charges twice, and handles failing APIs without an endless spinner.
+- Requests run only as often as needed, and slow work goes to background jobs.
+- **[Web]** PageSpeed or Lighthouse scores of 90+, Core Web Vitals in the "good" range, and at most 170 KB of first-party initial JavaScript (see `references/web-developer-checklist.md`). **[Backend]** Create, update, and delete requests in under 500 ms.
+- **[Accounts]** Sessions follow the idle timeouts in `references/security.md`, ending only when the user is truly inactive.
 
 ## 13. Web Compatibility and Delivery
 
 Read `references/web-developer-checklist.md` first. All rules here are **[Web]**.
 
-- Support the last two versions of every major browser on every major platform, with feature detection and fallbacks, never browser sniffing.
-- **[Public]** Public pages work with clean formatting when JavaScript fails.
-- The standard viewport meta tag on every page. Never disable zoom.
-- Print styles on every page, and dedicated print layouts for receipts, invoices, tickets and legal pages.
+- The last two versions of every major browser, with feature detection and fallbacks. **[Public]** Public pages still work when JavaScript fails.
+- Never disable zoom. Print styles on every page.
 - Correct caching and security headers, a full favicon set, and a valid Vercel configuration.
 
 ## 14. Accounts, Sign-In, and Onboarding
 
 Read `references/accounts-and-onboarding.md` first. All rules here are **[Accounts]**.
 
-- Email and password sign-in plus the provider sign-ins that fit the app type, with official provider buttons.
-- Passwords of 12 or more characters with a capital letter, number and symbol, checked against breached passwords. Two-factor authentication offered in every app, and required for admins and sensitive data.
+- Email and password sign-in plus the provider sign-ins that fit the app type, with official provider buttons, strong passwords checked against breaches, and two-factor authentication.
 - Sign-in, sign-up, and reset never reveal whether an account exists.
-- Interactive onboarding that asks only what's needed, a dedicated account section with data download and deletion, and cancelling or deleting in no more steps than signing up.
+- Interactive onboarding that asks only what's needed, an account section with data download and deletion, and cancelling or deleting in no more steps than signing up.
 
 ## 15. Components
 
 Read `references/components.md` first.
 
-- Cards only for collections of separate items. Most cards include a visual, never a tilted or animated icon. Cards in a group match in structure, height, and button placement, and cards that aren't clickable don't animate on hover.
-- Grids of cards never leave an empty space where a card could go, and never stretch a card to fill one.
-- Popouts from a screen corner sit flush against the nearest screen edges.
-- Break up large blocks of text with bento grids and visuals. A page that is mostly a timeline or a list of steps uses a card for each step.
-- Downloads use a button with a download icon and a label naming the file and format, without the size.
-- Inline help first. Tooltips only for short hints and icon-button names, on hover and focus, with a touch equivalent, never the HTML `title` attribute.
+- Cards only for collections of separate items, mostly with a visual. Cards in a group match in structure, height, and button placement, and grids never leave an empty space where a card could go.
+- Break up large blocks of text with bento grids and visuals.
+- Inline help first. Tooltips only for short hints and icon-button names, never the HTML `title` attribute.

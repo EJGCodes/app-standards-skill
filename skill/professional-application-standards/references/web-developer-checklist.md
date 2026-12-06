@@ -46,7 +46,7 @@ Rules:
 - robots.txt blocks private, account, and admin routes and points to the sitemap.
 
 ## Structured Data (JSON-LD)
-Use JSON-LD only. Add a type only when the page actually shows that content:
+Use JSON-LD only, never microdata. Never put placeholder values in structured data, Open Graph tags, or any other machine-readable data. Add a type only when the page actually shows that content:
 
 | Page | Type |
 |---|---|
@@ -64,6 +64,15 @@ Use JSON-LD only. Add a type only when the page actually shows that content:
 - Review and rating markup only for real reviews shown on the page.
 - No FAQPage or HowTo markup for rich results (Google limits FAQ results to government and health sites and has retired HowTo results).
 - Validate with Google's Rich Results Test and the Schema Markup Validator.
+
+## Language Switching
+These apply to native apps as well as websites.
+- Start in the device or browser language when the app supports it, and fall back to the default language otherwise.
+- Switching language keeps the user on the same page or screen, with their state (scroll position, typed input, and open items) unchanged.
+- Save the choice on the account when signed in, and in an essential preference cookie (or the app's settings in native apps) otherwise. The saved choice wins over the device language from then on.
+- Dates, times, numbers, and currency follow the chosen language's formats.
+- Right-to-left languages (such as Arabic and Hebrew) flip the layout with `dir="rtl"` and logical CSS properties (`margin-inline-start` instead of `margin-left`).
+- Text can grow by 30% or more in other languages without breaking the layout.
 
 ## Multilingual Sites
 - Each language has its own URL (such as `/es`).
@@ -214,6 +223,7 @@ The SEO score target applies only to indexable public pages. Performance, Access
 - Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy (enable only the features the site uses).
 - Cross-Origin-Opener-Policy: `same-origin`, or `same-origin-allow-popups` on pages with popup sign-in or payment flows.
 - Remove `X-Powered-By` and detailed `Server` values.
+- API responses get security headers too: `X-Content-Type-Options: nosniff` on every response, the correct `Content-Type`, and `Cache-Control: no-store` on anything with private data.
 - HSTS preload only when the builder confirms it.
 
 ## Vercel Configuration

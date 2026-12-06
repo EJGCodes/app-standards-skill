@@ -50,6 +50,8 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm the logo and favicon are user-provided files, or the site name as text and a generic placeholder favicon listed in the delivery summary.
 - Without a logo, confirm the wordmark is the site name in the main font with nothing beside it, and looks the same everywhere it appears.
 - Compare every builder-provided image with the original. Confirm no crops, filters, or other visual changes were made without permission.
+- Confirm no button, link, or control uses a Unicode character (such as ✓, ×, or →) as an icon.
+- Throttle the network and confirm every image and video keeps its space while loading, shows a placeholder, fades in, and shows a fallback if it fails.
 
 ## 5. Motion, Loading, and Interaction
 - Search CSS keyframes and transitions for animated `top`, `left`, `right`, `bottom`, `width`, `height`, or `margin`. Expect zero.
@@ -67,7 +69,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm all opt-in checkboxes default to unchecked, and Accept/Reject or Confirm/Decline buttons have equal visual weight.
 - Load each page fresh. Confirm nothing appears except the allowed notices in `ux-patterns.md`, in their defined form.
 - Paste into every field, including passwords. Confirm paste works.
-- Go offline mid-action. Confirm the offline notice appears and the action is kept in memory and retried when the connection returns.
+- Go offline mid-action. Confirm the offline notice appears, and the action is saved encrypted on the device and retried when the connection returns.
 - For every button, link, card, input, and icon button, confirm the styles define hover, pressed (`:active`) and `:focus-visible` states, plus disabled and loading where they apply, matching the interaction state table in `components.md`. Hover, press, and tab to each in the browser and confirm a visible response.
 - Search CSS for `transition: all` and `transition-property: all`. Expect zero.
 - Respond quickly to a request and confirm no loader appears; respond slowly and confirm the loader stays visible at least 300 ms.
@@ -78,6 +80,10 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Click every checkbox, switch, tab, mode switch, accordion, and toggle. Confirm each change animates, and the content swaps smoothly instead of instantly.
 - Confirm everything that opens and closes uses the same type of animation at the same speed both ways.
 - Confirm nothing appears on page load except the allowed notices. Confirm any feature introduction appears once per user, and any marketing or permission popup appears only after the page has loaded, animates in cleanly, closes easily, and doesn't block the content (only discount prompts may).
+- Confirm controls that depend on data stay disabled until it has loaded, and nothing can be clicked before the page is interactive.
+- Deny, dismiss, and allow each permission the app asks for. Confirm each response is handled, a denied permission explains how to turn it on in settings, and a fallback exists.
+- Leave the app in the background for over 30 minutes, then return. Confirm it opens fresh at the home screen with feeds refreshed, while drafts, the cart, and the sign-in remain. Confirm a quick return or a refresh keeps the user's place.
+- Confirm every kind of temporary data (drafts, offline work, carts, held checkouts, and recent searches) has a lifetime and is removed when it expires.
 
 ## 6. Forms and Input
 - Confirm every field matches the input reference table in `forms-and-data.md`, has a visible label, and has a computed font size of at least 16px.
@@ -88,11 +94,23 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - **[Accounts]** Submit sign-up with an age below the minimum. Confirm it is rejected with a clear message.
 - **[Uploads]** Upload a file over the limit and a disallowed type through the UI, then send both directly to the server. Confirm all four are rejected.
 - Submit each form empty. Confirm the button was enabled, errors appear next to their fields, and focus moves to the first error.
-- Type letters into a numbers-only field. Confirm the keystrokes appear and an explanation follows.
+- Submit a valid form on a throttled connection. Confirm the button turns light gray and can't be clicked, the page takes a light gray tint, a spinner appears in the middle of the screen (not in the button), and all of it clears when the response arrives.
+- Make a submission fail (such as a declined test card). Confirm a toast slides in from the top with a short summary and the next step, stays until closed, and that field errors still appear beside their fields. Confirm a successful save on the same page shows a toast that closes after about 5 seconds.
+- Submit a form with several errors. Confirm only the first incorrect field shakes, once, after the toast appears, and nothing around it moves. Type a blocked character and enter a wrong code, and confirm each shakes the field.
+- Turn on reduced motion and repeat. Confirm nothing shakes and the field's border pulses its error color instead. In native apps, confirm the error vibration plays where the device allows it.
 - Enter a value with a trailing space. Confirm it validates without an error.
 - Press Enter in single-field forms and in the last field of longer forms. Confirm it submits. In each textarea, confirm Enter behaves as its type requires (composer or long-form).
 - Confirm placeholders show an example format without an ellipsis, and spellcheck is off where the input table says so.
 - Confirm search and other non-sign-in fields don't trigger password managers, and one-time code fields accept pasting.
+- Confirm every text field and upload has a length or size limit, enforced on the server as well as in the browser.
+- In every field type, including search bars, masked fields, split code fields, and fields with suggestions, press Backspace repeatedly. Confirm it removes one character at a time and never clears the field.
+- Paste a one-time code with spaces or dashes into the code field. Confirm it fills every box, and that letters in all-caps code fields are uppercased.
+- Confirm each field shows the right keyboard on a phone and the right capitalization.
+- Search with extra spaces, different capitals, a missing accent, and a small typo. Confirm each finds the expected result.
+- Confirm date-only values are stored as dates, moments as UTC timestamps, and pickers block impossible choices.
+- Change the device's clock and confirm no check (trial access, streaks, rewards, expiry, or cooldowns) changes.
+- Delete an item with attached data. Confirm the data that belongs only to it is gone, other people's replies remain under a "[deleted]" placeholder, its notifications are gone, and old links show that it is no longer available.
+- Type never-valid characters (such as letters in a phone or code field). Confirm they're blocked with a short hint. Type a valid value in the wrong format and confirm it's accepted, then explained.
 
 ## 7. Writing and Content
 - Search all visible text, code comments, READMEs, email templates, and legal pages for `—`, `–`, and ` - ` used as dashes. Expect zero.
@@ -139,6 +157,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm footer columns are at least 40 px apart on desktop and 32 px on small screens.
 - Click each footer link. Confirm the page changes without the browser's loading bar where supported, or scrolls smoothly to the top.
 - Narrow the window and confirm footer columns sit side by side as far as the width allows, with clear spacing.
+- Switch language mid-task. Confirm the page, state, and input stay as they were, the choice is remembered, and formats follow the language.
 
 ## 9. Accessibility and Theming
 - Run axe-core on every page in light mode, dark mode, and high-contrast mode. Expect zero violations.
@@ -157,6 +176,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm the site opens in the default theme recorded in the project file, the other theme is available through the toggle, and `color-scheme` matches the active theme.
 - Switch themes and confirm the colors fade smoothly across the whole page, and change instantly with reduced motion.
 - Confirm the theme toggle uses Lucide's `Sun` and `Moon`, and accessibility options sit in the account section or on a footer-linked "Accessibility" page, with no floating widget.
+- Set the device's text size to its largest (Dynamic Type on iOS). Confirm all text scales and the layout holds.
 
 ## 10. Legal, Privacy, and Compliance
 - Confirm the builder was asked for legal details at the project start, and asked again after the first build if they did not answer.
@@ -168,6 +188,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - **[Messaging]** Click an unsubscribe link while logged out. Confirm it works in one click. Opt out of one message type and confirm others still send.
 - **[Accounts]** Trigger a password reset and email confirmation. Confirm both arrive through the production email provider.
 - **[Payments]** Confirm the final total shown before payment matches the amount charged.
+- Request account deletion on an account with a subscription. Confirm renewal turns off at once and the subscription ends when the deletion finishes.
 
 ## 11. Security
 - **[Backend]** Run the Supabase Security Advisor. Expect zero issues.
@@ -180,7 +201,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Submit a state-changing request from a different origin, and one with a missing or invalid CSRF token. Confirm the server rejects both.
 - **[Payments]** Send a webhook with an invalid signature and replay a valid one. Confirm both are rejected.
 - Inspect cookies and confirm session cookies are HttpOnly, Secure, SameSite, and scoped to the right subdomain.
-- Inspect localStorage, sessionStorage, and IndexedDB while logged in. Confirm only interface preferences are stored.
+- Inspect localStorage, sessionStorage, and IndexedDB while logged in. Confirm only interface preferences and encrypted, unreadable unsent work are stored.
 - Check URLs, page source, console output, error messages, and API responses for user data, tokens, or unneeded fields. Expect none.
 - **[Web]** Confirm the CSP has no `'unsafe-inline'` or `'unsafe-eval'` for scripts, static pages use hashes, and dynamic pages use nonces.
 - **[Web]** Check headers with Mozilla HTTP Observatory. Confirm all required headers are present and no `X-Powered-By` or versioned `Server` header appears.
@@ -188,6 +209,12 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Run `npm audit` and Gitleaks. Expect zero high or critical issues.
 - Search the production build for `.map` files, `console.log`, `debugger`, `localhost`, test keys, and seed data. Expect zero.
 - **[Web]** Request `/.git/`, `/.env`, and common directory paths on the deployed site. Expect 404 or 403.
+- Search the frontend bundle, frontend environment variables, network responses, console output, and browser storage for secrets. Expect none, except keys a service designs to be public (such as the Supabase anon key and the Stripe publishable key).
+- Confirm rate limits apply per user and per IP address, return 429 with `Retry-After`, and that the host's DDoS protection is on.
+- Try SQL, HTML, script, shell, path, header, and spreadsheet formula input in every field. Confirm each is stored and shown as plain text and never runs.
+- Change the password, email, two-factor settings, and payment details. Confirm each asks for the password (and a two-factor check when it's on), and sends a security email, with an email change notifying both addresses.
+- Confirm reset and verification links work once and expire after 15 minutes, and that 5 wrong attempts start a cooldown with the time to wait shown. Trigger the cooldown 3 times in a row and confirm the account locks, the owner gets an unlock email, and the lock lifts after 24 hours.
+- Confirm API responses send `X-Content-Type-Options: nosniff`, and `Cache-Control: no-store` on private data.
 
 ## 12. Performance and Reliability
 - Open the console on every page and through every main flow. Expect zero errors.
@@ -201,6 +228,14 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - **[Accounts]** Reuse an expired session token against the API. Expect rejection.
 - With CPU and network throttling on, confirm interactions stay responsive and long lists render only visible rows.
 - Time create, update, and delete requests. Confirm each completes in under 500 ms.
+- Go offline mid-task, then switch networks. Confirm unsent work survives a closed tab, can't be read in developer tools, and sends when the connection returns.
+- Drop the connection during a payment. Confirm the app checks the payment's status before showing a result and never charges twice.
+- Put the app in the background and bring it back. Confirm the session is checked, data refreshes, and the user's place is kept.
+- Open the app in two tabs and change data in one. Confirm the other updates, and that saving out-of-date data is stopped with a choice.
+- Block each outside API in turn. Confirm the page still works, showing cached data or a retry message, with no endless spinner.
+- Watch the network panel while using the app. Confirm no duplicate, chained, or looping requests, stale requests are cancelled, and lists are paginated.
+- Turn on Save-Data or Low Data Mode and a power-saving mode. Confirm images get smaller, video doesn't autoplay, and background refresh and animation drop.
+- Confirm slow work (emails, exports, processing) runs as background jobs with an immediate response.
 
 ## 13. Web Compatibility and Delivery
 - Run the Playwright checks in Chromium, Firefox, and WebKit.

@@ -38,6 +38,9 @@ For trials without a card, send a reminder 3 days before the end with the upgrad
 - In the last 3 days of the trial, show an inline, non-blocking banner with the same details (an allowed notice; see `ux-patterns.md`).
 - Any countdown must be real. Fake urgency is never allowed.
 
+## Account Deletion
+- Deleting an account always ends its subscriptions and trials (details in `legal-and-privacy.md`).
+
 ## Cancelling During a Trial
 - Cancelling follows the easy-exit rules in `accounts-and-onboarding.md`: no more steps than signing up, and never through support.
 - The user keeps access until the original end date and is never charged.

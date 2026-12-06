@@ -37,6 +37,7 @@ If the builder does not answer, build with labeled placeholder fields and ask ag
 ## Data Deletion
 - **[Accounts]** Self-serve "Delete my account and data" in the account section.
 - **[Data]** A deletion request form for people without accounts.
+- Requesting account deletion turns off renewal for every subscription at once, so the user is never charged again, and the subscription ends completely when the deletion finishes. If the user cancels the deletion, renewal stays off until they turn it back on.
 - Account deletion takes effect after a 14-day grace period. Signing back in during that period cancels it. The confirmation states the exact date deletion completes.
 - Delete everything except legally required records (such as invoices kept for tax purposes), which are kept with personal details removed. State this on the deletion confirmation and in the privacy policy.
 - Deletion follows the easy-exit rules in `accounts-and-onboarding.md`.

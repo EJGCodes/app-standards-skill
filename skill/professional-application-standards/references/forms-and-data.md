@@ -34,6 +34,8 @@ Read this before building any form, input, data display, or database schema.
 - Fields that aren't for signing in (such as search) never use reserved names like `password`, so password managers don't offer to fill them. One-time code fields use `autocomplete="one-time-code"` and always accept pasting.
 - Set `background-color` and `color` explicitly on native `<select>` elements, which avoids a dark-mode contrast bug on Windows.
 - Input and textarea text is never smaller than 16px (smaller text makes iPhones zoom the page on focus).
+- Every field brings up the keyboard that fits it on touch devices (`inputmode`, `type`, and `enterkeyhint`), and handles input the way the field needs it.
+- Capitalization fits the field: `autocapitalize="words"` for names, `"sentences"` for messages, and `"none"` with `autocorrect="off"` and `spellcheck="false"` for emails, usernames, URLs, and codes. Fields for codes whose letters are always uppercase (such as two-factor backup codes or voucher codes) convert letters to uppercase as the user types or pastes.
 
 ## Flexible Input Formats
 Accept every correct format, then normalize on the server.
@@ -47,10 +49,39 @@ Accept every correct format, then normalize on the server.
 | Postal code | 12345, 12345-6789, "sw1a 1aa" | Uppercased and trimmed for the country |
 
 - Trim leading and trailing spaces from every text value before validating it. Some keyboards and text replacements add a trailing space, and the user should never see an error caused by one.
-- Never block keystrokes. A numbers-only field still accepts any typing, then explains what's wrong.
+- Block characters that can never be valid in a field, so they never appear: letters in a phone number, card number, numeric code, or quantity. Show a short hint the first time a character is blocked, so the user knows why nothing appeared.
+- Never block characters the field accepts. A value typed in the wrong format or order (such as a phone number with too few digits, or a date written in another order) is accepted as typed, then explained.
+- Separator characters that carry no meaning in a field (spaces and dashes in a code or card number) are removed automatically.
+- Pasted text follows the same rules: never-valid characters are dropped, and the rest is kept.
+- Pasting works in every field. A pasted one-time code fills every box of a split code field at once, ignoring spaces, dashes, and surrounding text, and codes offered by the device from a message (`autocomplete="one-time-code"`) fill the field the same way.
 - Format values for display after the user leaves the field, not while typing.
-- Backspace removes exactly one character at a time in every field, including masked and formatted fields (phone, date, card), even when the field formats while typing. It never clears a whole field.
+- Backspace removes exactly one character at a time in every field, even when the field formats while typing. It never clears a whole field. This covers:
+  - search bars and command palettes, including ones that show suggestions or a selected result
+  - masked and formatted fields (phone, date, card, and currency)
+  - split code fields, where Backspace clears one box and moves to the previous one
+  - fields with autocomplete or inline suggestions, where Backspace removes the suggestion first and then one typed character
+  - rich text editors and comment boxes
 - In chip or tag inputs, Backspace removes one chip at a time, never all of them.
+- Clearing a whole field happens only through a visible clear button or select-all, never a single key press.
+
+## Length Limits
+- Every text field and upload has a maximum size suited to its purpose, enforced in the browser with `maxlength` and on the server. Never rely on the browser limit alone.
+- Defaults, unless the content needs more:
+
+| Field | Maximum |
+|---|---|
+| Names | 100 characters |
+| Email | 254 characters |
+| Password | 128 characters (minimum and rules in `accounts-and-onboarding.md`) |
+| Search | 200 characters |
+| Titles and subjects | 150 characters |
+| Bios and short descriptions | 500 characters |
+| Messages, comments, and posts | 5,000 characters |
+| URLs | 2,048 characters |
+| Uploads | A size limit for each file type (see Uploads) |
+
+- Show a character counter once the user is close to the limit (such as within the last 20%), and explain the limit instead of silently cutting text off.
+- Count characters the way people see them (grapheme clusters), so an emoji counts as one.
 
 ## Validation
 - Validate each field when the user leaves it. Once an error shows, re-check live as the user types to fix it.
@@ -60,8 +91,45 @@ Accept every correct format, then normalize on the server.
 - Validate on the server as well. Client validation is only for fast feedback.
 
 ## Submitting
-- Never disable the submit button before submission. Clicking it on an incomplete form shows what's missing.
-- Disable it only while the request is in progress, with a spinner in the button and an idempotency key (see `ux-patterns.md`).
+- Never disable the submit button because the form is incomplete or invalid. Clicking it on an incomplete form shows what's missing.
+- The submit button is disabled only in two cases:
+  - While the data the form needs is still loading (see Load Order in `ux-patterns.md`).
+  - After it is clicked, while the submission is in progress, with an idempotency key (see `ux-patterns.md`). The submitting state follows Submitting State below.
+
+## Submitting State
+While a form is submitting:
+- The submit button turns a light gray and looks and acts unclickable: no hover or pressed effect, and a `not-allowed` cursor.
+- The whole page takes a light gray tint (a semi-transparent neutral overlay), so nothing else can be clicked either.
+- A spinner appears in the middle of the screen, not inside the button.
+- Like every loader, the tint and spinner wait 150 to 300 ms before appearing, so fast submissions show nothing, and once shown they stay at least 300 to 500 ms.
+- Set `aria-busy` on the form and announce that it is submitting through a live region. Focus stays where it was.
+- When the response arrives, the tint and spinner fade away, and the result replaces them: the next page, or a form result toast (below) plus any errors beside their fields.
+
+## Form Result Toasts
+- Every form-level outcome shows a toast from the top of the screen: a failed submission, a payment that didn't go through, a successful save when the user stays on the page, and similar results for the form as a whole.
+- An error toast gives a short, semi-generic summary and the next step, such as "Your payment didn't go through. Check your card details and try again." It never lists each field's error or shows raw error codes.
+- Errors for individual fields still appear beside their fields, and focus still moves to the first one. The toast adds the summary; it never replaces them.
+- Toasts follow the toast rules in `ux-patterns.md`.
+
+## Error Shake
+An input shakes briefly when something the user did in it is wrong. It is on by default. The user can turn it off for a project, recorded as an exception for the rule `"error-shake"` (see `project-file.md`).
+
+**When it fires:**
+- On submit, when fields have errors, and when the server rejects a field after submitting (such as "email already in use").
+- When a character that can never be valid is blocked (see Flexible Input Formats).
+- When a one-time code or other code is wrong. A split code field shakes as one unit.
+
+**Which field:** only the first incorrect field shakes, the one focus moves to. Other fields with errors show their error text without moving.
+
+**How it looks:**
+- A small side-to-side movement of about 4 to 6 px, with 3 or 4 swings over about 300 to 400 ms, using `transform` only, so nothing around the field moves.
+- It plays once per trigger and never loops. A new trigger during a shake doesn't restart it.
+- After a submit, it plays in this order: the tint and spinner clear, the error toast slides in, then the first incorrect field shakes.
+
+**What comes with it:**
+- The shake is always extra. The error text beside the field, the error toast, and the screen reader announcement still appear, because a shake alone tells screen reader users nothing.
+- With reduced motion on, the field doesn't move. Its border pulses its error color once instead.
+- In native apps, pair the shake with the platform's error vibration where available (such as the error notification haptic on iOS), following the device's vibration settings. Websites don't vibrate.
 
 ## Enter Key
 - In a form with a single text field, Enter submits.
@@ -74,9 +142,17 @@ Accept every correct format, then normalize on the server.
 ## Search
 - Results appear 300 ms after the last keypress.
 - Pressing Enter searches immediately and cancels any pending delayed search.
+- Clean up the query before searching: trim it, collapse repeated spaces, and ignore case.
+- Ignore accents and other diacritics, so "cafe" finds "café" and "resume" finds "résumé" (in Postgres, `unaccent` on both the query and the indexed text).
+- Tolerate small typos (Postgres `pg_trgm` similarity, or the search service's fuzzy matching), and suggest a corrected search when nothing matches.
+- Match words in the content's languages, using language-aware stemming (such as Postgres full-text search configurations for each language), and normalize Unicode (NFC) so the same text typed on different keyboards matches.
 
-## Dates
+## Dates and Times
 - Use the native date input for simple dates.
+- Match the field to what it needs: a date only (birthdays, due dates), a time only (opening hours), a date and time (appointments), or a duration. Never ask for a time a field doesn't use.
+- Store date-only values as `date`, with no time zone, so a birthday never shifts by a day. Store moments as `timestamptz` in UTC, and store a time zone alongside events that happen at a local time (such as a meeting in another city).
+- Pickers block impossible or invalid choices: a birth date in the future, an end before its start, or a booking in the past.
+- Show dates and times in the user's locale and time zone, and name the time zone when it could be unclear.
 - Use a custom picker only for ranges or bookings, and it must be fully keyboard and screen reader accessible.
 
 ## Age and Birthday
@@ -114,6 +190,7 @@ The chosen font must support tabular figures. Check that `tabular-nums` changes 
 ## Data Storage
 Backend and database formatting must be as clean as the frontend.
 - Store timestamps as `timestamptz` in UTC. Convert to the user's time zone only for display.
+- Never rely on the device's clock for any check: trial and subscription access, streaks, daily rewards, expiry, cooldowns, or ordering. The device clock can be wrong or changed on purpose. Take the time from the server, and use the user's time zone to decide where a day starts and ends. The device clock is only for displaying times and running countdowns.
 - Store money as integer minor units (cents) or `numeric`, always with a currency code. Never as floating point.
 - Store phone numbers in E.164.
 - Use consistent `snake_case` names for tables and columns.
@@ -121,3 +198,10 @@ Backend and database formatting must be as clean as the frontend.
 - Use enums or lookup tables for fixed values such as statuses.
 - Make every schema change through a versioned migration.
 - API responses use one consistent JSON shape across all endpoints, with ISO 8601 dates and no fields the screen doesn't need.
+
+## Deleted Data
+- When something is deleted, delete the data that belongs only to it with it: a post's images, attachments, drafts, reactions, and saved copies, including files in storage. Use foreign keys with `ON DELETE CASCADE` or a cleanup job, so nothing is left behind.
+- Content other people added to it (such as comments and replies) stays, shown under a "[deleted]" placeholder where the original was.
+- Remove notifications about deleted content. If the user opens one that is still showing, or follows any link to deleted content, show a clear message that it is no longer available instead of a 404 page or an error.
+- Remove deleted content from search results, feeds, caches, and the sitemap, and return `410 Gone` for its old public URL.
+- Account deletion follows `legal-and-privacy.md`.

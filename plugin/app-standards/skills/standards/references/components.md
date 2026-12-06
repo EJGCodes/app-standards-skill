@@ -8,13 +8,13 @@ Every interactive element has every state below that applies to it. A component 
 
 | Component | Hover | Pressed | Keyboard focus | Disabled | Loading |
 |---|---|---|---|---|---|
-| Primary button | Darker shade of the accent | Scales to about 0.97 | Solid outline with an offset | Faded, `not-allowed` cursor | Spinner replaces the label; width stays the same |
+| Primary button | Darker shade of the accent | Scales to about 0.97 | Solid outline with an offset | Faded, `not-allowed` cursor | As a form's submit button: light gray and unclickable, with a centered spinner over a tinted page (see `forms-and-data.md`). Otherwise the spinner replaces the label; width stays the same |
 | Secondary button | Tonal background appears or darkens | Scales to about 0.97 | Solid outline with an offset | Faded, `not-allowed` cursor | Spinner |
 | Icon button | Grows to about 1.08 and a tonal rounded square appears behind the icon | Scales to about 0.95 | Solid outline around the rounded square | Faded | Spinner in place of the icon |
 | Clickable card | Border or background shade changes, and the card lifts 2 px with `transform` | Scales to about 0.99 | Solid outline around the whole card | Faded | Skeleton matching the card |
 | Card that isn't clickable | No hover animation (see Cards) | Not applicable | Not applicable | Not applicable | Skeleton matching the card |
 | Link | Underline appears or thickens | Darker shade | Solid outline | Not applicable | Not applicable |
-| Input | Border darkens | Not applicable | Accent border plus solid outline | Faded, neutral background | Not applicable |
+| Input | Border darkens | Not applicable | Accent border plus solid outline | Faded, neutral background | Not applicable. On an error, the first incorrect field shakes (see Error Shake in `forms-and-data.md`) |
 | Toggle, checkbox, radio | Tonal ring or background | Scales slightly | Solid outline | Faded | Not applicable |
 
 - Hover, pressed, and focus states always have more contrast than the resting state, never less.

@@ -11,14 +11,14 @@ Claude Code runs every part of the plugin, including the hooks and both agents.
 ### From GitHub
 
 ```bash
-/plugin marketplace add EJGCodes/professional-application-skill
+/plugin marketplace add EJGCodes/app-standards-skill
 /plugin install app-standards@app-standards-marketplace
 ```
 
 On Claude Code 2.1.275 or later, one command does both:
 
 ```bash
-/plugin install app-standards --marketplace EJGCodes/professional-application-skill
+/plugin install app-standards --marketplace EJGCodes/app-standards-skill
 ```
 
 ### From a local copy
@@ -26,14 +26,14 @@ On Claude Code 2.1.275 or later, one command does both:
 After cloning the repository, add the folder as a marketplace and install from it:
 
 ```bash
-/plugin marketplace add ./professional-application-skill
+/plugin marketplace add ./app-standards-skill
 /plugin install app-standards@app-standards-marketplace
 ```
 
 To try the plugin for one session without installing it:
 
 ```bash
-claude --plugin-dir professional-application-skill/plugin/app-standards
+claude --plugin-dir app-standards-skill/plugin/app-standards
 ```
 
 ### How the marketplace files fit together

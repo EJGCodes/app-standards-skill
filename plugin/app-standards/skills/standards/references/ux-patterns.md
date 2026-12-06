@@ -5,7 +5,8 @@ Read this before building loading states, interactions, notices, or flows.
 ## Loaders
 Use only these:
 - **Skeleton screens** for loading content. Skeletons match the dimensions of the content they replace so nothing shifts when it arrives. Server-rendered content does not need skeletons.
-- **A simple circular spinner** inside a button for short actions.
+- **A simple circular spinner** inside a button for short actions that aren't form submissions (such as a like button or an inline toggle).
+- **A centered spinner over a lightly tinted page** while a form submits (details in `forms-and-data.md`).
 - **A determinate progress bar** for measurable progress, such as uploads or onboarding steps. It sits within the content, never as a strip along the top edge of the page. Step counts ("Step 2 of 4") live inside the progress component, never in a separate chip or above a heading.
 
 Every loader:
@@ -13,9 +14,18 @@ Every loader:
 - Once shown, stays visible for at least 300 to 500 ms, so it never flickers. (React's `<Suspense>` handles this.)
 - Appears only while something is loading.
 - Is replaced by the content or a clear error message when loading ends.
-- Never blocks interaction with content that has already loaded.
+- Never blocks interaction with content that has already loaded, except the tinted page while a form submits.
 
 Banned: looping arrow indicators, and any thin bar or line along the top edge of the page.
+
+### Images and Media While Loading
+- Reserve each image's and video's exact space with its dimensions or `aspect-ratio`, so nothing shifts when it arrives.
+- Show a neutral placeholder or a small blurred preview of the image until it loads, then fade the media in.
+- If it fails to load, show a fallback (a neutral panel with an icon, plus the alt text where useful), never a broken image icon.
+
+## Load Order
+- Content loads in a sensible order: what the user needs first arrives first.
+- A control that depends on data or code that hasn't loaded yet stays disabled, with a loading state, until it is ready. Nothing is clickable before the page is interactive, and no action can run before the thing it needs exists.
 
 ## Action Handling
 1. Update the UI immediately (optimistic update).
@@ -33,7 +43,7 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 - Never leave gaps inside a control (between an icon and its text, or a checkbox and its label) that don't respond to clicks.
 
 ## State in the URL
-- Store view state in the URL: filters, sorting, tabs, pagination, search terms, expanded panels, and any other state a user would expect to survive a refresh or to share. In React apps, a URL-state library such as nuqs makes this simple.
+- Store view state in the URL (the inactivity reset below replaces it with the home screen's URL): filters, sorting, tabs, pagination, search terms, expanded panels, and any other state a user would expect to survive a refresh or to share. In React apps, a URL-state library such as nuqs makes this simple.
 - Refresh, sharing a link, and the Back and Forward buttons all return the user to the same view.
 - Back and Forward restore the previous scroll position.
 
@@ -69,6 +79,7 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 ### Same Animation Both Ways
 - Anything that opens and closes, or turns on and off, uses the same type of animation at the same speed in both directions: a fade in closes with a fade out, and a slide in closes with a slide out.
 - The animations don't need to be identical. Easing may mirror (ease-out when opening and ease-in when closing).
+- One-time feedback with no open or closed state, such as the error shake in `forms-and-data.md`, is exempt.
 - Start motion from where it physically comes from: set `transform-origin` so a menu grows from its button and a tooltip from its anchor.
 - Never use `transition: all`. List only the properties being animated (usually `opacity` and `transform`).
 - To animate SVG, put the parts in a `<g>` wrapper, animate the wrapper, and set `transform-box: fill-box` and `transform-origin: center` (this avoids a Safari bug).
@@ -81,9 +92,36 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 - Invisible triangles (safe zones) that keep submenus open while the pointer moves toward them.
 - Undo for destructive actions where possible, and confirmation for irreversible ones.
 - Warnings before leaving a page with unsaved changes.
-- Saved drafts for long forms: on the server for logged-in users, in memory only for logged-out users.
+- Saved drafts for long forms: on the server for logged-in users, and on the device, encrypted, for logged-out users (see `connectivity-and-requests.md`), each with the lifetimes below.
 - User input preserved when a submission fails.
 - Flexible input formats (see `forms-and-data.md`).
+
+## Returning After Inactivity
+- When a user comes back after 30 minutes without interacting (counting time the app spent in the background or the tab was hidden), the app starts them fresh at the home screen, the way TikTok resets its feed. The app stays open and they stay signed in.
+- The reset returns to the home screen or main tab, clears the in-app navigation history, closes menus, modals, and popovers, clears search terms and filters, scrolls to the top, and refreshes feeds and lists with new content.
+- Some states have their own shorter timer. A checkout, a held reservation, or a held seat expires after 15 minutes (or the provider's hold time), and the user is told the hold ended.
+- Returning sooner, refreshing the page, or briefly switching apps never resets anything (see Background and Resume in `connectivity-and-requests.md`).
+- The reset happens when the user returns, never while they are looking at the screen.
+- This applies to web apps and desktop and mobile apps. On content websites (articles, documentation, product pages), a page opened from a link or bookmark stays where it is, because the URL is the page the user chose.
+- Signing out after an idle timeout is a separate rule (see `security.md`).
+
+## How Long Temporary Data Lasts
+Kept items survive the reset, but nothing temporary lasts forever, so a user who comes back after a long time never has to clear out old leftovers themselves.
+
+| Temporary data | Expires after |
+|---|---|
+| Screen position, search terms, filters, and scroll | 30 minutes without interaction (the reset above) |
+| Checkout sessions and held reservations | 15 minutes, or the provider's hold time |
+| Unsent work saved on the device while offline | 7 days |
+| Drafts for logged-out users | 7 days |
+| Form drafts, and unsent messages or posts | 30 days without being opened |
+| Shopping cart | 30 days without changes |
+| Recent searches | 90 days |
+
+- The timer restarts whenever the user opens or changes the item.
+- Expired items are removed automatically and quietly.
+- When a user returns to a cart, check its prices and availability again and point out anything that changed.
+- These are defaults. Adjust them to fit the app, and list the lifetimes used in the delivery summary.
 
 ## Allowed Notices
 Nothing appears on page load except these state-triggered notices and the one-time feature introductions below:
@@ -96,6 +134,14 @@ Nothing appears on page load except these state-triggered notices and the one-ti
 | Idle warning | 2 minutes before idle logout | Modal (it needs a response) |
 | Trial ending | The last 3 days of a free trial | Inline non-blocking banner |
 | Payment problem | A failed charge on a subscription | Inline non-blocking banner |
+
+### Toasts
+- Toasts report the result of something the user just did, mainly form results (see `forms-and-data.md`). They never appear on page load.
+- They slide in from the top of the screen, flush against the top edge (see Corner and Edge Popouts in `components.md`), and leave the same way at the same speed. With reduced motion, they fade.
+- Success toasts close on their own after about 5 seconds, pausing while hovered or focused. Error toasts stay until the user closes them or submits again.
+- Every toast has a close button. One toast shows at a time, and a new one replaces the old.
+- Error toasts use `role="alert"`, and other toasts `role="status"`, so screen readers announce them.
+- A toast never covers the field the user is working in.
 
 ### One-Time Feature Introductions
 - A short introduction may appear the first time a user opens a new section: a page of a website or web app, or a tab in an app, that they have never opened before.
@@ -111,12 +157,20 @@ Nothing appears on page load except these state-triggered notices and the one-ti
   - They never block the content or task the user is working on, and never interrupt typing. Discount prompts are the one exception: they may block the content (such as a modal), as long as they animate in cleanly and close easily.
   - They close easily (a close button and Escape), and don't return after being closed.
   - They follow the dark pattern bans below, including no confirmshaming.
-- Ask for browser permissions (such as notifications or location) only after the user has had a reason to want them, never on page load.
+- Ask for browser permissions (such as notifications or location) only after the user has had a reason to want them, never on page load. Responses follow Permission Requests below.
 
 ### Rules for Every Notice
 - No notice ever covers a focused input.
 - No notice is a thin strip along the top edge of the page.
 - The PWA install option, when a PWA exists, sits in a menu and never appears as a prompt.
+
+## Permission Requests
+- Ask for a permission (location, camera, microphone, notifications, contacts, and similar) at the moment a feature needs it, with a short explanation first of what it's for.
+- Handle each response separately:
+  - **Allowed:** continue straight into the feature.
+  - **Dismissed:** the feature stays available, and the user can be asked again the next time they use it.
+  - **Denied:** never ask again on a loop. Offer a fallback (such as typing an address when location is denied), and when the denial is permanent, explain how to turn the permission on in the browser or device settings.
+- Check the current permission state before asking, so a user who already allowed it is never asked again.
 
 ## Dark and Hidden UX Patterns
 Never use:
@@ -139,14 +193,5 @@ Never use:
 - Infinite scroll that makes the footer unreachable.
 - Product tours that start on their own. A guided tour is allowed only when the user starts it, and it must be keyboard accessible and close with Escape.
 
-## Offline and Slow Networks
-- Detect when the connection drops and show the offline notice.
-- Keep actions taken offline in memory, with a message that they will be lost if the tab closes. Never store them in browser storage.
-- Retry automatically when the connection returns, following the retry rules below.
-
-## Reliability
-- Handle failed requests and API timeouts cleanly on both frontend and backend.
-- Retry only safe requests, with increasing delays and at most three attempts. Then show a clear message with a manual retry option.
-- Leave no fixable console errors behind.
-- Prevent memory leaks: clean up event listeners, timers, observers, and pending requests when a component or page closes.
-- Cache repeat requests and handle them cleanly. Write efficient scripts and bundles, and optimize database queries.
+## Offline, Requests, and Reliability
+Connection loss, request handling, failing APIs, background behavior, and reliability rules are in `connectivity-and-requests.md`.

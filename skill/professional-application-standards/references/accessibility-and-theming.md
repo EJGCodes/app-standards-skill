@@ -25,6 +25,12 @@ Read this before building any page, control, or theme. Testing tools are in `tes
 ## Assistive Technology
 - Support screen readers (VoiceOver, NVDA, JAWS, and TalkBack), 400% zoom with reflow at 320 px, voice control, and translation tools.
 - Announce dynamic updates through live regions.
+- Text scales with the user's text size setting everywhere:
+  - **Web:** `rem` units that follow the browser's font size.
+  - **iOS:** Apple's Dynamic Type text styles (such as `.body` and `.headline` in SwiftUI).
+  - **Android:** `sp` units, or Material type styles.
+  - **Desktop apps:** the operating system's text scaling.
+- Layouts hold up at the largest text sizes, wrapping or stacking instead of cutting text off.
 
 ## Accessibility Options
 - Offer high contrast, text size, and reduced motion, and apply the device's settings for them automatically.

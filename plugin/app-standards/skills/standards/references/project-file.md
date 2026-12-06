@@ -94,5 +94,7 @@ Record an exception only when the user explicitly asks for something a rule bans
 | `transition-all` | `transition: all` or `transition-property: all` |
 | `title-tooltip` | The HTML `title` attribute used as a tooltip |
 | `outline-removed` | `outline: none` or `outline: 0`, which needs a visible `:focus-visible` replacement |
+| `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |
+| `unicode-icon` | Unicode characters such as ✓, ×, and → used as icons in buttons, links, and controls |
 
 The end-of-turn check requires fixes for `dash`, `separator`, `banned-font`, `encoded-asset`, and `vague-title` in files changed during the turn. All other checks only flag.

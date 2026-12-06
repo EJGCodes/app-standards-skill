@@ -39,7 +39,10 @@ With only the Free styles, the main difference between app types is how icons ar
 - One main style per project. Regular is used alongside a Solid main style only for on/off pairs where both versions exist, such as an outline heart that turns solid when selected, a star or a bookmark.
 - Before choosing Regular as the main style, check that every icon the project needs exists in Free Regular. If any is missing, use Solid for everything.
 - Icon colors come from the accent color's shades, the neutrals, and the semantic status colors, so the one-accent-color rule still holds.
+- Every icon has a meaning. No meaningless icons, such as a pulsing circle next to dates.
 - Every icon in one place shares the same size. Icons align with the text beside them.
+- Never use emojis as icons.
+- Never use a Unicode character as an icon in a button, link, or control: no ✓, ✔, ×, ✕, →, ←, ▶, ▼, ☰, ⋮, or similar. Use the icon set's icon instead, such as `check`, `xmark`, `arrow-right`, `bars`, and `ellipsis-vertical` in Font Awesome.
 
 ### Brand logos
 - Always use the brand's official logo, never a redrawn or invented version.
