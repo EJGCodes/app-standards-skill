@@ -33,6 +33,16 @@ const SECRET_VALUE_RE = /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{8,}|\bsb_secret_[
 // Unicode characters used as icons inside buttons, links, and controls.
 const UNICODE_ICON_RE = /[\u2713\u2714\u2715\u2716\u2717\u2718\u00D7\u2190-\u2193\u2794\u279C\u27A4\u25B2\u25B6\u25BA\u25BC\u25C0\u2630\u22EE\u22EF]/;
 const CONTROL_TAG_RE = /<(?:button|a|Button|IconButton|Link|NavLink)\b|role\s*=\s*["']button["']/;
+// Invisible characters: zero-width and invisible operators, direction overrides, and Unicode tag characters.
+// Emoji sequences (joiners between emoji, flag tag sequences) and a byte order mark at the start of a line are allowed.
+const EMOJI_CLASS = '\\u{1F000}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{FE0F}';
+const INVISIBLE_RE = new RegExp(
+  '[\\u200B\\u200C\\u2060-\\u2064\\u180E\\u202A-\\u202E\\u2066-\\u2069]' +
+  '|(?<!^)\\uFEFF' +
+  '|(?<![' + EMOJI_CLASS + '])\\u200D|\\u200D(?![' + EMOJI_CLASS + '])' +
+  '|(?<![\\u{1F3F4}\\u{E0020}-\\u{E007F}])[\\u{E0000}-\\u{E007F}]',
+  'u'
+);
 const CODE_EXT = new Set(['.html', '.htm', '.css', '.scss', '.sass', '.less', '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.vue', '.svelte', '.astro', '.mdx']);
 const TEXT_EXT = new Set([...CODE_EXT, '.md', '.txt', '.json']);
 const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.mdx', '.js', '.ts', '.mjs', '.cjs']);
@@ -300,6 +310,14 @@ const CHECKS = [
       // Look at the text between tags and in JSX expressions, not inside tag attributes.
       const text = line.replace(/<[^>]*>/g, ' ');
       return UNICODE_ICON_RE.test(text) ? ['unicode icon'] : [];
+    }
+  },
+  {
+    id: 'invisible-char',
+    label: 'Invisible character (zero-width, direction override, or tag character); remove it (Section 7, and a security risk in code)',
+    ext: TEXT_EXT,
+    test(line) {
+      return INVISIBLE_RE.test(line) ? ['invisible character'] : [];
     }
   },
   {

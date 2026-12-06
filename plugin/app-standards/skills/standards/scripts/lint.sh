@@ -113,6 +113,15 @@ gate_checks() {
 }
 
 flag_checks() {
+  # Invisible characters, for every text file. Needs grep -P; skipped quietly where it isn't available.
+  if [ "$ENVFILE" -eq 0 ] && [ "$BASE" != "package.json" ] && ! excepted invisible-char \
+     && printf 'a' | LC_ALL=C.UTF-8 grep -qP 'a' 2>/dev/null; then
+    E='\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE0F}'
+    hits="$(LC_ALL=C.UTF-8 grep -nP -- "[\x{200B}\x{200C}\x{2060}-\x{2064}\x{180E}\x{202A}-\x{202E}\x{2066}-\x{2069}]|(?<!^)\x{FEFF}|(?<![$E])\x{200D}|\x{200D}(?![$E])|(?<![\x{1F3F4}\x{E0020}-\x{E007F}])[\x{E0000}-\x{E007F}]" "$FILE" 2>/dev/null | head -5 | cut -c1-130)"
+    [ -n "$hits" ] && REPORT="$REPORT
+  [invisible-char] Invisible character (zero-width, direction override, or tag character); remove it (Section 7)
+$(printf '%s\n' "$hits" | sed 's/^/    line /')"
+  fi
   if [ "$CODE" -eq 1 ]; then
     add shadow "Shadow (Section 1 bans all shadows; draw focus rings with outline, not box-shadow)" "(box|text)-shadow[[:space:]]*:[[:space:]]*[^n[:space:]]|drop-shadow\(|(boxShadow|textShadow)[[:space:]]*:|(class|className)[[:space:]]*=.*(^|[[:space:]\"'\`:])(drop-|text-)?shadow(-(sm|md|lg|xl|2xl|inner|xs|2xs)|[[:space:]\"'\`])|(class|className)[[:space:]]*=[[:space:]]*[{]?[\"'\`][^\"'\`]*(^|[[:space:]\"'\`:])ring(-[1-9][0-9]*|-inset|-[a-z]+-[0-9]{2,3})?([[:space:]\"'\`]|$)"
     add gradient "Gradient (Section 1 bans gradients; allowed for the landing page background, soft overlays on images, and loaders)" "(linear|radial|conic)-gradient\(|bg-(gradient|linear|radial|conic)-" "skeleton|shimmer|loader|loading|spinner"

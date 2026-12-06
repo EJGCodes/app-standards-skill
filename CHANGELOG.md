@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.4
+
+### New
+- AI search: no `llms.txt`, AI-specific markup, or rewritten content for Google, whose AI Overviews and AI Mode use the normal SEO rules. These are added only when the user asks for another service that uses them.
+- Images: descriptive lowercase file names, size goals and flags by image type (100 KB for thumbnails, 150 KB for content images, and 250 KB for heroes), the served format and size judged from the network, no lazy loading on the main above-the-fold image, `decoding="async"` on the rest, and no location or camera data in any image served.
+- Uploaded photos have their location and camera data removed on the server.
+- AI-generated images, made only when the user asks, carry the IPTC label that marks them as AI-generated. Creator and copyright details go in image files only when the builder provides them.
+- Alt text describes the image in about 125 characters or fewer, never a file name, "image of," or a keyword list.
+- Articles: a real author only when the user names one, published and updated dates (also in the Article markup), a table of contents for articles with 5 or more sections or over about 1,500 words, the main topic in the title, H1, and first paragraph, readable sentence and paragraph lengths, and sources linked for factual claims.
+- Never hide text from readers for search engines.
+- Lint check: `invisible-char` flags zero-width characters, direction overrides, and Unicode tag characters in text and code, allowing emoji sequences.
+
+### Changed
+- FAQPage and HowTo markup: Google no longer shows FAQ rich results (since May 2026) or HowTo rich results, so neither is added for Google.
+
 ## 2.3
 
 Several rules in this release are adapted from Vercel's [Web Interface Guidelines](https://vercel.com/design/guidelines).

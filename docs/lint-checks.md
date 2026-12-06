@@ -25,6 +25,7 @@ The lint script runs after every file Claude edits and reports possible rule vio
 | `outline-removed` | A removed focus outline, which needs a visible replacement |
 | `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |
 | `unicode-icon` | Unicode characters such as ✓, ×, and → used as icons in buttons, links, and controls |
+| `invisible-char` | Invisible characters: zero-width characters, direction overrides, and Unicode tag characters (emoji sequences are allowed) |
 
 ## What the hook skips
 

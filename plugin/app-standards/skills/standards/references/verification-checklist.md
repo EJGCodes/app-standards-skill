@@ -52,6 +52,9 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Compare every builder-provided image with the original. Confirm no crops, filters, or other visual changes were made without permission.
 - Confirm no button, link, or control uses a Unicode character (such as ✓, ×, or →) as an icon.
 - Throttle the network and confirm every image and video keeps its space while loading, shows a placeholder, fades in, and shows a fallback if it fails.
+- Confirm image file names are descriptive, lowercase, and hyphenated, and each image's served size is under its flag (100 KB for thumbnails, 150 KB for content images, 250 KB for heroes), judged from the network panel.
+- Confirm the LCP image isn't lazy-loaded, other images use `decoding="async"`, and no served image carries location or camera data.
+- Confirm any AI-generated image carries the IPTC `DigitalSourceType` label, and creator and copyright details appear only when the builder provided them.
 
 ## 5. Motion, Loading, and Interaction
 - Search CSS keyframes and transitions for animated `top`, `left`, `right`, `bottom`, `width`, `height`, or `margin`. Expect zero.
@@ -111,6 +114,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Change the device's clock and confirm no check (trial access, streaks, rewards, expiry, or cooldowns) changes.
 - Delete an item with attached data. Confirm the data that belongs only to it is gone, other people's replies remain under a "[deleted]" placeholder, its notifications are gone, and old links show that it is no longer available.
 - Type never-valid characters (such as letters in a phone or code field). Confirm they're blocked with a short hint. Type a valid value in the wrong format and confirm it's accepted, then explained.
+- **[Uploads]** Upload a photo with location data and confirm the stored and displayed copy has none.
 
 ## 7. Writing and Content
 - Search all visible text, code comments, READMEs, email templates, and legal pages for `—`, `–`, and ` - ` used as dashes. Expect zero.
@@ -130,6 +134,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm no section title contains a number.
 - Confirm actions use buttons rather than links in a sentence, except below text that already has two or three buttons, and in long-form text.
 - Confirm file sizes have no thousands separators and switch to MB at 1 MB.
+- On articles, confirm the author is real and user-provided (or absent), the published and updated dates show, long articles have a table of contents, factual claims link to sources, and nothing is padded to a length.
 
 ## 8. Navigation, Structure, and Search
 - Run a link checker on every internal and external link. Expect zero broken links and zero redirect chains.
@@ -158,6 +163,8 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Click each footer link. Confirm the page changes without the browser's loading bar where supported, or scrolls smoothly to the top.
 - Narrow the window and confirm footer columns sit side by side as far as the width allows, with clear spacing.
 - Switch language mid-task. Confirm the page, state, and input stay as they were, the choice is remembered, and formats follow the language.
+- Confirm no FAQPage or HowTo markup was added for Google, no `llms.txt` or AI-specific files were added unless requested, and no text is hidden for search engines.
+- Confirm Article markup has `datePublished`, `dateModified` once revised, and an author only when real.
 
 ## 9. Accessibility and Theming
 - Run axe-core on every page in light mode, dark mode, and high-contrast mode. Expect zero violations.
@@ -177,6 +184,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Switch themes and confirm the colors fade smoothly across the whole page, and change instantly with reduced motion.
 - Confirm the theme toggle uses Lucide's `Sun` and `Moon`, and accessibility options sit in the account section or on a footer-linked "Accessibility" page, with no floating widget.
 - Set the device's text size to its largest (Dynamic Type on iOS). Confirm all text scales and the layout holds.
+- Confirm alt text describes each image in about 125 characters or fewer, with no file names, "image of," or keyword lists.
 
 ## 10. Legal, Privacy, and Compliance
 - Confirm the builder was asked for legal details at the project start, and asked again after the first build if they did not answer.

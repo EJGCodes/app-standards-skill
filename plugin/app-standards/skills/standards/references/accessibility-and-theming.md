@@ -21,6 +21,7 @@ Read this before building any page, control, or theme. Testing tools are in `tes
 - **[Web]** Landmarks (`<header>`, `<nav>`, one `<main>`, `<footer>`, plus `<aside>` and `<search>` where they apply) hold all content. Multiple navs get distinct labels.
 - **[Web]** Zero W3C validator errors.
 - Alt text on meaningful images, `alt=""` on decorative ones, and `lang` on every page.
+- Alt text describes what the image shows and what it means on the page, in about 125 characters or fewer as a guideline. Never a file name, "image of" or "photo of," or a list of keywords.
 
 ## Assistive Technology
 - Support screen readers (VoiceOver, NVDA, JAWS, and TalkBack), 400% zoom with reflow at 320 px, voice control, and translation tools.

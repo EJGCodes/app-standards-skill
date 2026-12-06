@@ -46,6 +46,16 @@ Every call to action, button, and instruction names the action or the outcome.
 - Avoid numbers in section titles. Write "The Components," not "The Six Components."
 - A number in an introduction must match the number of items that follow.
 
+## Articles and Long-Form Content
+These apply to articles, blog posts, guides, and documentation.
+- Show a byline with the real author's name, only when the user names one. Never invent authors or credentials.
+- Show the published date, and a "last updated" date whenever the content is revised.
+- Add a table of contents to articles with 5 or more sections, or over about 1,500 words.
+- The main topic appears naturally in the title, the H1, and the first paragraph. Never repeat keywords to stuff them in.
+- Keep it readable: sentences averaging about 15 to 20 words, and paragraphs of 2 to 4 sentences.
+- Link factual claims to their sources.
+- Length comes from the topic, never from a word count target (see Content Volume).
+
 ## Section Titles
 Section titles describe the actual content, ideally as a specific statement or a "how" or "what" question about it.
 

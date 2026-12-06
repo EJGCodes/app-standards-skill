@@ -2,7 +2,7 @@
 name: standards
 description: Design, UX, writing, accessibility, SEO, legal, security, sign-in, and performance standards for building, editing, or reviewing any website, web app, or software application. Use whenever creating or changing an application's interface, content, accounts, or backend, including landing pages, dashboards, SaaS products, admin tools, desktop and mobile apps, even if the user does not mention standards or quality. Does not apply to in-game UIs.
 metadata:
-  version: 2.3
+  version: 2.4
 ---
 
 # Professional Application Standards
@@ -95,6 +95,7 @@ Read `references/icons-and-media.md` first.
 - Font Awesome Free (Classic Solid, Classic Regular, and Brands) unless the user asks for another set, with Lucide's `Sun` and `Moon` only for the theme toggle. Never emojis, Unicode symbols, other icon sets, or paid Font Awesome styles as icons.
 - Only the user's logo. Without one, the wordmark is the site name in the main font, with nothing beside it.
 - The user's images or free stock, never AI-generated or licensed media unless requested, and never a visual change to the builder's images without permission.
+- Image files have descriptive names, stay under their size flags, and carry no location data.
 - Images, logos, and fonts are separate files, never pasted SVG drawing data or `data:` strings. No decorative charts or stat blocks.
 
 ## 5. Motion, Loading, and Interaction
@@ -137,6 +138,7 @@ Read `references/navigation.md` and `references/web-developer-checklist.md` firs
 - Link text that matches its destination, custom error pages with real status codes, and page titles in the form "Site Name - Page Name."
 - **[Web]** Clean URLs, canonical tags, meta descriptions, and real `<a href>` links. **[Web] [Public]** JSON-LD, Open Graph tags, a sitemap, robots.txt, and humans.txt.
 - The starting language comes from browser settings, never the IP address.
+- Articles show a real author only when the user names one, published and updated dates, and a table of contents when long. No `llms.txt` or AI-specific files for Google, which uses the normal SEO rules for AI search.
 
 ## 9. Accessibility and Theming
 

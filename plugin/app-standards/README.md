@@ -4,7 +4,7 @@
 </picture>
 
 <p>
-  <img alt="Version 2.3" src="https://img.shields.io/badge/version-2.3-2F5BC4">
+  <img alt="Version 2.4" src="https://img.shields.io/badge/version-2.4-2F5BC4">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2F5BC4">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-2F5BC4">
   <img alt="Claude skill" src="https://img.shields.io/badge/Claude-skill-2F5BC4">
@@ -47,7 +47,7 @@ AI-built sites tend to repeat the same defaults. The rules replace them with spe
 
 ![The lint script scanning a sample page and reporting 12 possible violations, including a banned font, a shadow, a gradient, an em dash, and a login token in localStorage.](https://raw.githubusercontent.com/EJGCodes/app-standards-skill/main/docs/images/lint-demo.gif)
 
-This is the lint script’s real output for a [sample page](https://github.com/EJGCodes/app-standards-skill/blob/main/examples/lint-demo/index.html) written with common AI defaults. In Claude Code and Cowork, the same checks run after every file Claude edits, so Claude hears about each problem right after making it. All 21 checks are listed in [docs/lint-checks.md](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/lint-checks.md).
+This is the lint script’s real output for a [sample page](https://github.com/EJGCodes/app-standards-skill/blob/main/examples/lint-demo/index.html) written with common AI defaults. In Claude Code and Cowork, the same checks run after every file Claude edits, so Claude hears about each problem right after making it. All 22 checks are listed in [docs/lint-checks.md](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/lint-checks.md).
 
 ## What the plugin includes
 

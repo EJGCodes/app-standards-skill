@@ -63,6 +63,8 @@ With only the Free styles, the main difference between app types is how icons ar
 ## Images and Media
 - Images and media are the user's, or free-to-use stock (no paid license) when none are provided. When none fits, use a neutral, clearly marked placeholder.
 - No licensed or unapproved outside media, and no AI-generated media unless the user asks for it.
+- When the user does ask for AI-generated images, label each file as AI-generated with the IPTC `DigitalSourceType` value `trainedAlgorithmicMedia` (use `compositeWithTrainedAlgorithmicMedia` when AI edited a real photo). Google Merchant Center requires this label on product images.
+- Add creator and copyright details to image files (IPTC or XMP) only when the builder provides them. Never invent them.
 - Give images and video `width` and `height`, and give video a poster image and captions.
 - Compress all media (details in `web-developer-checklist.md`).
 

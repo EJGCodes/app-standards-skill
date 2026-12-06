@@ -44,6 +44,12 @@ Rules:
 - Important content is in the HTML on page load, not only behind tabs, accordions, or other interactions.
 - `noindex` on account, cart, checkout, search results, error pages, and other private or utility pages.
 - robots.txt blocks private, account, and admin routes and points to the sitemap.
+- Never hide text with CSS (or any other trick) for search engines to read. Content collapsed in tabs and accordions for readers is fine.
+
+## AI Search
+- Google's AI features (AI Overviews and AI Mode) use the same ranking and quality systems as regular Search, so the SEO rules here are what make a page eligible for them.
+- Don't add `llms.txt` files, AI-specific markup, or Markdown copies for Google, and don't split content into small chunks or rewrite it for AI systems. Google ignores these.
+- Add an `llms.txt` file or similar only when the user asks for it for another service that uses it.
 
 ## Structured Data (JSON-LD)
 Use JSON-LD only, never microdata. Never put placeholder values in structured data, Open Graph tags, or any other machine-readable data. Add a type only when the page actually shows that content:
@@ -62,7 +68,8 @@ Use JSON-LD only, never microdata. Never put placeholder values in structured da
 - Every value must match the visible content exactly.
 - Leave out unconfirmed fields. Never publish placeholders.
 - Review and rating markup only for real reviews shown on the page.
-- No FAQPage or HowTo markup for rich results (Google limits FAQ results to government and health sites and has retired HowTo results).
+- No FAQPage or HowTo markup for Google: Google no longer shows FAQ rich results (since May 2026) or HowTo rich results. FAQ pages themselves are still fine, and existing markup does no harm.
+- Articles and blog posts include `datePublished`, plus `dateModified` once revised, and an `author` only when it is a real person or organization the user named.
 - Validate with Google's Rich Results Test and the Schema Markup Validator.
 
 ## Language Switching
@@ -167,9 +174,20 @@ Logged-in apps may require JavaScript, with a clean, styled `<noscript>` message
 | Audio | AAC or Opus | Compressed, never auto-playing with sound |
 
 - Serve responsive sizes with `srcset` and `sizes`.
-- Lazy-load everything below the fold with native `loading="lazy"`.
+- Lazy-load everything below the fold with native `loading="lazy"`. Never lazy-load the main above-the-fold image (the LCP image), which slows the page's main paint.
+- Give every image except the LCP image `decoding="async"`.
 - Give every image and video `width` and `height` attributes.
-- Flag any single image over 200 KB.
+- Image file names describe the image, in lowercase with hyphens (`blue-running-shoes.webp`, not `IMG_1234.jpg`).
+- Size goals and flags for each image:
+
+| Image | Goal | Flag over |
+|---|---|---|
+| Thumbnails | Under 50 KB | 100 KB |
+| Content images | Under 100 KB | 150 KB |
+| Hero and banner images | Under 200 KB | 250 KB |
+
+- Judge the format and size actually served (in the browser's network panel), not the file extension in the URL.
+- Strip location (GPS) and camera data from every image served. Keep only creator and copyright details, and only when they are real.
 - For short decorative loops, an H.264 MP4 `<source>` inside `<picture>` plays like an image in Safari while other browsers show the still fallback. Put the MP4 source behind `media="(prefers-reduced-motion: no-preference)"`. Use `<video>` instead when users need playback controls or the animation carries information.
 
 ## Favicon Set

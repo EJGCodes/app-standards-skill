@@ -163,6 +163,7 @@ An input shakes briefly when something the user did in it is wrong. It is on by 
 ## Uploads
 - **[Uploads]** Enforce a file size limit (10 MB per file unless specified).
 - Check file format and size in the browser for fast feedback, then again on the server to block dangerous files.
+- Strip location (GPS) and camera data from uploaded images on the server before storing or showing them, so users never share where a photo was taken by accident.
 
 ## Data Display
 - Format dates, numbers, and currency with the `Intl` APIs in the user's locale.
