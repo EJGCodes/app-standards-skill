@@ -7,9 +7,9 @@ The lint script runs after every file Claude edits and reports possible rule vio
 | `banned-font` | Inter, Geist, Space Grotesk, and fonts that look like them |
 | `shadow` | Box, text, and drop shadows, including Tailwind shadow and ring classes |
 | `gradient` | CSS gradients and Tailwind gradient classes, skipping loaders |
-| `icon-set` | Icon sets other than Font Awesome Free (unless the project chose another set), Lucide icons other than the theme toggle’s `Sun` and `Moon`, and paid Font Awesome styles, packages, or Kit scripts |
+| `icon-set` | Banned icon sources only: Lucide, and paid Font Awesome styles, packages, or Kit scripts. Other icon sets aren't flagged |
 | `font-stream` | Fonts loaded from a font service such as Google Fonts, Adobe Fonts, or Bunny Fonts instead of self-hosted files |
-| `icon-bundle` | The full Font Awesome stylesheet, or Font Awesome loaded from a CDN |
+| `icon-bundle` | The full Font Awesome stylesheet, Font Awesome from a CDN, the Tabler webfont, and Tabler or Solar from a CDN |
 | `dash` | Em dashes, and en dashes used as dashes |
 | `zoom-disabled` | `user-scalable=no` or `maximum-scale=1` |
 | `unsafe-html` | `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `eval`, and similar, without sanitization |
@@ -26,6 +26,7 @@ The lint script runs after every file Claude edits and reports possible rule vio
 | `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |
 | `unicode-icon` | Unicode characters such as ✓, ×, and → used as icons in buttons, links, and controls |
 | `invisible-char` | Invisible characters: zero-width characters, direction overrides, and Unicode tag characters (emoji sequences are allowed) |
+| `uneven-spacing` | Different top and bottom, or left and right, padding or margin on one element, different horizontal and vertical gaps, and CSS shorthands with uneven sides (`auto` and variables are skipped) |
 
 ## What the hook skips
 

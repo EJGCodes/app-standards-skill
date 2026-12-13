@@ -32,6 +32,7 @@ With a different backend, apply the equivalent per-user authorization check on e
 - Rate-limit everything possible, strictest on sign-in, sign-up, password reset, and form submissions.
 - Limit by user and by IP address, and return `429 Too Many Requests` with a `Retry-After` header.
 - Use the host's firewall and DDoS protection (such as the Vercel Firewall) in front of the app, with rate limit rules for the most-used and most expensive routes.
+- AI model calls go through a production AI gateway from the server (the Vercel AI Gateway by default, or OpenRouter), never from the browser, and never through a local developer proxy or an unofficial "free" model route.
 - Rate-limit every feature that connects to an external API or service (AI, email, SMS, payments, maps, and similar), with per-user limits and an overall cap, within each provider's limits.
 - Sign-in and code-sending limits are in `accounts-and-onboarding.md` (brute-force protection).
 

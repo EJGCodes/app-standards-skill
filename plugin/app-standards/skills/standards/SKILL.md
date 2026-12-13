@@ -34,7 +34,7 @@ These rules keep applications professional, secure, and clean, and avoid the com
 
 | File | Read before |
 |---|---|
-| `references/workflow.md` | Starting any build: project setup, frontend and hosting, native apps, existing projects, plugin tools, verification, and the delivery summary |
+| `references/workflow.md` | Starting any build: project setup, the default stack, frontend and hosting, native apps, existing projects, plugin tools, verification, and the delivery summary |
 | `references/visual-style.md` | Choosing colors, or styling any surface, border, badge, or effect |
 | `references/typography.md` | Choosing any font, or styling any text or title |
 | `references/layout-patterns.md` | Laying out any page or app shell, or a landing page |
@@ -69,7 +69,7 @@ When the user asks to audit, review, check, or fix a project against these stand
 
 Read `references/visual-style.md` first.
 
-- One main color and its shades, balanced as a general guide at 60% neutrals, 30% main color, and 10% accent. Use the user's brand colors, or offer options for them to choose. Never pick a color scheme without asking.
+- One main color and its shades, balanced as a general guide at 60% neutrals, 30% main color elements, and 10% accent. Never pastel or pale tinted card backgrounds. Use the user's brand colors, or offer options for them to choose. Never pick a color scheme without asking.
 - No shadows of any kind (focus rings use `outline`), and no gradients outside the listed exceptions.
 - No liquid glass, radial orbs, dot grids, grain textures, highlighter pills, decorative badges, colored edge strips, or faint background textures.
 
@@ -92,7 +92,7 @@ Read `references/layout-patterns.md` first.
 
 Read `references/icons-and-media.md` first.
 
-- Font Awesome Free (Classic Solid, Classic Regular, and Brands) unless the user asks for another set, with Lucide's `Sun` and `Moon` only for the theme toggle. Never emojis, Unicode symbols, other icon sets, or paid Font Awesome styles as icons.
+- Icons come from Font Awesome Free (Classic Solid, Classic Regular, and Brands) by default, then Tabler Icons, then Solar (which needs a footer credit), with Tabler's `Sun` and `Moon` for the theme toggle. Never Lucide, emojis, Unicode symbols, or paid Font Awesome styles as icons. Official logos stay in their official places, such as sign-in buttons.
 - Only the user's logo. Without one, the wordmark is the site name in the main font, with nothing beside it.
 - The user's images or free stock, never AI-generated or licensed media unless requested, and never a visual change to the builder's images without permission.
 - Image files have descriptive names, stay under their size flags, and carry no location data.
@@ -104,7 +104,7 @@ Read `references/ux-patterns.md` and the interaction state table in `references/
 
 - Every control has visible hover, pressed, focus, disabled, and loading states.
 - Prevent double-clicks from repeating an action (IMPORTANT): lock the control, send an idempotency key, and roll back with a clear message if the server refuses.
-- Every change a user causes animates (IMPORTANT), using `transform` and `opacity`, with the same type of animation at the same speed in both directions. Never `transition: all`, and always respect reduced motion.
+- Handle every content and state change cleanly, with no abrupt jumps in layout (IMPORTANT). Animate with `transform` and `opacity`, with the same type of animation at the same speed in both directions. Never `transition: all`, and always respect reduced motion.
 - No looping arrow loaders, bars along the top edge of the page, popups on page load beyond the allowed notices, or dark patterns.
 - After 30 minutes without interaction, the app returns to the home screen, and every kind of temporary data has a lifetime.
 
@@ -197,6 +197,6 @@ Read `references/accounts-and-onboarding.md` first. All rules here are **[Accoun
 
 Read `references/components.md` first.
 
-- Cards only for collections of separate items, mostly with a visual. Cards in a group match in structure, height, and button placement, and grids never leave an empty space where a card could go.
+- Cards only for collections of separate items, mostly with a visual. Information cards match the page background with a border, never pastel tints. Avoid rows of three cards. Cards in a group match in structure, height, and button placement, and grids never leave an empty space where a card could go.
 - Break up large blocks of text with bento grids and visuals.
 - Inline help first. Tooltips only for short hints and icon-button names, never the HTML `title` attribute.

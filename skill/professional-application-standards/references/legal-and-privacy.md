@@ -49,15 +49,33 @@ If the builder does not answer, build with labeled placeholder fields and ask ag
 
 ## Email Deliverability
 **[Accounts] [Messaging]** Configure a production email system that reliably delivers password resets, email confirmations, sign-in links, and security alerts:
-- Use a transactional email provider (such as Resend, Postmark, or Amazon SES) through custom SMTP. Supabase's built-in email is rate-limited and meant only for development.
+- Use Resend by default (Postmark or Amazon SES if the user prefers), connected to Supabase Auth through custom SMTP. Supabase's built-in email is rate-limited and meant only for development.
 - Send from a dedicated subdomain (such as `mail.` or `notify.`).
 - Add SPF, DKIM, and DMARC records (start DMARC at `p=none` and tighten after monitoring).
 - Keep transactional and marketing email on separate streams so marketing problems can't block account emails.
 - Email templates follow the design and writing rules in this skill.
 
+## Email Standards
+**[Accounts] [Messaging]**
+- **Templates:** build them with React Email. Each email has a plain-text version alongside the HTML, a `lang` attribute, a preheader line, a layout about 600 px wide that reads well on phones, real text instead of text in images, alt text on every image, and absolute HTTPS links. It works in dark mode.
+- **Sender:** a clear sender name, and a monitored reply-to address instead of a "no-reply" address.
+- **Sending:** emails are sent from the server as background jobs (see `connectivity-and-requests.md`), with retries and an idempotency key so a retry never sends twice.
+- **Bounces and complaints:** handle Resend's webhooks, and stop sending to any address that hard-bounces or marks mail as spam.
+- **Tracking:** no open or click tracking on transactional emails. On marketing emails, use it only with the consent required in the user's regions.
+- **Marketing email:**
+  - Sent only to people who opted in, confirmed through a link in the first email (double opt-in).
+  - Every marketing email includes the sender's physical mailing address.
+  - Every marketing email carries the `List-Unsubscribe` and `List-Unsubscribe-Post` headers for one-click unsubscribe, which Gmail and Yahoo require from bulk senders.
+  - Keep the spam complaint rate under 0.3%.
+- **Testing:** before launch, send every template to Gmail, Outlook, and Apple Mail, in light and dark mode.
+
 ## Analytics
 - Add analytics only when they are necessary to the site or improve it.
-- Prefer privacy-friendly analytics that don't need cookie consent (such as Plausible or Fathom), and list them in the privacy policy.
+- Use PostHog by default. Until the visitor consents to analytics cookies, run it in cookieless mode (memory persistence), and turn on cookies only after they opt in.
+- Choose the PostHog region that fits the users (EU or US cloud).
+- When session replay is used, mask every form input and any text showing personal data.
+- When the site needs only simple page counts, privacy-friendly analytics that need no consent (such as Plausible or Fathom) are fine instead.
+- List the analytics service in the privacy policy.
 - Use Google Analytics only when the user asks for it, and only behind the cookie consent categories.
 - Sentry is optional for error monitoring. When used, configure it to strip personal data and list it in the privacy policy.
 

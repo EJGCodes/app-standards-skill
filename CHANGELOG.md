@@ -11,9 +11,19 @@
 - Articles: a real author only when the user names one, published and updated dates (also in the Article markup), a table of contents for articles with 5 or more sections or over about 1,500 words, the main topic in the title, H1, and first paragraph, readable sentence and paragraph lengths, and sources linked for factual claims.
 - Never hide text from readers for search engines.
 - Lint check: `invisible-char` flags zero-width characters, direction overrides, and Unicode tag characters in text and code, allowing emoji sequences.
+- Icon sets: Font Awesome Free stays the default, followed by Tabler Icons (MIT) and Solar (CC BY 4.0), with install rules, style mappings for each app type, and Solar's required footer credit. Solar isn't used in templates or UI kits for sale, and Claude explains why when asked. Official logos stay in their official places, such as sign-in buttons.
+- The theme toggle now uses Tabler's `Sun` and `Moon` in every project, replacing Lucide.
+- Information cards match the page background or a neutral surface with a border, never pastel or pale tinted fills. The 30% in the 60-30-10 color balance now goes to elements (buttons, links, selected states, icons, and navigation highlights) instead of surfaces.
+- Card grids avoid rows of three: 2 or 4 columns by default, and a bento layout or stacked list for exactly three items.
+- Lint check: `uneven-spacing` flags different top and bottom, or left and right, spacing on one element, mismatched horizontal and vertical gaps, and uneven CSS shorthands. The reviewer also measures rendered spacing in the browser.
+- Default stack for new projects: Tailwind CSS; Next.js for full web apps, Vite for simple apps and internal dashboards, and Astro for content-focused sites; Basecoat UI for simple components and layout; animation tooling chosen to fit the project; Supabase; Stripe; Resend with React Email; PostHog; the Vercel AI Gateway (or OpenRouter) for AI model calls; and Vercel hosting. React is used for application logic, not hand-built everywhere. Existing projects keep their stack.
+- Email standards: plain-text versions, accessible templates that work in dark mode, a monitored reply-to address, sending as background jobs with idempotency keys, bounce and complaint handling, no tracking on transactional email, and for marketing email, double opt-in, a physical address, one-click unsubscribe headers, and a spam complaint rate under 0.3%.
+- PostHog runs cookieless until the visitor consents, and session replay masks inputs.
 
 ### Changed
 - FAQPage and HowTo markup: Google no longer shows FAQ rich results (since May 2026) or HowTo rich results, so neither is added for Google.
+- The motion rule now reads "handle every content and state change cleanly, with no abrupt jumps in layout," with animation as the usual way to do it.
+- The lint flags only sources the rules explicitly ban. The `icon-set` check now flags only Lucide and paid Font Awesome styles, packages, and Kits; other icon sets are no longer flagged. Lucide is banned outright, and Material Symbols loaded from Google Fonts is reported as font streaming. The `icon-bundle` check also covers the Tabler webfont and Tabler or Solar loaded from a CDN.
 
 ## 2.3
 

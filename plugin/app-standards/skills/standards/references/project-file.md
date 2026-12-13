@@ -40,7 +40,7 @@ Read this before reading or writing `.app-standards.json`. The file lives in the
 |---|---|---|
 | `schemaVersion` | `1` | Format version of this file |
 | `appType` | `"professional"` or `"creative"` | Decides the icon treatment, 404 tone, and session length |
-| `iconSet` | `"font-awesome-free"` (default), `"material-symbols"`, or another set's name | The project's one icon set. Anything other than Font Awesome Free is used only when the user asked for it |
+| `iconSet` | `"font-awesome-free"` (default), `"tabler"`, `"solar"`, or another set's name | The project's one icon set. Solar projects also need the footer credit (see `icons-and-media.md`). The theme toggle uses Tabler's `Sun` and `Moon` whatever the set |
 | `platforms` | Any of `"web"`, `"desktop"`, `"ios"`, `"android"` | Where the application runs |
 | `tags` | Any of `"Accounts"`, `"Data"`, `"Payments"`, `"Trials"`, `"Uploads"`, `"Messaging"`, `"Backend"`, `"Public"`, `"Web"` | Applicability tags that are true for this project |
 | `trial` | `{ "cardRequired": true, "lengthDays": 14, "priceAfter": "$12 per month" }` | **[Trials]** The trial setup. Present only when the app offers a trial |
@@ -78,9 +78,9 @@ Record an exception only when the user explicitly asks for something a rule bans
 | `banned-font` | Inter, Geist, Space Grotesk, and their lookalikes in font declarations and imports |
 | `shadow` | Box, text, and drop shadows, including Tailwind shadow and ring classes (focus rings use `outline`) |
 | `gradient` | CSS gradients and Tailwind gradient classes. Lines that mention skeletons, shimmer, loaders, or spinners are skipped; soft overlays behind text on images and the landing page gradient are flagged for review and recorded as exceptions when approved |
-| `icon-set` | Icon packages other than Font Awesome Free (Lucide, Feather, Heroicons, Tabler, Phosphor, Radix, Material Symbols, and others), skipped when `iconSet` names another set; Lucide imports other than `Sun` and `Moon`, which the theme toggle uses; and paid Font Awesome styles, packages, or Kit scripts |
-| `font-stream` | Fonts loaded from a font service (Google Fonts, Adobe Fonts, Bunny Fonts, Fontshare, and similar) instead of self-hosted files. Material Symbols links are reported under `icon-set` instead |
-| `icon-bundle` | The full Font Awesome stylesheet (`all.min.css` or `all.css`), or Font Awesome loaded from a CDN |
+| `icon-set` | Banned icon sources only: Lucide (packages, imports, and CDN links), and paid Font Awesome styles, packages, and Kit scripts. Other icon sets aren't flagged |
+| `font-stream` | Fonts loaded from a font service (Google Fonts, Adobe Fonts, Bunny Fonts, Fontshare, and similar) instead of self-hosted files. including Material Symbols loaded from Google Fonts |
+| `icon-bundle` | The full Font Awesome stylesheet, Font Awesome from a CDN, the Tabler webfont, and Tabler or Solar loaded from a CDN or the Iconify online API |
 | `dash` | Em dashes, and en dashes used as dashes |
 | `zoom-disabled` | `user-scalable=no` or `maximum-scale=1` |
 | `unsafe-html` | `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html}`, `set:html`, `eval`, and similar, without visible sanitization |
@@ -97,5 +97,6 @@ Record an exception only when the user explicitly asks for something a rule bans
 | `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |
 | `unicode-icon` | Unicode characters such as ✓, ×, and → used as icons in buttons, links, and controls |
 | `invisible-char` | Invisible characters: zero-width characters, direction overrides, and Unicode tag characters (emoji sequences are allowed) |
+| `uneven-spacing` | Different top and bottom, or left and right, padding or margin on one element, different horizontal and vertical gaps, and CSS shorthands with uneven sides (`auto` and variables are skipped) |
 
 The end-of-turn check requires fixes for `dash`, `separator`, `banned-font`, `encoded-asset`, and `vague-title` in files changed during the turn. All other checks only flag.

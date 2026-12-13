@@ -30,6 +30,7 @@ Every interactive element has every state below that applies to it. A component 
 - Do not use a card for a single block of text, for data people compare across columns on desktop (use a table), or for long lists of simple items (use list rows).
 
 ### Structure
+- Cards that display information match the page background (or a neutral surface) with a border, and follow the color rules in `visual-style.md`. Never pastel or pale tinted card backgrounds.
 - Cards rarely contain only a heading and text. Use a text-only card only when the layout calls for simple cards. Most cards include a visual: a small icon from the project's icon set, an image, or an animated or interactive visual of what the card's text describes.
 - When the user hasn't provided visuals, fill the space with free stock images and animated or interactive cards instead of large blocks of text. Every visual shows what the card is about; decorative filler is still banned (`icons-and-media.md`).
 - Images use one fixed aspect ratio across a group (16:9 or 4:3), fill their area with `object-fit: cover` without stretching, and have alt text. When an item has no image, show a relevant icon in the same space.
@@ -48,7 +49,8 @@ Every interactive element has every state below that applies to it. A component 
 - Cards in a row are the same height. Make each card a flex column and push the actions to the bottom with `margin-top: auto`, so actions line up even when the text above them differs in length.
 - Use the same gap between cards as the spacing scale defines for grids, horizontally and vertically.
 - Grids and cards in a designated layout never leave an empty space where a card could go, such as a shorter card with blank space under it beside a taller one, or a gap in a bento grid.
-- When the cards don't fill the last row, first choose a column count that divides them evenly. Otherwise, let the last card span the row only when its design works at that width (such as a horizontal layout with the image beside the text), or rebalance the card sizes as a bento grid. Cards never look stretched: images keep their aspect ratio, and text lines stay a readable length.
+- Avoid rows of three cards as much as possible. Card grids default to 2 or 4 columns on wide screens, so 6 cards become 2 columns of 3 rows. When there are exactly three items, use a bento layout (one large card beside two smaller ones) or a stacked list instead of three in a row. Choose the layout that presents the content in a clear order, never one picked just to make a neat row of three.
+- When the cards don't fill the last row, first choose a column count (2 or 4) that divides them evenly. Otherwise, let the last card span the row only when its design works at that width (such as a horizontal layout with the image beside the text), or rebalance the card sizes as a bento grid. Cards never look stretched: images keep their aspect ratio, and text lines stay a readable length.
 
 ### Hover and animation
 - Clickable cards use the clickable card states in the interaction table.

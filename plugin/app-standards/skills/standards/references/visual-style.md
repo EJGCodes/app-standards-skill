@@ -7,8 +7,9 @@ Read this before choosing colors or styling any surface, border, badge, or effec
 - Build one shade scale of about 9 to 11 steps from the main color (such as 50 to 900), and take every shade used from it.
 - Balance color with the 60-30-10 rule as a general guide:
   - **60%:** neutral backgrounds.
-  - **30%:** surfaces and elements in the main color's shades.
+  - **30%:** elements in the main color's shades: buttons, links, selected and active states, icons, and navigation highlights.
   - **10%:** the accent, which is a strong shade of the main color, or a separate accent color when the user specifies one.
+- Cards and other surfaces that display information use the page background or a neutral surface, separated by a border. Never fill them with pastel colors or pale tints of the main color (such as a faded blue).
 - Neutrals (grays, near-white, and near-black) and the semantic status colors (error, success, warning) don't count as a second color. Use status colors only for status.
 - Neutrals may be tinted slightly toward the main color's hue (warmer or cooler grays) instead of pure gray.
 - Charts use the main color's shades first, then neutrals, with colorblind-friendly contrast between neighboring series.

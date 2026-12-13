@@ -38,7 +38,7 @@ AI-built sites tend to repeat the same defaults. The rules replace them with spe
 | “Get Started” and “Learn More” buttons | Buttons that name the action, such as “Create account” or “Book a 30-minute call” |
 | Invented testimonials, user counts, and client logos | Real content, or clearly marked placeholders that the build summary lists for you to fill in |
 | Em dashes, and headings like “Why it matters” | Plain punctuation, and headings that describe the section below them |
-| Emoji icons, or three icon sets mixed together | Font Awesome Free, in one style per project |
+| Emoji icons, or three icon sets mixed together | One icon set per project: Font Awesome Free by default, then Tabler Icons or Solar |
 | A newsletter popup the moment the page loads | Nothing on page load except notices about something that happened, such as an expiring trial. Marketing popups wait until the page has loaded and close easily |
 | A login token kept in localStorage | Sessions in HttpOnly, Secure, SameSite cookies, with row-level security on the database |
 | A double-click on “Pay” that charges twice | The button locks on the first click, and the request carries an idempotency key |
@@ -47,7 +47,7 @@ AI-built sites tend to repeat the same defaults. The rules replace them with spe
 
 ![The lint script scanning a sample page and reporting 12 possible violations, including a banned font, a shadow, a gradient, an em dash, and a login token in localStorage.](docs/images/lint-demo.gif)
 
-This is the lint script’s real output for a [sample page](examples/lint-demo/index.html) written with common AI defaults. In Claude Code and Cowork, the same checks run after every file Claude edits, so Claude hears about each problem right after making it. All 22 checks are listed in [docs/lint-checks.md](docs/lint-checks.md).
+This is the lint script’s real output for a [sample page](examples/lint-demo/index.html) written with common AI defaults. In Claude Code and Cowork, the same checks run after every file Claude edits, so Claude hears about each problem right after making it. All 23 checks are listed in [docs/lint-checks.md](docs/lint-checks.md).
 
 ## What the plugin includes
 
@@ -91,8 +91,8 @@ Each rule carries a tag such as Accounts, Payments, or Web, and the project file
 | 1. Color and visual style | One main color balanced 60-30-10, depth from borders and tonal layers with no shadows, and a short list of places gradients are allowed |
 | 2. Typography | Approved fonts only, served from the site, with a clear size hierarchy and tabular numbers wherever numbers line up |
 | 3. Layout | The standard layout for each kind of app, fully responsive, with symmetric spacing and tables that turn into cards on small screens |
-| 4. Icons, images, and media | Font Awesome Free by default, official brand logos, your own images or free stock, and compressed media |
-| 5. Motion and interaction | Every change a user causes animates, a double click never repeats an action, and loading states don’t flicker |
+| 4. Icons, images, and media | Font Awesome Free by default (then Tabler Icons or Solar), official brand logos, your own images or free stock, and compressed media |
+| 5. Motion and interaction | Every change is handled cleanly with no abrupt layout jumps, a double click never repeats an action, and loading states don’t flicker |
 | 6. Forms | The right input types, flexible input formats, and validation messages that say how to fix the problem |
 | 7. Writing | No em dashes or clichés, buttons that name their action, and nothing invented |
 | 8. Navigation and search | Navbar order and spacing, the mobile menu, the footer, clean URLs, structured data, and error pages |

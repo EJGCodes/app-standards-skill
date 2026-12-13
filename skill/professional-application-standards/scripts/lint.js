@@ -43,6 +43,31 @@ const INVISIBLE_RE = new RegExp(
   '|(?<![\\u{1F3F4}\\u{E0020}-\\u{E007F}])[\\u{E0000}-\\u{E007F}]',
   'u'
 );
+// Spacing pairs that should match: top and bottom, left and right, horizontal and vertical gaps.
+const SPACING_PAIRS = [['pt', 'pb'], ['pl', 'pr'], ['ps', 'pe'], ['mt', 'mb'], ['ml', 'mr'], ['ms', 'me'], ['gap-x', 'gap-y']];
+const SPACING_TOKEN_RE = /(?:^|[\s"'`{(,])((?:[\w-]+:)*)-?(pt|pb|pl|pr|ps|pe|mt|mb|ml|mr|ms|me|gap-x|gap-y)-([\w.%\/\[\]-]+)/g;
+const SPACING_CSS_RE = /(?:^|[\s{;"'])(padding|margin|gap)\s*:\s*['"]?([^;"'}]+)/gi;
+function unevenSpacing(line) {
+  if (CLASS_CONTEXT_RE.test(line)) {
+    const seen = {};
+    for (const m of line.matchAll(SPACING_TOKEN_RE)) seen[m[1] + '|' + m[2]] = m[3];
+    for (const key of Object.keys(seen)) {
+      const [prefix, side] = key.split('|');
+      const pair = SPACING_PAIRS.find((p) => p[0] === side);
+      if (!pair) continue;
+      const other = seen[prefix + '|' + pair[1]];
+      if (other !== undefined && other !== seen[key] && other !== 'auto' && seen[key] !== 'auto') return true;
+    }
+  }
+  for (const m of line.matchAll(SPACING_CSS_RE)) {
+    const parts = m[2].trim().split(/\s+/).filter((v) => !/^!important$/i.test(v));
+    if (parts.some((v) => v === 'auto' || /^var\(|calc\(/.test(v))) continue;
+    if (m[1].toLowerCase() === 'gap') { if (parts.length === 2 && parts[0] !== parts[1]) return true; continue; }
+    if (parts.length === 3 && parts[0] !== parts[2]) return true;
+    if (parts.length === 4 && (parts[0] !== parts[2] || parts[1] !== parts[3])) return true;
+  }
+  return false;
+}
 const CODE_EXT = new Set(['.html', '.htm', '.css', '.scss', '.sass', '.less', '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.vue', '.svelte', '.astro', '.mdx']);
 const TEXT_EXT = new Set([...CODE_EXT, '.md', '.txt', '.json']);
 const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.mdx', '.js', '.ts', '.mjs', '.cjs']);
@@ -57,19 +82,19 @@ const fontPattern = (name) => name.split(' ').map(escapeRe).join('[\\s+_-]?');
 const FONT_RE = new RegExp('(?<![A-Za-z])(' + BANNED_FONTS.slice().sort((a, b) => b.length - a.length).map(fontPattern).join('|') + ')(?![A-Za-z])', 'gi');
 const FONT_CONTEXT_RE = /font|family|typeface|@fontsource|next\/font|fonts\.googleapis|fonts\.bunny|fontshare/i;
 
-const ICON_PKG = '(?:lucide(?:-react|-vue(?:-next)?|-svelte|-solid|-angular|-static)?|@lucide\\/[\\w-]+|@heroicons\\/[\\w-]+|heroicons|react-feather|feather-icons|vue-feather|@tabler\\/icons[\\w-]*|@phosphor-icons\\/[\\w-]+|phosphor-react|@radix-ui\\/react-icons|ionicons|@ionic\\/icons|react-icons\\/(?:lu|hi2?|fi|tb|pi|io5?|ri|bs|go|ci|rx|md)|material-symbols|@material-symbols\\/[\\w-]+|material-icons|@material-design-icons\\/[\\w-]+|@mui\\/icons-material|@fortawesome\\/(?:pro|sharp|duotone|sharp-duotone)-[\\w-]+|@awesome\\.me\\/kit-[\\w-]+)';
+// Only explicitly banned icon sources are flagged: Lucide, and paid Font Awesome packages and Kits.
+// Other icon sets aren't recommended, but they aren't banned.
+const ICON_PKG = '(?:lucide(?:-react|-vue(?:-next)?|-svelte|-solid|-angular|-static)?|@lucide\\/[\\w-]+|react-icons\\/lu|@fortawesome\\/(?:pro|sharp|duotone|sharp-duotone)-[\\w-]+|@awesome\\.me\\/kit-[\\w-]+)';
 const ICON_IMPORT_RE = new RegExp('(?:from\\s*|require\\(\\s*|import\\(\\s*|import\\s+)["\']' + ICON_PKG + '(?=["\'\\/])');
-// Lucide packages are allowed as dependencies because the theme toggle uses Lucide's Sun and Moon.
-const ICON_DEP_RE = new RegExp('"(?!lucide|@lucide)' + ICON_PKG + '"\\s*:');
-const LUCIDE_IMPORT_RE = /(?:from\s*|require\(\s*|import\(\s*)["'](?:lucide(?:-[\w-]+)?|@lucide\/[\w-]+)["'\/]/;
-const LUCIDE_ALLOWED = new Set(['Sun', 'Moon', 'SunIcon', 'MoonIcon', 'LucideSun', 'LucideMoon']);
+const ICON_DEP_RE = new RegExp('"' + ICON_PKG + '"\\s*:');
 const FONT_STREAM_RE = /(?:fonts\.googleapis\.com|fonts\.gstatic\.com|fonts\.bunny\.net|use\.typekit\.net|p\.typekit\.net|api\.fontshare\.com|fast\.fonts\.net|cloud\.typography\.com)/i;
-const ICON_CDN_RE = new RegExp('(?:src|href)\\s*=\\s*["\'][^"\']*(?:unpkg|jsdelivr|cdnjs)[^"\']*' + '(?:lucide|heroicons|feather|tabler|phosphor|ionicons)', 'i');
-const GOOGLE_ICON_FONT_RE = /fonts\.googleapis\.com\/(?:css2?|icon)\?family=Material\+(?:Symbols|Icons)/i;
+const ICON_CDN_RE = /(?:src|href)\s*=\s*["'][^"']*(?:unpkg|jsdelivr|cdnjs)[^"']*lucide/i;
 const FA_PAID_CLASS_RE = /(?:^|[\s"'`])fa-(?:light|thin|duotone|sharp|sharp-duotone|jelly|jelly-fill|jelly-duo|slab|slab-press|chisel|etch|graphite|notdog|notdog-duo|whiteboard|thumbprint|mosaic|pixel|utility|utility-fill|utility-duo|vellum)(?=$|[\s"'`])/;
 const FA_KIT_RE = /kit\.fontawesome\.com\//i;
 const FA_BUNDLE_RE = /font-?awesome[^"'`\s]*\/(?:css\/)?all(?:\.min)?\.css|@fortawesome\/fontawesome-free\/css\/all(?:\.min)?\.css/i;
 const FA_CDN_RE = /(?:cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome|cdn\.jsdelivr\.net\/npm\/@fortawesome|unpkg\.com\/@fortawesome|use\.fontawesome\.com)/i;
+// Tabler and Solar are installed per icon, never as a webfont or from a CDN.
+const ICON_FONT_CDN_RE = /@tabler\/icons-webfont|(?:cdn\.jsdelivr\.net|unpkg\.com)\/(?:npm\/)?(?:@tabler\/icons|@solar-icons|@iconify-json\/solar)|api\.iconify\.design\/solar|code\.iconify\.design/i;
 
 // Checks that must be fixed before a turn ends (all others only flag).
 const GATE_CHECKS = new Set(['dash', 'separator', 'banned-font', 'encoded-asset', 'vague-title']);
@@ -134,16 +159,12 @@ const CHECKS = [
   },
   {
     id: 'icon-set',
-    label: 'Icon set other than Font Awesome Free, or a paid Font Awesome style (Section 4, see icons-and-media.md)',
+    label: 'Banned icon source: Lucide, or a paid Font Awesome style, package, or Kit (Section 4, see icons-and-media.md)',
     ext: new Set([...CODE_EXT, '.json']),
     test(line, ext, file) {
       if (ext === '.json' && path.basename(file) !== 'package.json') return [];
       const hits = [];
-      if (LUCIDE_IMPORT_RE.test(line)) {
-        // Only the theme toggle's Sun and Moon may come from Lucide.
-        const names = ((line.match(/\{([^}]*)\}/) || [])[1] || '').split(',').map((s) => s.trim().split(/\s+as\s+/)[0]).filter(Boolean);
-        if (!names.length || names.some((n) => !LUCIDE_ALLOWED.has(n))) hits.push('Lucide icon other than Sun or Moon');
-      } else if (ICON_IMPORT_RE.test(line) || ICON_CDN_RE.test(line) || GOOGLE_ICON_FONT_RE.test(line)) hits.push('icon import');
+      if (ICON_IMPORT_RE.test(line) || ICON_CDN_RE.test(line)) hits.push('banned icon import');
       if (ext === '.json' && ICON_DEP_RE.test(line)) hits.push('icon dependency');
       if (ext !== '.json' && FA_PAID_CLASS_RE.test(line)) hits.push('paid Font Awesome style');
       if (FA_KIT_RE.test(line)) hits.push('Font Awesome Kit script');
@@ -155,17 +176,17 @@ const CHECKS = [
     label: 'Font streamed from a font service; self-host every font file (Section 2, see typography.md)',
     ext: CODE_EXT,
     test(line) {
-      return FONT_STREAM_RE.test(line) && !GOOGLE_ICON_FONT_RE.test(line) ? ['font service'] : [];
+      return FONT_STREAM_RE.test(line) ? ['font service'] : [];
     }
   },
   {
     id: 'icon-bundle',
-    label: 'Full Font Awesome stylesheet or CDN copy; install only the icons used (Section 4, see icons-and-media.md)',
+    label: 'Full icon stylesheet, icon webfont, or CDN copy; install only the icons used (Section 4, see icons-and-media.md)',
     ext: CODE_EXT,
     test(line) {
       const hits = [];
       if (FA_BUNDLE_RE.test(line)) hits.push('full stylesheet');
-      if (FA_CDN_RE.test(line)) hits.push('CDN copy');
+      if (FA_CDN_RE.test(line) || ICON_FONT_CDN_RE.test(line)) hits.push('CDN copy or webfont');
       return hits;
     }
   },
@@ -321,6 +342,14 @@ const CHECKS = [
     }
   },
   {
+    id: 'uneven-spacing',
+    label: 'Uneven spacing: top and bottom, left and right, or horizontal and vertical gaps differ (Section 3, see visual-style.md)',
+    ext: CODE_EXT,
+    test(line) {
+      return unevenSpacing(line) ? ['uneven spacing'] : [];
+    }
+  },
+  {
     id: 'transition-all',
     label: 'transition: all animates unintended properties (Section 5, see ux-patterns.md)',
     ext: CODE_EXT,
@@ -374,8 +403,6 @@ function loadExceptions(root) {
   try {
     const cfg = JSON.parse(fs.readFileSync(path.join(root, '.app-standards.json'), 'utf8'));
     const list = Array.isArray(cfg.exceptions) ? cfg.exceptions.filter((e) => e && typeof e.rule === 'string') : [];
-    // A project that chose another icon set on purpose skips the icon-set check.
-    if (typeof cfg.iconSet === 'string' && cfg.iconSet && cfg.iconSet !== 'font-awesome-free') list.push({ rule: 'icon-set', reason: 'iconSet: ' + cfg.iconSet });
     return list;
   } catch (e) {
     return [];

@@ -65,14 +65,14 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 - Animate only when it clarifies cause and effect (such as interaction states and items entering or leaving) or adds deliberate, occasional delight. Never animate just to decorate.
 - Choose easing for what is changing: ease-out for things entering or responding to input, ease-in for things leaving, and a gentler curve for large movements.
 
-### Animate Every Change (IMPORTANT)
-- Anything that changes state or content because of a user action animates. Examples:
+### Handle Every Change Cleanly (IMPORTANT)
+- Handle every change of content or state cleanly, with no abrupt jumps in layout or content. Animation is the usual way to do it:
   - A checkbox animates its check, and a switch slides its knob.
   - The theme toggle fades the colors smoothly from one theme to the other.
   - Tabs, mode switches, and filters that change the content on the page crossfade or slide between the old and new content, instead of swapping instantly.
   - Accordions, menus, dropdowns, and panels open and close with motion.
   - Route changes use the View Transitions API where supported.
-- The exceptions are the text the user types and live data the user didn't trigger.
+- Text the user types and live data the user didn't trigger don't need animation, but they still never make the layout jump.
 - Durations: about 150 to 250 ms for small controls (checkboxes, switches, and buttons), and 200 to 350 ms for panels and content swaps.
 - With reduced motion on, use a quick fade or an instant change instead.
 

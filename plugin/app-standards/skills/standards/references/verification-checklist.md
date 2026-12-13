@@ -35,9 +35,10 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm each section has equal space above and below and equal side margins, and grid gaps match horizontally and vertically where that fits.
 
 ## 4. Icons, Images, and Media
-- Search markup, CSS, and package files for icon sets other than the project's `iconSet` (Font Awesome Free by default), for paid Font Awesome styles and packages (`fa-light`, `fa-thin`, `fa-duotone`, `fa-sharp`, `@fortawesome/pro-`), and for emoji characters used as icons. Expect zero results.
+- Search markup, CSS, and package files for Lucide and for paid Font Awesome styles, packages, and Kit scripts. Expect zero. Confirm the project uses one icon set, recorded in `iconSet` (Font Awesome Free by default, then Tabler or Solar).
 - Confirm only one icon set and one main style are used, matching the style table for the app type in `icons-and-media.md`. If the main style is Regular, confirm every icon exists in Free Regular.
-- Confirm Font Awesome is installed with only the icons used, never `all.min.css` or a CDN or Kit script.
+- Confirm the icon set is installed with only the icons used: never Font Awesome's `all.min.css`, a CDN or Kit script, the Tabler webfont, or a CDN copy of Tabler or Solar.
+- On Solar projects, confirm the footer shows "Icons by Solar (480 Design)" linked to the license, `humans.txt` has the same credit, and the project isn't a template or UI kit.
 - Confirm brand logos are official marks, styled like the other icons outside sign-in buttons, and that sign-in buttons use each provider's official assets.
 - Confirm icon-only buttons have an `aria-label`, and meaningful standalone icons have a text label.
 - List every image and media file with its source. Confirm each is user-provided or unlicensed stock, and none is AI-generated unless requested.
@@ -80,7 +81,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Click every part of each control, including gaps between icons, text, and checkboxes. Confirm there are no dead zones.
 - Confirm every drag, swipe, or pinch action has a click, tap, and keyboard alternative.
 - Confirm motion that plays automatically for more than 5 seconds has a pause, stop, or hide control.
-- Click every checkbox, switch, tab, mode switch, accordion, and toggle. Confirm each change animates, and the content swaps smoothly instead of instantly.
+- Click every checkbox, switch, tab, mode switch, accordion, and toggle. Confirm each change is handled cleanly (usually animated), content swaps smoothly instead of instantly, and nothing in the layout jumps.
 - Confirm everything that opens and closes uses the same type of animation at the same speed both ways.
 - Confirm nothing appears on page load except the allowed notices. Confirm any feature introduction appears once per user, and any marketing or permission popup appears only after the page has loaded, animates in cleanly, closes easily, and doesn't block the content (only discount prompts may).
 - Confirm controls that depend on data stay disabled until it has loaded, and nothing can be clicked before the page is interactive.
@@ -182,7 +183,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Check text colors with an APCA contrast checker as well as WCAG.
 - Confirm the site opens in the default theme recorded in the project file, the other theme is available through the toggle, and `color-scheme` matches the active theme.
 - Switch themes and confirm the colors fade smoothly across the whole page, and change instantly with reduced motion.
-- Confirm the theme toggle uses Lucide's `Sun` and `Moon`, and accessibility options sit in the account section or on a footer-linked "Accessibility" page, with no floating widget.
+- Confirm the theme toggle uses Tabler's `Sun` and `Moon`, and accessibility options sit in the account section or on a footer-linked "Accessibility" page, with no floating widget.
 - Set the device's text size to its largest (Dynamic Type on iOS). Confirm all text scales and the layout holds.
 - Confirm alt text describes each image in about 125 characters or fewer, with no file names, "image of," or keyword lists.
 
@@ -197,6 +198,9 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - **[Accounts]** Trigger a password reset and email confirmation. Confirm both arrive through the production email provider.
 - **[Payments]** Confirm the final total shown before payment matches the amount charged.
 - Request account deletion on an account with a subscription. Confirm renewal turns off at once and the subscription ends when the deletion finishes.
+- Confirm PostHog (or the chosen analytics) sets no cookies before consent, and session replay masks every input.
+- Send each email template to Gmail, Outlook, and Apple Mail in light and dark mode. Confirm a plain-text version, a monitored reply-to address, and no tracking on transactional emails.
+- On marketing emails, confirm double opt-in, the physical mailing address, and working one-click `List-Unsubscribe` headers. Confirm bounce and complaint webhooks suppress those addresses.
 
 ## 11. Security
 - **[Backend]** Run the Supabase Security Advisor. Expect zero issues.
@@ -223,6 +227,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Change the password, email, two-factor settings, and payment details. Confirm each asks for the password (and a two-factor check when it's on), and sends a security email, with an email change notifying both addresses.
 - Confirm reset and verification links work once and expire after 15 minutes, and that 5 wrong attempts start a cooldown with the time to wait shown. Trigger the cooldown 3 times in a row and confirm the account locks, the owner gets an unlock email, and the lock lifts after 24 hours.
 - Confirm API responses send `X-Content-Type-Options: nosniff`, and `Cache-Control: no-store` on private data.
+- Confirm AI model calls go from the server through the AI gateway, never from the browser or a local developer proxy.
 
 ## 12. Performance and Reliability
 - Open the console on every page and through every main flow. Expect zero errors.
@@ -256,6 +261,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - On a desktop browser, confirm the page doesn't rubber-band when scrolled past its ends, and pull-to-refresh still works on a phone.
 - With macOS "Show scroll bars" set to "Always," confirm no unneeded scrollbars appear.
 - Confirm `theme-color` matches the page background in each theme.
+- Confirm Basecoat UI and other packages are installed through npm with no CDN files, Basecoat's shadows are off, and its theme switcher starts in light mode.
 
 ## 14. Accounts, Sign-In, and Onboarding
 - Sign up with "Name@Example.com", then try "name@example.com". Confirm the second is treated as the same account and the response does not reveal that the account exists.
@@ -284,6 +290,9 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm pages that are mostly a timeline or list of steps use a card per step, and that large blocks of text are broken up with visuals or bento grids.
 - Confirm no grid leaves an empty space where a card could go, and no card looks stretched to fill a row.
 - Confirm popouts from screen corners sit flush against the nearest edges, with square corners on the edge sides unless rounded ones were requested.
+- Confirm information cards use the page background or a neutral surface with a border, never pastel or pale tinted fills.
+- Confirm card grids avoid rows of three (2 or 4 columns, or a bento layout for exactly three items).
+- Measure spacing in the browser at each standard width. Confirm each section has equal space above and below and equal side margins, and grid gaps match horizontally and vertically.
 
 ## Trials and Subscriptions
 - **[Trials]** Confirm the trial length, exact end date, price after the trial, billing frequency, and how to cancel appear next to the start button, and that consent to a card charge is never pre-checked.
