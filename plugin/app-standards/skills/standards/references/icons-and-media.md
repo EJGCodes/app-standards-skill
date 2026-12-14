@@ -17,10 +17,17 @@ Three recommended sets, in this order:
 2. **Tabler Icons**, when the user wants different icons but doesn't name a set.
 3. **Solar**, when the user wants a softer, rounder look, or two-tone icons.
 
-- Record the choice in the project file's `iconSet` field (`"font-awesome-free"`, `"tabler"`, or `"solar"`), and use that one set for the whole project.
+- Record the choice in the project file's `iconSet` field (`"font-awesome-free"`, `"tabler"`, `"solar"`, or for native apps `"sf-symbols"` and `"material-symbols"`), and use that one set for the whole project.
 - Other sets are allowed when the user asks for one or the project already uses one. They aren't recommended, but they aren't banned either.
 - **Banned:** Lucide, the paid Font Awesome styles below, emojis, and Unicode characters used as icons.
-- The theme toggle always uses Tabler's `Sun` and `Moon`, whatever the project's set (see `accessibility-and-theming.md`).
+- The theme toggle always uses Tabler's `Sun` and `Moon`, whatever the project's set (see `accessibility-and-theming.md`). Native iOS and Android apps are the exception and use their platform icons (see Native apps).
+
+### Native apps
+Native mobile apps use their platform's own icons instead, so they feel at home on the device:
+- **iOS:** Apple's **SF Symbols**. Match each symbol's weight to the text beside it, use the monochrome or hierarchical rendering modes, and use the filled variant for the selected tab bar item. SF Symbols may only be used in apps for Apple platforms.
+- **Android:** Google's **Material Symbols**, in the Outlined style, with the filled version for selected and active states. Add only the icons used, as vector assets.
+- Desktop apps (Qt) and every web project use the three sets above.
+- Brand logos still follow the brand logo rules below.
 
 ### Font Awesome Free
 - Use only the Free styles: **Classic Solid**, **Classic Regular**, and **Brands**. Never Light, Thin, Duotone, Sharp, Sharp Duotone, or the Pro+ packs, which need a paid license and don't render without one.

@@ -25,6 +25,7 @@ These rules keep applications professional, secure, and clean, and avoid the com
 - **[Backend]**: a server, database, or API.
 - **[Public]**: publicly accessible pages, or public user content.
 - **[Web]**: runs in a browser. Native apps skip these rules.
+- **[MCP]**: the app offers an MCP server that AI tools connect to.
 
 **Writing scope.** The writing rules (Section 7) apply to everything you create in the application: visible content, code comments, commit messages, READMEs, documentation, email templates, and legal pages. They don't apply to your delivery summary or chat messages.
 
@@ -71,6 +72,7 @@ Read `references/visual-style.md` first.
 
 - One main color and its shades, balanced as a general guide at 60% neutrals, 30% main color elements, and 10% accent. Never pastel or pale tinted card backgrounds. Use the user's brand colors, or offer options for them to choose. Never pick a color scheme without asking.
 - No shadows of any kind (focus rings use `outline`), and no gradients outside the listed exceptions.
+- Curves fit each element: pill-shaped buttons (never a full circle with text), about 8 px inputs, and moderately rounded cards and modals, never everything fully round.
 - No liquid glass, radial orbs, dot grids, grain textures, highlighter pills, decorative badges, colored edge strips, or faint background textures.
 
 ## 2. Typography
@@ -87,12 +89,13 @@ Read `references/layout-patterns.md` first.
 
 - The standard layout for the app type, unless the user approves another.
 - Fully responsive with relative units and symmetric spacing. No dead space and no horizontal page scroll. Verify at the widths it lists.
+- The layout stays stable when content loads or changes: reserved space, nothing inserted above what the user is reading, and font fallbacks sized to match. Long text (over three lines) is left-aligned.
 
 ## 4. Icons, Images, and Media
 
 Read `references/icons-and-media.md` first.
 
-- Icons come from Font Awesome Free (Classic Solid, Classic Regular, and Brands) by default, then Tabler Icons, then Solar (which needs a footer credit), with Tabler's `Sun` and `Moon` for the theme toggle. Never Lucide, emojis, Unicode symbols, or paid Font Awesome styles as icons. Official logos stay in their official places, such as sign-in buttons.
+- Icons come from Font Awesome Free (Classic Solid, Classic Regular, and Brands) by default, then Tabler Icons, then Solar (which needs a footer credit), with Tabler's `Sun` and `Moon` for the theme toggle. Native iOS apps use SF Symbols and native Android apps use Material Symbols. Never Lucide, emojis, Unicode symbols, or paid Font Awesome styles as icons. Official logos stay in their official places, such as sign-in buttons.
 - Only the user's logo. Without one, the wordmark is the site name in the main font, with nothing beside it.
 - The user's images or free stock, never AI-generated or licensed media unless requested, and never a visual change to the builder's images without permission.
 - Image files have descriptive names, stay under their size flags, and carry no location data.
@@ -106,6 +109,7 @@ Read `references/ux-patterns.md` and the interaction state table in `references/
 - Prevent double-clicks from repeating an action (IMPORTANT): lock the control, send an idempotency key, and roll back with a clear message if the server refuses.
 - Handle every content and state change cleanly, with no abrupt jumps in layout (IMPORTANT). Animate with `transform` and `opacity`, with the same type of animation at the same speed in both directions. Never `transition: all`, and always respect reduced motion.
 - No looping arrow loaders, bars along the top edge of the page, popups on page load beyond the allowed notices, or dark patterns.
+- Every empty state teaches the first action with one clear button. In apps, the main action stays in the same spot, and a fully quit app reopens on the home screen.
 - After 30 minutes without interaction, the app returns to the home screen, and every kind of temporary data has a lifetime.
 
 ## 6. Forms and Input
@@ -126,7 +130,7 @@ Read `references/writing.md` first.
 
 - Content is truthful. When real content isn't available, use clearly marked placeholders, and never fake reviews, testimonials, user counts, logos, or statistics.
 - Every button and call to action says exactly what happens, and actions use buttons, not links in a sentence. Every message says what happened and the next step.
-- The Oxford comma, curly quotes, and title case for footer section titles and navbar labels.
+- The Oxford comma, curly quotes and apostrophes (including ’90s), the real ellipsis (…) and multiplication sign (×), and title case for footer section titles and navbar labels.
 - No em dashes, en dashes, or spaced hyphens used as dashes, and no separator characters (middle dot, bullet, vertical bar) between inline items.
 - No vague or dramatic section titles (such as "Why it matters"), numbers in section titles, clichés, banned calls to action ("Get Started," "Learn More"), padded content, or raw error codes.
 
@@ -135,7 +139,7 @@ Read `references/writing.md` first.
 Read `references/navigation.md` and `references/web-developer-checklist.md` first.
 
 - The standard navbar order and spacing, a mobile menu panel, a logo linking home, and a working footer.
-- Link text that matches its destination, custom error pages with real status codes, and page titles in the form "Site Name - Page Name."
+- Link text that matches its destination, custom error pages with real status codes, and page titles in the form "Site Name - Page Name," with a one- or two-word page name.
 - **[Web]** Clean URLs, canonical tags, meta descriptions, and real `<a href>` links. **[Web] [Public]** JSON-LD, Open Graph tags, a sitemap, robots.txt, and humans.txt.
 - The starting language comes from browser settings, never the IP address.
 - Articles show a real author only when the user names one, published and updated dates, and a table of contents when long. No `llms.txt` or AI-specific files for Google, which uses the normal SEO rules for AI search.
@@ -166,6 +170,7 @@ Read `references/security.md` first.
 - Secrets never reach the frontend in any form. Only keys a service designs to be public (such as Supabase's anon key and Stripe's publishable key) may.
 - Rate limits by user and IP address, and every input treated as data, never code.
 - HttpOnly, Secure, SameSite session cookies, and no user data or tokens in browser storage, URLs, page source, or logs.
+- **[MCP]** MCP servers run on the backend, with OAuth sign-in and a consent screen the first time an AI tool connects (see `references/security.md`).
 - **[Web]** A strict Content-Security-Policy and the full security header set. Cover the OWASP Top 10, and ship nothing on the Never Ship list.
 
 ## 12. Performance and Reliability

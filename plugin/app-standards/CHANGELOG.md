@@ -19,6 +19,16 @@
 - Default stack for new projects: Tailwind CSS; Next.js for full web apps, Vite for simple apps and internal dashboards, and Astro for content-focused sites; Basecoat UI for simple components and layout; animation tooling chosen to fit the project; Supabase; Stripe; Resend with React Email; PostHog; the Vercel AI Gateway (or OpenRouter) for AI model calls; and Vercel hosting. React is used for application logic, not hand-built everywhere. Existing projects keep their stack.
 - Email standards: plain-text versions, accessible templates that work in dark mode, a monitored reply-to address, sending as background jobs with idempotency keys, bounce and complaint handling, no tracking on transactional email, and for marketing email, double opt-in, a physical address, one-click unsubscribe headers, and a spam complaint rate under 0.3%.
 - PostHog runs cookieless until the visitor consents, and session replay masks inputs.
+- Corner radius by element: pill-shaped text buttons (never full circles), about 8 px inputs, about 12 to 16 px cards, and about 16 to 24 px modals. Never every element fully round.
+- Layout stability: reserved space for late content, nothing inserted above what's being read, size-matched font fallbacks, and notices that overlay instead of push.
+- Text longer than three lines is left-aligned.
+- Typography: leading apostrophes (’90s), the real ellipsis (…), and the multiplication sign (×).
+- Page titles read "Site Name - Page Name" with a one- or two-word page name, and the home page uses the site name alone.
+- Empty states teach the first action with an icon, a heading, a short explanation, and one button, with separate first use, no results, and all done states.
+- In apps, the main action stays in the same spot, and a fully quit app reopens on the home screen.
+- Native stacks: Swift with SwiftUI for iOS, Kotlin with Jetpack Compose for Android, and Qt 6 for desktop, with Expo used only for previewing layouts. Store payment rules and Qt licensing are covered.
+- Native apps use their platform icons: SF Symbols on iOS and Material Symbols (Outlined) on Android, including for the theme toggle. Desktop and web projects keep Font Awesome, Tabler, and Solar.
+- MCP servers (new **[MCP]** tag): served from the backend, with OAuth 2.1 sign-in and a consent screen on first connection per the current MCP authorization spec, separate read and write permissions, confirmation for destructive tools, and a "Connected apps" list to disconnect them.
 
 ### Changed
 - FAQPage and HowTo markup: Google no longer shows FAQ rich results (since May 2026) or HowTo rich results, so neither is added for Google.

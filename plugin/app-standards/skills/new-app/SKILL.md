@@ -21,7 +21,7 @@ If `.app-standards.json` already exists in the project root, read it, show the u
 ## 3. Ask the setup questions
 Use the description in `$ARGUMENTS` (if given) to skip anything it already answers. Ask the rest in as few rounds as possible, using AskUserQuestion when available:
 1. **Platforms:** web, desktop, iOS, Android.
-2. **Features:** accounts, payments, a free trial, file uploads, email or text messages, public pages or public user content. For a free trial, also ask whether it collects a card (always recommend it), its length and the price after it. Derive the applicability tags from the answers. Add `Backend` when any feature needs a server or database, and `Data` when personal data or non-essential cookies are involved.
+2. **Features:** accounts, payments, a free trial, file uploads, email or text messages, public pages or public user content, and an MCP server for AI tools. For a free trial, also ask whether it collects a card (always recommend it), its length and the price after it. Derive the applicability tags from the answers. Add `Backend` when any feature needs a server or database, and `Data` when personal data or non-essential cookies are involved.
 3. **Sensitive data:** health, financial, precise location, government ID, or anything involving minors.
 4. **App type:** professional or creative. Ask only if the description doesn't make it clear.
 5. **Frontend:** recommend per the Default Stack in the Frontend and Hosting section of `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/workflow.md` (Next.js, Vite, or Astro by project type, with Tailwind CSS and Basecoat UI), and let the user choose.

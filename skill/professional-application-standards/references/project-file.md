@@ -40,9 +40,9 @@ Read this before reading or writing `.app-standards.json`. The file lives in the
 |---|---|---|
 | `schemaVersion` | `1` | Format version of this file |
 | `appType` | `"professional"` or `"creative"` | Decides the icon treatment, 404 tone, and session length |
-| `iconSet` | `"font-awesome-free"` (default), `"tabler"`, `"solar"`, or another set's name | The project's one icon set. Solar projects also need the footer credit (see `icons-and-media.md`). The theme toggle uses Tabler's `Sun` and `Moon` whatever the set |
+| `iconSet` | `"font-awesome-free"` (default), `"tabler"`, `"solar"`, `"sf-symbols"` (native iOS), `"material-symbols"` (native Android), or another set's name | The project's one icon set. Solar projects also need the footer credit (see `icons-and-media.md`). Web projects use Tabler's `Sun` and `Moon` for the theme toggle whatever the set |
 | `platforms` | Any of `"web"`, `"desktop"`, `"ios"`, `"android"` | Where the application runs |
-| `tags` | Any of `"Accounts"`, `"Data"`, `"Payments"`, `"Trials"`, `"Uploads"`, `"Messaging"`, `"Backend"`, `"Public"`, `"Web"` | Applicability tags that are true for this project |
+| `tags` | Any of `"Accounts"`, `"Data"`, `"Payments"`, `"Trials"`, `"Uploads"`, `"Messaging"`, `"Backend"`, `"Public"`, `"Web"`, `"MCP"` | Applicability tags that are true for this project |
 | `trial` | `{ "cardRequired": true, "lengthDays": 14, "priceAfter": "$12 per month" }` | **[Trials]** The trial setup. Present only when the app offers a trial |
 | `sensitiveData` | `true` or `false` | Health, financial, precise location, government ID, or anything involving minors |
 | `frontend` | Framework name | The chosen frontend |

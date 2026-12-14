@@ -140,3 +140,18 @@ Private data is never accessible after logout or session expiry:
 - Clear all in-memory and cached user data on logout.
 - Send `Cache-Control: no-store` on private pages so the back button cannot show them.
 - Exclude private data from service worker caches.
+
+## MCP Servers
+**[MCP]** These apply when the app offers an MCP server that AI tools connect to.
+- Serve it from the backend over HTTP (the Streamable HTTP transport). It never runs in the browser, and users never install a local server.
+- Follow the current MCP authorization spec, which is based on OAuth 2.1:
+  - The first time an AI tool connects, the user signs in with their app account and approves a consent screen that lists what the tool will be able to read and change.
+  - Publish the server's protected resource metadata, so AI tools can find where to sign in.
+  - Accept only tokens issued for this server (check the token's audience), reject expired tokens with a 401, and never accept tokens in the URL.
+  - Prefer Client ID Metadata Documents for registering AI tools. Dynamic Client Registration is deprecated.
+- Read-only and read-write access are separate permissions.
+- Every tool call goes through the same authorization and database rules (row-level security) as the app's own API, treats every input as data, and is rate-limited and logged.
+- Destructive tools (deleting or sending something) ask the user to confirm.
+- Users can see every connected AI tool, and disconnect it, under "Connected apps" in their account settings. Disconnecting revokes its tokens at once.
+- When the app itself uses an outside MCP server, it connects from the backend, with the keys kept on the server.
+

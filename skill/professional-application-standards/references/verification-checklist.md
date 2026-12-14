@@ -15,6 +15,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm nested elements have a radius no larger than their parent's.
 - Confirm any overlay behind text on an image is soft, never harsh. Confirm no faint, nearly invisible textures or shapes sit in backgrounds.
 - Confirm no other gradient appears outside a landing page, and any landing page gradient is slow, soft, animated, in accent shades and neutrals, with no blobs, and stops with reduced motion.
+- Confirm text buttons are pill-shaped (never full circles), inputs use about 8 px, cards about 12 to 16 px, and nothing beyond icon buttons, badges, chips, toggles, and avatars is fully round.
 
 ## 2. Typography
 - Search all `font-family` declarations and font files for every banned font name in `typography.md`. Expect zero results.
@@ -33,11 +34,14 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - In mobile emulation, focus each input, reduce the visual viewport height to simulate the keyboard, and confirm the input stays visible, nothing overlaps it, and Cumulative Layout Shift stays below 0.1.
 - On landing pages and home pages, confirm the opening has a title, a tagline, one or two buttons, and a grand visual (a large product picture on physical product pages), and that sections animate in on small screens where smooth scrolling is used.
 - Confirm each section has equal space above and below and equal side margins, and grid gaps match horizontally and vertically where that fits.
+- Load each page on a throttled connection. Confirm nothing shifts as images, fonts, and data arrive, nothing is inserted above what's being read, and notices overlay instead of pushing content.
+- Confirm text longer than three lines is left-aligned.
 
 ## 4. Icons, Images, and Media
 - Search markup, CSS, and package files for Lucide and for paid Font Awesome styles, packages, and Kit scripts. Expect zero. Confirm the project uses one icon set, recorded in `iconSet` (Font Awesome Free by default, then Tabler or Solar).
 - Confirm only one icon set and one main style are used, matching the style table for the app type in `icons-and-media.md`. If the main style is Regular, confirm every icon exists in Free Regular.
 - Confirm the icon set is installed with only the icons used: never Font Awesome's `all.min.css`, a CDN or Kit script, the Tabler webfont, or a CDN copy of Tabler or Solar.
+- On native iOS apps, confirm icons are SF Symbols matched to their text weight, and on native Android apps, Material Symbols (Outlined, filled when active).
 - On Solar projects, confirm the footer shows "Icons by Solar (480 Design)" linked to the license, `humans.txt` has the same credit, and the project isn't a template or UI kit.
 - Confirm brand logos are official marks, styled like the other icons outside sign-in buttons, and that sign-in buttons use each provider's official assets.
 - Confirm icon-only buttons have an `aria-label`, and meaningful standalone icons have a text label.
@@ -88,6 +92,9 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Deny, dismiss, and allow each permission the app asks for. Confirm each response is handled, a denied permission explains how to turn it on in settings, and a fallback exists.
 - Leave the app in the background for over 30 minutes, then return. Confirm it opens fresh at the home screen with feeds refreshed, while drafts, the cart, and the sign-in remain. Confirm a quick return or a refresh keeps the user's place.
 - Confirm every kind of temporary data (drafts, offline work, carts, held checkouts, and recent searches) has a lifetime and is removed when it expires.
+- Empty every list and search. Confirm each empty state has an icon, a heading, an explanation, and one button naming the first action, and no-results states offer to clear filters.
+- In apps, confirm the main action sits in the same spot on every screen of the same kind.
+- Fully quit the app and reopen it. Confirm it opens on the home screen, while links and notifications still open their targets.
 
 ## 6. Forms and Input
 - Confirm every field matches the input reference table in `forms-and-data.md`, has a visible label, and has a computed font size of at least 16px.
@@ -136,6 +143,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm actions use buttons rather than links in a sentence, except below text that already has two or three buttons, and in long-form text.
 - Confirm file sizes have no thousands separators and switch to MB at 1 MB.
 - On articles, confirm the author is real and user-provided (or absent), the published and updated dates show, long articles have a table of contents, factual claims link to sources, and nothing is padded to a length.
+- Confirm leading apostrophes curve correctly (’90s), ellipses use the … character, and dimensions use ×.
 
 ## 8. Navigation, Structure, and Search
 - Run a link checker on every internal and external link. Expect zero broken links and zero redirect chains.
@@ -166,6 +174,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Switch language mid-task. Confirm the page, state, and input stay as they were, the choice is remembered, and formats follow the language.
 - Confirm no FAQPage or HowTo markup was added for Google, no `llms.txt` or AI-specific files were added unless requested, and no text is hidden for search engines.
 - Confirm Article markup has `datePublished`, `dateModified` once revised, and an author only when real.
+- Confirm every page title reads "Site Name - Page Name" with a one- or two-word page name, and the home page uses the site name alone.
 
 ## 9. Accessibility and Theming
 - Run axe-core on every page in light mode, dark mode, and high-contrast mode. Expect zero violations.
@@ -228,6 +237,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm reset and verification links work once and expire after 15 minutes, and that 5 wrong attempts start a cooldown with the time to wait shown. Trigger the cooldown 3 times in a row and confirm the account locks, the owner gets an unlock email, and the lock lifts after 24 hours.
 - Confirm API responses send `X-Content-Type-Options: nosniff`, and `Cache-Control: no-store` on private data.
 - Confirm AI model calls go from the server through the AI gateway, never from the browser or a local developer proxy.
+- **[MCP]** Connect an AI tool to the MCP server. Confirm sign-in and a consent screen appear the first time, tokens for other servers or in URLs are rejected, read and write are separate permissions, destructive tools ask to confirm, and disconnecting under "Connected apps" revokes access at once.
 
 ## 12. Performance and Reliability
 - Open the console on every page and through every main flow. Expect zero errors.
@@ -262,6 +272,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - With macOS "Show scroll bars" set to "Always," confirm no unneeded scrollbars appear.
 - Confirm `theme-color` matches the page background in each theme.
 - Confirm Basecoat UI and other packages are installed through npm with no CDN files, Basecoat's shadows are off, and its theme switcher starts in light mode.
+- For native apps, confirm the platform stack (SwiftUI, Jetpack Compose, or Qt 6), that Expo was used only for previews, the store payment rules, and Qt's license terms.
 
 ## 14. Accounts, Sign-In, and Onboarding
 - Sign up with "Name@Example.com", then try "name@example.com". Confirm the second is treated as the same account and the response does not reveal that the account exists.

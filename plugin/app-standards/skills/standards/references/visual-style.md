@@ -29,7 +29,18 @@ Read this before choosing colors or styling any surface, border, badge, or effec
 
 ## Corner Radius
 - Define one radius scale for the whole app, such as small for inputs, medium for cards, and large for modals.
-- Take every radius from that scale. Fully rounded (pill-shaped) buttons, inputs, and toggles are fine when the scale includes them.
+- Take every radius from that scale, and choose each element's curve to fit what it is, following common practice:
+
+| Element | Radius |
+|---|---|
+| Buttons with text | Fully rounded ends (pill-shaped), never a full circle |
+| Icon-only buttons, badges, chips, toggles, and avatars | Fully rounded (icon-only buttons and avatars may be circles) |
+| Text inputs, dropdowns, and text areas | About 8 px |
+| Menus, popovers, and tooltips | About 8 to 12 px |
+| Cards | About 12 to 16 px |
+| Modals and sheets | About 16 to 24 px |
+
+- Never round every element the same way. Cards, panels, tables, and images (other than avatars) are never fully rounded.
 - A child element's radius is never larger than its parent's. When elements are nested with padding between them, make the curves concentric: inner radius = outer radius minus the padding (never below zero).
 
 ## Spacing

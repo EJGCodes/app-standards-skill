@@ -36,7 +36,7 @@ Rules:
 - Moved pages 301-redirect straight to the new address, with no chains.
 - Every page is linked from at least one other page.
 - Breadcrumbs on pages more than two levels deep, with BreadcrumbList structured data.
-- Page titles follow the format "Site Name - Page Name" and stay about 60 characters or fewer; meta descriptions stay about 155 characters or fewer; both are unique per page and describe the page accurately.
+- Page titles (the browser tab) follow the format "Site Name - Page Name", with the page name one or two words at most (such as "Acme - Pricing"), so the title fits the tab cleanly. The home page uses the site name alone. Titles stay about 60 characters or fewer; meta descriptions stay about 155 characters or fewer; both are unique per page and describe the page accurately.
 
 ## Crawlability
 - Public pages are server-rendered or statically generated.

@@ -46,7 +46,7 @@ Read this before building any page, control, or theme. Testing tools are in `tes
 - Every theme and accessibility option works without breaking the layout.
 
 ## Theme Toggle
-- Use Tabler's `Sun` and `Moon` icons (`IconSun` and `IconMoon`), in the Outline style, whatever the project's main icon set, unless the user chooses other icons. Their sun rays and outlines are drawn as lines, never solid triangles.
+- Use Tabler's `Sun` and `Moon` icons (`IconSun` and `IconMoon`), in the Outline style, whatever the project's main icon set, unless the user chooses other icons. Native iOS apps use SF Symbols' `sun.max` and `moon`, and native Android apps use Material Symbols' `light_mode` and `dark_mode`. Their sun rays and outlines are drawn as lines, never solid triangles.
 - Never custom-drawn or decorative icons.
 - The icon shows the mode the user will switch to, and the label matches ("Switch to dark mode").
 - It sits at the right edge of the navbar, and on mobile it comes just before the menu icon (see `navigation.md`).

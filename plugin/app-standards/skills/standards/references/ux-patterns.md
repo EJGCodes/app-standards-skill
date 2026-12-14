@@ -105,6 +105,11 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 - This applies to web apps and desktop and mobile apps. On content websites (articles, documentation, product pages), a page opened from a link or bookmark stays where it is, because the URL is the page the user chose.
 - Signing out after an idle timeout is a separate rule (see `security.md`).
 
+## Opening After a Full Quit
+- When a native app, desktop app, or installed web app is fully quit and opened again, it opens on the home screen.
+- Links and notifications still open what they point to, and saved drafts stay within their lifetimes (below).
+- In a browser, a fresh visit to the app's address opens the home screen. Never jump automatically to the last screen the user saw.
+
 ## How Long Temporary Data Lasts
 Kept items survive the reset, but nothing temporary lasts forever, so a user who comes back after a long time never has to clear out old leftovers themselves.
 
@@ -122,6 +127,18 @@ Kept items survive the reset, but nothing temporary lasts forever, so a user who
 - Expired items are removed automatically and quietly.
 - When a user returns to a cart, check its prices and availability again and point out anything that changed.
 - These are defaults. Adjust them to fit the app, and list the lifetimes used in the delivery summary.
+
+## Empty States
+- Every empty area shows:
+  - an icon from the project's icon set
+  - a short heading saying what's empty
+  - one sentence explaining what goes here and why it's useful
+  - one button that names the first action and teaches the user how to start ("Create your first project")
+- Tell the kinds apart:
+  - **First use:** explain what the area is for, and offer the first action.
+  - **No results:** show what was searched or filtered, and offer to clear the filters or search again.
+  - **All done** (such as an empty inbox): confirm there's nothing left to do.
+- Never a blank area, or a bare "No data."
 
 ## Allowed Notices
 Nothing appears on page load except these state-triggered notices and the one-time feature introductions below:

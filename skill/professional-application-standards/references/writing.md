@@ -13,10 +13,12 @@ Read this before writing any content, labels, messages, or emails. These rules a
 
 ## Quotes and Language
 - Visible text uses curly quotes and apostrophes (“ ” ‘ ’). Code, attribute values, and data keep straight quotes.
+- An apostrophe at the start of a shortened word or year curves the same way as in "don’t": ’90s, ’til, rock ’n’ roll. Automatic tools often turn it into an opening quote (‘90s), so check these by hand.
+- Use the real ellipsis character (…) instead of three periods, and the multiplication sign (×) in dimensions and multipliers (1920 × 1080, 2× speed) instead of the letter x.
 - Mark brand names, product names, code, and technical identifiers with `translate="no"` so browser translation leaves them unchanged.
 
 ## Punctuation
-- No em dashes, en dashes used as dashes, or spaced hyphens used as dashes. Use commas, colons, periods, or parentheses instead.
+- No em dashes, en dashes used as dashes, or spaced hyphens used as dashes. Use commas, colons, periods, or parentheses instead. The one exception is the spaced hyphen in page titles ("Site Name - Page Name").
 - No separator characters between inline items: no middle dot (·), bullet (•), dot operator (⋅), or vertical bar (|), including their HTML entities (`&middot;`, `&bull;`). Instead of "5 min read · March 4," use spacing between separate elements, separate lines, or a divider drawn with CSS.
 - No half-sentences or sentence fragments for emphasis.
 

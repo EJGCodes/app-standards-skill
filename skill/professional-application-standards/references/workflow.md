@@ -44,6 +44,19 @@ Creative applications are those whose main purpose is art, design, media, games,
 - **[Web]** Host on Vercel unless the user specifies otherwise. Always write the header, redirect, and clean URL configuration for whichever host is used.
 
 ## Native and Desktop Applications
+
+### Native Stacks
+Recommend these for new native projects, alongside the shared services in the Default Stack (Supabase, Stripe, Resend from the server, PostHog, and the AI gateway, each through its official SDK for the platform):
+
+| Platform | Default |
+|---|---|
+| iOS | Swift with SwiftUI, built in Xcode. Supabase's Swift SDK, Sign in with Apple wherever other sign-in providers are offered, and PostHog's iOS SDK |
+| Android | Kotlin with Jetpack Compose, built in Android Studio. Supabase's Kotlin SDK, Credential Manager for Google sign-in and passkeys, and PostHog's Android SDK |
+| Desktop (Windows, macOS, and Linux) | Qt 6, with Qt Quick (QML) for the interface and C++ for the logic. Use Qt Widgets for traditional tool-style apps |
+
+- **Expo is only for previews.** Use Expo (Expo Go or Snack) to preview and simulate mobile layouts, including how a mobile web app's layout looks on a real phone. Never use it to build the production app.
+- **Store payments:** digital goods and subscriptions sold inside iOS and Android apps follow each store's payment rules (App Store in-app purchase and Google Play Billing where required). Use Stripe for physical goods, services, and anything the stores allow outside their billing.
+- **Qt licensing:** Qt's open-source edition is under the LGPL (and GPL for some modules). Link Qt dynamically, keep its license notices, and don't use GPL-only modules in closed-source apps. Otherwise the user needs a commercial Qt license; say so before building.
 - Skip rules tagged **[Web]**.
 - Follow the intent of every other rule through the platform's equivalent: native animation APIs instead of CSS transforms, the OS keychain instead of HttpOnly cookies, platform accessibility APIs instead of ARIA, platform text layout controls instead of `text-wrap`, a settings screen instead of an `/account` page, and each platform's native provider sign-in flow.
 - Verify with the platform tools in `testing-tools.md`.

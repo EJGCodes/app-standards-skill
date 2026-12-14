@@ -58,6 +58,7 @@ All are open-licensed and work across platforms when self-hosted.
 - A clear size hierarchy, and text that stays in clean contrast with whatever it sits on.
 - Tabular numbers wherever numbers are compared, aligned, or change in place (details in `forms-and-data.md`).
 - **[Web]** `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs, with fallbacks for browsers that don't support them.
+- Left-align any text longer than three lines (align to the start in right-to-left languages). Center only short text: headings, hero taglines, short empty-state messages, and buttons.
 - Italics only for titles of works, foreign terms, and quotations. Never italics for emphasis.
 - Text under a heading only when it adds information found nowhere else on the page, never a summary that repeats the heading.
 - No eyebrow labels (small text or badges above a heading), including on timelines and numbered cards.

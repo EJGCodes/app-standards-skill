@@ -26,6 +26,19 @@ Read this before laying out any page or app shell. The navbar and footer are in 
 - No horizontal page scroll at any width.
 - Verify at 320, 375, 768, 1024, 1440, and 1920 px, and while resizing between them.
 
+## Layout Stability
+The layout stays put when content loads, changes, or moves:
+- Reserve space for anything that arrives late: images and video by their dimensions, and loading content with skeletons the same size as what replaces them.
+- Never insert content above what the user is reading or about to click. Add it below, or announce it ("3 new posts") and let the user choose to load it.
+- Use fallback fonts adjusted to the real font's size (`size-adjust` and the other `@font-face` metric overrides), so text doesn't shift when the font loads.
+- Numbers that change in place have a fixed width, with tabular numbers.
+- Banners, notices, and toasts overlay the page instead of pushing it down.
+- **[Web]** Cumulative Layout Shift stays in the "good" range (see `web-developer-checklist.md`).
+
+## Main Action Placement in Apps
+- In apps (not websites), the main action button stays in the same place on every screen of the same kind, as long as that fits the screen's layout: such as the top right of the page header on desktop, and a sticky bottom bar or floating button on phones.
+- Follow the platform's convention for where that is, and never move the main action between similar screens.
+
 ## Element Placement
 
 | Element | Standard place |
