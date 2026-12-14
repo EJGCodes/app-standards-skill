@@ -27,7 +27,7 @@ These rules keep applications professional, secure, and clean, and avoid the com
 - **[Web]**: runs in a browser. Native apps skip these rules.
 - **[MCP]**: the app offers an MCP server that AI tools connect to.
 
-**Writing scope.** The writing rules (Section 7) apply to everything you create in the application: visible content, code comments, commit messages, READMEs, documentation, email templates, and legal pages. They don't apply to your delivery summary or chat messages.
+**Writing scope.** The writing rules (Section 7) apply to content that appears in the site or app: visible content, email templates, and legal pages, including Markdown content such as blog posts. They don't apply to changelogs, dev logs, READMEs, commit messages, code comments, developer docs, your delivery summary, or chat messages, unless the user asks.
 
 **Each rule lives in one place.** Sections cross-reference each other instead of repeating rules.
 
@@ -82,6 +82,7 @@ Read `references/typography.md` first.
 - One main typeface, two at most: an approved font, the user's font, or one that passes every criterion, always self-hosted. Never Inter, Geist, Space Grotesk, monospace UI fonts, or a listed lookalike.
 - Tabular numbers wherever numbers are compared, aligned, or change in place.
 - Titles fit on one line (two on small screens), with no eyebrow labels, italics for emphasis, double-accented phrases, or orphan words.
+- Section and card titles are 2 to 4 words (hero headlines up to 9). No low-value subtitle under a page title or under the app's name in a side menu; helpful section text goes at the bottom of the section.
 
 ## 3. Layout and Responsiveness
 
@@ -204,4 +205,4 @@ Read `references/components.md` first.
 
 - Cards only for collections of separate items, mostly with a visual. Information cards match the page background with a border, never pastel tints. Avoid rows of three cards. Cards in a group match in structure, height, and button placement, and grids never leave an empty space where a card could go.
 - Break up large blocks of text with bento grids and visuals.
-- Inline help first. Tooltips only for short hints and icon-button names, never the HTML `title` attribute.
+- Inline help first. Tooltips only for short hints and icon-button names, and only for what the page doesn't already say. Websites use the browser's `title` tooltips; apps use custom tooltips, never `title`.

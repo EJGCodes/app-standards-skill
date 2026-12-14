@@ -23,6 +23,7 @@ Read this before choosing colors or styling any surface, border, badge, or effec
 
 ## Layers and Depth
 - Separate layers with borders, dividers, tonal background shades, and spacing.
+- Dashed borders (such as upload areas) use a thin, short dash in the same color as input borders, never a harsh dark or thick dash.
 - Put a scrim behind modals: solid and semi-transparent, or with a backdrop blur.
 - Depth never comes from shadows (see Banned Effects).
 - In dark mode, raised layers use slightly lighter surfaces than the layer below them, still with no shadows. Adjust the main color's shades for dark backgrounds instead of reusing the light mode shades as is.
@@ -34,7 +35,7 @@ Read this before choosing colors or styling any surface, border, badge, or effec
 | Element | Radius |
 |---|---|
 | Buttons with text | Fully rounded ends (pill-shaped), never a full circle |
-| Icon-only buttons, badges, chips, toggles, and avatars | Fully rounded (icon-only buttons and avatars may be circles) |
+| Icon-only buttons, tags, notification badges, toggles, and avatars | Fully rounded (icon-only buttons, badges, and avatars may be circles) |
 | Text inputs, dropdowns, and text areas | About 8 px |
 | Menus, popovers, and tooltips | About 8 to 12 px |
 | Cards | About 12 to 16 px |
@@ -50,13 +51,16 @@ Read this before choosing colors or styling any surface, border, badge, or effec
 - Spacing is symmetric: equal space above and below each section, and equal margins on the left and right of each section and its content.
 - Where it fits the layout, use one `gap` value so items (such as buttons and cards) have the same space between them horizontally and vertically.
 
-## Badges and Chips
-- Use badges and chips only when they tell the user something they need:
-  - Counts (such as unread notifications) and statuses (such as an order status or an active filter) are allowed.
-  - A "New" label is allowed only when the item really is new, and it disappears after a set time.
-  - Tags on posts are allowed when they mean something, such as real categories or topics.
-- No decorative pills or badges, including chips that only hold step text.
-- No highlighter pills (colored rounded backgrounds behind words in text or titles).
+## Tags, Badges, and Chips
+These are three different things:
+- **Tags** label an item with a category, topic, or status, such as "Design" on a post or "Shipped" on an order. They are allowed.
+  - Tags have a colored background (a tonal shade from the main color's scale, or a status color) with darker text of the same hue, never just a colored border.
+  - Tags sit under the text they describe, never on the same line.
+  - Icons inside a tag (such as its remove X) use the tag's own text color: a blue tag never has a red X.
+  - A "New" tag appears only when the item really is new, and disappears after a set time. Tags on posts must mean something, such as real categories.
+- **Badges** are small markers on top of something else. Only notification badges are allowed: a dot on an icon (such as the bell) that shows the count of new items. A badge always shows its number.
+- **Chips** are small interactive pills, such as removable filters or selectable options. They are banned. Use checkboxes, a dropdown, or a segmented control instead.
+- No decorative pills, and no highlighter pills (colored rounded backgrounds behind words in text or titles).
 
 ## Banned Effects
 - No shadows of any kind: `box-shadow`, `text-shadow`, `filter: drop-shadow()`, and Tailwind shadow and ring classes, including subtle ones.

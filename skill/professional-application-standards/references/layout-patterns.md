@@ -35,6 +35,21 @@ The layout stays put when content loads, changes, or moves:
 - Banners, notices, and toasts overlay the page instead of pushing it down.
 - **[Web]** Cumulative Layout Shift stays in the "good" range (see `web-developer-checklist.md`).
 
+## Spacing Between Elements
+- Check spacing by element type, not by section: buttons to buttons, tags to tags, inputs to inputs, and so on, each consistent across the whole app.
+- Different kinds of elements are separated more than elements of the same kind. A button next to a group of tags sits at least 24 px from them, so it never looks like one of them.
+- Defaults: 12 px between buttons, 8 px between tags, 24 px between inputs on the same line, and 12 px between a title and the text under it.
+
+## Hero Sections
+- A clear order: the H1 is the largest text on the page, then the tagline, then one or two buttons, then the visual (below or beside the text).
+- Spacing: 16 px from the H1 to the tagline, 32 px from the tagline to the buttons, and 48 px from the buttons to the visual. On wide screens, the visual may sit beside the text instead.
+
+## Go Back Links
+- A "go back" link or button always sits in the same spot: the top left of the content, above the page title.
+
+## Settings
+- Use progressive disclosure: common settings first, grouped by topic, and advanced settings behind an "Advanced" section that expands.
+
 ## Main Action Placement in Apps
 - In apps (not websites), the main action button stays in the same place on every screen of the same kind, as long as that fits the screen's layout: such as the top right of the page header on desktop, and a sticky bottom bar or floating button on phones.
 - Follow the platform's convention for where that is, and never move the main action between similar screens.

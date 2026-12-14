@@ -33,6 +33,9 @@ Read this before building any form, input, data display, or database schema.
 - A checkbox or radio and its label share one generous click area. Clicking a label focuses or toggles its control, with no dead space between them.
 - Fields that aren't for signing in (such as search) never use reserved names like `password`, so password managers don't offer to fill them. One-time code fields use `autocomplete="one-time-code"` and always accept pasting.
 - Set `background-color` and `color` explicitly on native `<select>` elements, which avoids a dark-mode contrast bug on Windows.
+- One input per line. The only exception is closely related fields in a form (first and last name, or city, state, and ZIP), which may share a line with 24 px between them.
+- Explainer text for an input sits below the input, as one short, plain sentence with no commas. Explanations for checkboxes stay within 2 lines.
+- Dropdowns keep their chevron 12 to 16 px from the right edge.
 - Input and textarea text is never smaller than 16px (smaller text makes iPhones zoom the page on focus).
 - Every field brings up the keyboard that fits it on touch devices (`inputmode`, `type`, and `enterkeyhint`), and handles input the way the field needs it.
 - Capitalization fits the field: `autocapitalize="words"` for names, `"sentences"` for messages, and `"none"` with `autocorrect="off"` and `spellcheck="false"` for emails, usernames, URLs, and codes. Fields for codes whose letters are always uppercase (such as two-factor backup codes or voucher codes) convert letters to uppercase as the user types or pastes.
@@ -61,7 +64,7 @@ Accept every correct format, then normalize on the server.
   - split code fields, where Backspace clears one box and moves to the previous one
   - fields with autocomplete or inline suggestions, where Backspace removes the suggestion first and then one typed character
   - rich text editors and comment boxes
-- In chip or tag inputs, Backspace removes one chip at a time, never all of them.
+- In tag inputs, Backspace removes one tag at a time, never all of them.
 - Clearing a whole field happens only through a visible clear button or select-all, never a single key press.
 
 ## Length Limits
@@ -170,7 +173,11 @@ An input shakes briefly when something the user did in it is wrong. It is on by 
 - Never show ambiguous dates such as 10/11/26. Write "Oct 11, 2026" or follow the user's locale.
 - Show currency with its symbol or code. Within one context, use either 0 or 2 decimal places for every price, never a mix.
 - Put machine-readable values in `<time datetime>` and `<data value>`.
-- Right-align numeric table columns.
+- Center table headers and cell content. Number columns stay right-aligned, with tabular numbers, so digits line up, and text cells longer than one line are left-aligned.
+
+## Chunking Numbers
+- Group long numbers the way people read them, both when shown and while typing: phone numbers ((555) 123-4567), card numbers (4242 4242 4242 4242), one-time codes (123 456), and account or reference numbers in groups of 3 or 4.
+- Store them without the grouping (see Flexible Input Formats).
 
 ## Tabular Numbers
 Use tabular (fixed-width) numbers with `font-variant-numeric: tabular-nums` wherever numbers are compared, aligned, or change in place, so digits line up and nothing shifts:

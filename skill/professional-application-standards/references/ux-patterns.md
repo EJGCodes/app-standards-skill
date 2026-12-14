@@ -153,12 +153,22 @@ Nothing appears on page load except these state-triggered notices and the one-ti
 | Payment problem | A failed charge on a subscription | Inline non-blocking banner |
 
 ### Toasts
-- Toasts report the result of something the user just did, mainly form results (see `forms-and-data.md`). They never appear on page load.
-- They slide in from the top of the screen, flush against the top edge (see Corner and Edge Popouts in `components.md`), and leave the same way at the same speed. With reduced motion, they fade.
-- Success toasts close on their own after about 5 seconds, pausing while hovered or focused. Error toasts stay until the user closes them or submits again.
-- Every toast has a close button. One toast shows at a time, and a new one replaces the old.
+- Toasts report something that just happened. They never appear on page load.
+- Where they appear depends on what they report:
+  - **Form results:** from the top of the screen (see `forms-and-data.md`).
+  - **Background events** (an upload finishing, syncing, a lost connection): the bottom right on desktop, and the bottom on phones.
+  - **A result tied to one control** (such as "Copied" or "Saved"): never a toast. Show it as text under that control (see Status Text).
+- Toasts sit flush against the screen edge they come from (see Corner and Edge Popouts in `components.md`), and slide in and out the same way at the same speed. With reduced motion, they fade.
+- They use the same surface color as the site's cards, never a pastel tint. Error toasts add a red icon and red text, never a red background.
+- Corners away from the screen edge use about 8 px of radius: never overly rounded, and never fully square.
+- Fades take about 400 ms in and out.
+- Success toasts stay about 4 seconds after they have fully faded in, pausing while hovered or focused. Error toasts stay until the user closes them or submits again.
+- Every toast has a close button. Its hover and focus highlight covers the full height of the toast. One toast shows at a time, and a new one replaces the old.
 - Error toasts use `role="alert"`, and other toasts `role="status"`, so screen readers announce them.
 - A toast never covers the field the user is working in.
+
+### Status Text
+- Text that changes because of a button or prompt (such as "Copied," "Draft saved," or "Nothing saved yet") sits directly under that button or prompt, in space reserved for it so nothing shifts when it changes.
 
 ### One-Time Feature Introductions
 - A short introduction may appear the first time a user opens a new section: a page of a website or web app, or a tab in an app, that they have never opened before.

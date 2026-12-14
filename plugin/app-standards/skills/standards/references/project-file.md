@@ -7,6 +7,7 @@ Read this before reading or writing `.app-standards.json`. The file lives in the
 ```json
 {
   "schemaVersion": 1,
+  "kind": "website",
   "appType": "professional",
   "platforms": ["web"],
   "tags": ["Web", "Public", "Accounts", "Backend", "Data", "Messaging"],
@@ -39,6 +40,7 @@ Read this before reading or writing `.app-standards.json`. The file lives in the
 | Field | Values | Meaning |
 |---|---|---|
 | `schemaVersion` | `1` | Format version of this file |
+| `kind` | `"website"` or `"app"` | Websites present content (marketing sites, blogs, portfolios, documentation). Apps are used to do things, and `"app"` covers web apps (dashboards, SaaS products, admin tools, anything people sign in to work in) as well as desktop and mobile apps. Decides tooltips (browser tooltips on websites, custom tooltips in apps) and the app-only rules, such as main action placement |
 | `appType` | `"professional"` or `"creative"` | Decides the icon treatment, 404 tone, and session length |
 | `iconSet` | `"font-awesome-free"` (default), `"tabler"`, `"solar"`, `"sf-symbols"` (native iOS), `"material-symbols"` (native Android), or another set's name | The project's one icon set. Solar projects also need the footer credit (see `icons-and-media.md`). Web projects use Tabler's `Sun` and `Moon` for the theme toggle whatever the set |
 | `platforms` | Any of `"web"`, `"desktop"`, `"ios"`, `"android"` | Where the application runs |
@@ -57,6 +59,8 @@ Read this before reading or writing `.app-standards.json`. The file lives in the
 | `exceptions` | List | Rule exceptions the user explicitly approved |
 
 Never store legal business details, personal information, or secrets in this file. Legal details go directly into the legal pages.
+
+Whenever this file holds exceptions, add `.app-standards.json` to the project's `.gitignore`, so the exceptions stay out of the repository.
 
 Audit findings and fix progress are kept separately, in `.app-standards/audit.json` (see `audit-and-fix.md`). That folder is listed in `.gitignore`.
 
@@ -92,7 +96,7 @@ Record an exception only when the user explicitly asks for something a rule bans
 | `encoded-asset` | Images or fonts encoded as `data:` strings, and pasted SVG icon drawing data |
 | `vercel-config` | A `vercel.json` that is not valid JSON, lacks the `$schema` line, or uses legacy properties |
 | `transition-all` | `transition: all` or `transition-property: all` |
-| `title-tooltip` | The HTML `title` attribute used as a tooltip |
+| `title-tooltip` | The HTML `title` attribute used as a tooltip. Runs only when the project file sets `"kind": "app"`, since websites use browser tooltips |
 | `outline-removed` | `outline: none` or `outline: 0`, which needs a visible `:focus-visible` replacement |
 | `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |
 | `unicode-icon` | Unicode characters such as ✓, ×, and → used as icons in buttons, links, and controls |

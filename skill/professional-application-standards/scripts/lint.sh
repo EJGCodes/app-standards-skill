@@ -64,10 +64,21 @@ prepare() {
     ROOT="$(dirname "$ROOT")"
   done
   [ -z "$CONFIG" ] && ROOT="$CWD"
+  # The writing rules cover site and app content, not developer files or code comments.
+  REL="${FILE#"$ROOT"/}"
+  DEVDOC=0
+  case "$(printf '%s' "$BASE" | tr 'a-z' 'A-Z')" in CHANGELOG*|README*|CONTRIBUTING*|HISTORY*|DEVLOG*|CODE_OF_CONDUCT*|SECURITY*|LICENSE*) DEVDOC=1 ;; esac
+  case "$REL" in docs/*|DOCS/*|Docs/*) DEVDOC=1 ;; esac
+  COMMENTS=""
+  case "$EXT" in .md|.mdx|.txt|.html|.htm) ;; *) COMMENTS='^[0-9]+:[[:space:]]*(//|/\*|\*|#[[:space:]]|#$|<!--)' ;; esac
   return 0
 }
 
 excepted() {
+  # Websites use the browser's own tooltips, so title-tooltip runs only when the project file says "kind": "app".
+  if [ "$1" = "title-tooltip" ]; then
+    [ -n "$CONFIG" ] && grep -q '"kind"[[:space:]]*:[[:space:]]*"app"' "$CONFIG" || return 0
+  fi
   [ -n "$CONFIG" ] || return 1
   grep -q "\"rule\"[[:space:]]*:[[:space:]]*\"$1\"" "$CONFIG"
 }
@@ -95,9 +106,9 @@ $(printf '%s\n' "$hits" | sed 's/^/    line /')"
 }
 
 gate_checks() {
-  if [ "$BASE" != "package.json" ]; then
-    add dash "Em or en dash used as a dash (Section 7)" "$EM|[[:space:]]$EN[[:space:]]"
-    add separator "Separator character between inline items (Section 7)" "$SEP"
+  if [ "$BASE" != "package.json" ] && [ "$DEVDOC" -eq 0 ]; then
+    add dash "Em or en dash used as a dash (Section 7)" "$EM|[[:space:]]$EN[[:space:]]" "$COMMENTS"
+    add separator "Separator character between inline items (Section 7)" "$SEP" "$COMMENTS"
   fi
   if [ "$CODE" -eq 1 ]; then
     add banned-font "Banned font (Section 2, see typography.md)" "$CTX.*(^|[^A-Za-z])$FONTS([^A-Za-z]|$)|(^|[^A-Za-z])$FONTS([^A-Za-z]|$).*$CTX"
@@ -105,7 +116,7 @@ gate_checks() {
   fi
   case "$EXT" in
     .md|.html|.htm|.jsx|.tsx|.vue|.svelte|.astro|.mdx|.js|.ts|.mjs|.cjs)
-      add_heading vague-title "Vague or dramatic section title (Section 7, see writing.md)" "$VAGUE" ;;
+      [ "$DEVDOC" -eq 0 ] && add_heading vague-title "Vague or dramatic section title (Section 7, see writing.md)" "$VAGUE" ;;
   esac
 }
 

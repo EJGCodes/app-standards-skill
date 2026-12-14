@@ -31,6 +31,7 @@ Every interactive element has every state below that applies to it. A component 
 
 ### Structure
 - Cards that display information match the page background (or a neutral surface) with a border, and follow the color rules in `visual-style.md`. Never pastel or pale tinted card backgrounds.
+- Content made of a title and more than 2 lines of text is shown as cards, organized in a grid or list, never as plain stacked paragraphs.
 - Cards rarely contain only a heading and text. Use a text-only card only when the layout calls for simple cards. Most cards include a visual: a small icon from the project's icon set, an image, or an animated or interactive visual of what the card's text describes.
 - When the user hasn't provided visuals, fill the space with free stock images and animated or interactive cards instead of large blocks of text. Every visual shows what the card is about; decorative filler is still banned (`icons-and-media.md`).
 - Images use one fixed aspect ratio across a group (16:9 or 4:3), fill their area with `object-fit: cover` without stretching, and have alt text. When an item has no image, show a relevant icon in the same space.
@@ -72,12 +73,18 @@ Every interactive element has every state below that applies to it. A component 
 
 ## Tooltips
 
+### Which kind
+- **Websites:** use the browser's own tooltips (the HTML `title` attribute) by default.
+- **Apps**, including web apps that run in the browser (dashboards, SaaS products, admin tools), as well as desktop and mobile apps: use custom tooltips, following the rules below.
+- The project file's `kind` field records which one the project is.
+
 ### When to use them
 - Inline help comes first. Anything the user needs to complete a task goes in a visible label, helper text, or instructions, never only in a tooltip.
 - Use tooltips only for short supplementary hints and to name icon-only buttons.
+- A tooltip only says what the page doesn't already say. Never a "Label: description" tooltip with a colon, and never a repeat of the visible label. The same goes for descriptions shown for a selected option.
 - Every tooltip's information is also available on touch devices, which have no hover: through a visible label, or a help button that opens a popover when tapped.
 
-### Behavior
+### Behavior (custom tooltips)
 - Show on hover after about 500 ms, and immediately on keyboard focus.
 - Once one tooltip has been shown, moving to a neighboring element shows its tooltip with no delay.
 - Stay open while the pointer moves from the element onto the tooltip.
@@ -87,7 +94,8 @@ Every interactive element has every state below that applies to it. A component 
 ### Accessibility
 - A tooltip that names an icon-only button uses the same text as its `aria-label`.
 - A tooltip that adds a description is connected with `aria-describedby` and has `role="tooltip"`.
-- Never use the HTML `title` attribute as a tooltip. It is slow to appear, can't be styled, and doesn't work for keyboard or touch users.
+- On websites, the `title` attribute is the tooltip, so anything a keyboard, touch, or screen reader user needs is also on the page or in an `aria-label` (icon-only buttons always have one).
+- In apps, never use the `title` attribute as a tooltip: it is slow to appear, can't be styled, and doesn't work for keyboard or touch users.
 
 ### Content
 - A few words to one short sentence.

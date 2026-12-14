@@ -29,11 +29,30 @@
 - Native stacks: Swift with SwiftUI for iOS, Kotlin with Jetpack Compose for Android, and Qt 6 for desktop, with Expo used only for previewing layouts. Store payment rules and Qt licensing are covered.
 - Native apps use their platform icons: SF Symbols on iOS and Material Symbols (Outlined) on Android, including for the theme toggle. Desktop and web projects keep Font Awesome, Tabler, and Solar.
 - MCP servers (new **[MCP]** tag): served from the backend, with OAuth 2.1 sign-in and a consent screen on first connection per the current MCP authorization spec, separate read and write permissions, confirmation for destructive tools, and a "Connected apps" list to disconnect them.
+- Tooltips: websites use the browser's own `title` tooltips by default, and apps keep custom tooltips. Tooltips say only what the page doesn't already say. A new project file field, `kind` (`"website"` or `"app"`, where `"app"` includes web apps), records which one a project is, and the `title-tooltip` lint check runs only for apps.
+- Tags, badges, and chips are defined. Tags are allowed, with a colored background, placed under their text. Badges are allowed only as numbered notification badges, such as the count on a bell. Chips are banned.
+- Titles: section and card titles are 2 to 4 words and hero headlines up to 9, with no exaggerated adjectives or corporate jargon. No low-value subtitle directly under a page title (hero taglines are fine), nothing under the app's name in a vertical navbar or side menu, helpful section text placed at the bottom of the section instead of the top, and a title with more than 2 lines of text becomes cards.
+- Writing: no "X, not Y" or "X beats Y" lines, no strings of short sentences or fragments, and no instructions split into several sentences when one would do.
+- Spacing by element type: 12 px between buttons, at least 24 px between a button and a group of tags, 24 px between inputs on one line, 12 px under titles (16 px under the H1), and dropdown chevrons 12 to 16 px from the right edge. The reviewer checks each element type separately.
+- Hero sections: the H1, then the tagline, then one or two buttons, then the visual, with 16, 32, and 48 px between them.
+- Toasts: placed by type (form results at the top, background events at the bottom right on desktop and the bottom on phones), the card color instead of pastel, about 8 px radius, about 400 ms fades, success toasts closing about 4 seconds after fading in, and a close button highlight that covers the toast's full height.
+- Status text that changes with a button ("Copied," "Nothing saved yet") sits under that button in reserved space.
+- Forms: one input per line except closely related fields, explainer text below the input as one short sentence with no commas, and checkbox explanations within 2 lines.
+- Long numbers are grouped as people read them (phone, card, and code numbers), both shown and while typing.
+- Tables center headers and cells, with number columns right-aligned and long text left-aligned.
+- "Go back" always sits at the top left, above the page title. Settings use progressive disclosure, with an expandable "Advanced" section.
+- The navbar's active-item highlight fills the navbar's full height. Icons inside colored elements use that element's text color, and dashed borders are thin and match the input border color.
+- Audits report every section and every element type, including those that passed, and check every instance instead of a sample.
+- Building a new app from the user's old one fixes every conflict with the rules instead of copying it over.
+- Button labels never end with an ellipsis, including import and upload buttons.
+- Pages built without React use DaisyUI from its official npm package, with depth and noise turned off and a theme mapped to the color rules.
+- When `.app-standards.json` holds exceptions, it is added to `.gitignore`.
 
 ### Changed
 - FAQPage and HowTo markup: Google no longer shows FAQ rich results (since May 2026) or HowTo rich results, so neither is added for Google.
 - The motion rule now reads "handle every content and state change cleanly, with no abrupt jumps in layout," with animation as the usual way to do it.
 - The lint flags only sources the rules explicitly ban. The `icon-set` check now flags only Lucide and paid Font Awesome styles, packages, and Kits; other icon sets are no longer flagged. Lucide is banned outright, and Material Symbols loaded from Google Fonts is reported as font streaming. The `icon-bundle` check also covers the Tabler webfont and Tabler or Solar loaded from a CDN.
+- The writing rules now apply only to content in the site or app (including emails and legal pages), not changelogs, READMEs, developer docs, commit messages, or code comments, unless the user asks. The lint's writing checks skip those files and comment lines.
 
 ## 2.3
 

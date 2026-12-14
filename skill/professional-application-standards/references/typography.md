@@ -70,7 +70,12 @@ All are open-licensed and work across platforms when self-hosted.
 - A title (page, section, card, or navbar label) fits on one line on typical displays.
 - On small displays (under 768 px), a title may wrap to two lines at most. Never three.
 - Never cut a title off with an ellipsis.
-- Keep titles Claude writes short: about 40 characters or fewer for section titles, and short enough for the card width on card titles.
+- Section and card titles are 2 to 4 words. Hero headlines may run up to 9 words.
+- Titles state plainly what follows. No exaggerated adjectives ("revolutionary," "ultimate," "seamless") and no corporate jargon that makes something sound bigger than it is.
+- Don't put a low-value subtitle directly under a page title. If the instructions or information are needed at all, they go in their own element or card, separate from the title. Hero sections are the exception: their subtitle is the tagline.
+- In apps with a vertical navbar or side menu, nothing appears under the app's title or name in that menu: no subtitle, tagline, or description.
+- When supporting text for a section is genuinely helpful, it goes at the bottom of the section, after its content, never at the top under the heading. Hero taglines stay directly under the H1.
+- Spacing: 12 px between a title and the text directly under it (16 px under the H1).
 - Shrink title sizes slightly on small screens with `clamp()`.
 - Titles that come from users or data (a long product name) may wrap to two lines inside cards, and the card leaves room so nothing overlaps.
 - Section titles describe the actual content (see `writing.md` for banned vague titles).

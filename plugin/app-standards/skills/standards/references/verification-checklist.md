@@ -9,15 +9,17 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm focus rings use `outline`, not `box-shadow`.
 - Search for colored `border-left`, `border-inline-start`, `border-top`, and `border-right` strips on any element. Expect zero, apart from the underline under an active tab.
 - List every color token. Confirm one main color with a single shade scale, roughly balanced at 60% neutral backgrounds, 30% main color surfaces, and 10% accent, with all remaining colors being neutrals, semantic status colors, or official brand colors on provider buttons and brand logos.
-- Review each badge and chip. Remove any that do not tell the user something they need, including chips holding only step text.
+- Confirm only tags (with colored backgrounds, under their text) and numbered notification badges are used, and no chips. Remove any tag that doesn't tell the user something they need.
 - Confirm all corner radii come from the defined radius scale.
 - Confirm the user chose the accent color, or that the choice and reason were stated when the user didn't answer.
 - Confirm nested elements have a radius no larger than their parent's.
 - Confirm any overlay behind text on an image is soft, never harsh. Confirm no faint, nearly invisible textures or shapes sit in backgrounds.
 - Confirm no other gradient appears outside a landing page, and any landing page gradient is slow, soft, animated, in accent shades and neutrals, with no blobs, and stops with reduced motion.
-- Confirm text buttons are pill-shaped (never full circles), inputs use about 8 px, cards about 12 to 16 px, and nothing beyond icon buttons, badges, chips, toggles, and avatars is fully round.
+- Confirm text buttons are pill-shaped (never full circles), inputs use about 8 px, cards about 12 to 16 px, and nothing beyond icon buttons, tags, notification badges, toggles, and avatars is fully round.
 
 ## 2. Typography
+- Confirm nothing sits under the app's name in a vertical navbar or side menu, helpful section text sits at the bottom of its section, and no button label ends with an ellipsis.
+- Confirm section and card titles are 2 to 4 words (hero headlines up to 9), with no exaggerated adjectives or corporate jargon, and no low-value subtitle directly under a page title.
 - Search all `font-family` declarations and font files for every banned font name in `typography.md`. Expect zero results.
 - Confirm no more than two typefaces are loaded, and monospace appears only on code, codes, keys, and IDs.
 - Search the markup for `<em>`, `<i>` and `font-style: italic`. Confirm each is a title of a work, a foreign term, or a quotation.
@@ -28,6 +30,9 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Search for `fonts.googleapis.com`, `fonts.bunny.net`, `use.typekit.net`, and other font services. Expect zero; every font file is served from the site.
 
 ## 3. Layout and Responsiveness
+- Check spacing by element type: 12 px between buttons, at least 24 px between a button and a group of tags, 24 px between inputs on one line, and 12 px under titles (16 px under the H1).
+- Confirm the hero order (H1, tagline, buttons, visual) with 16, 32, and 48 px between them, "go back" at the top left above the page title, and settings with common items first and an expandable "Advanced" section.
+- Confirm tables center their headers and cells, with number columns right-aligned and long text left-aligned.
 - At 320, 375, 768, 1024, 1440 and 1920 px, run `document.documentElement.scrollWidth <= document.documentElement.clientWidth`. Expect true.
 - Screenshot at each test width and while resizing. Check alignment, spacing consistency, and long-text handling.
 - At mobile and narrow widths, confirm tables render as cards with the same fields in the same order as the table headers.
@@ -70,7 +75,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Intercept and fail each action's request. Confirm the UI rolls back, the user's input is preserved, and a clear message appears.
 - Confirm payment and delete actions do not update the UI until the server responds.
 - Type into every masked or formatted field, press Backspace, and confirm exactly one character is removed.
-- Add several chips to each chip input, press Backspace on the empty input, and confirm only one chip is removed.
+- Add several tags to each tag input, press Backspace on the empty input, and confirm only one tag is removed.
 - Measure every interactive element outside running text. Confirm each is at least 44×44 px.
 - Confirm hover, pressed, focus-visible, disabled, and loading states all render.
 - Edit a form, navigate away, and confirm an unsaved-changes warning appears.
@@ -97,6 +102,8 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Fully quit the app and reopen it. Confirm it opens on the home screen, while links and notifications still open their targets.
 
 ## 6. Forms and Input
+- Confirm one input per line outside closely related form fields, explainer text below each input as one short sentence with no commas, checkbox explanations within 2 lines, and dropdown chevrons 12 to 16 px from the right edge.
+- Type a phone number, card number, and one-time code, and confirm each is grouped while typing and when shown.
 - Confirm every field matches the input reference table in `forms-and-data.md`, has a visible label, and has a computed font size of at least 16px.
 - Tab past an untouched field without typing. Confirm no error appears.
 - Enter invalid input, leave the field, confirm an error appears, then fix it and confirm the error clears while typing.
@@ -106,7 +113,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - **[Uploads]** Upload a file over the limit and a disallowed type through the UI, then send both directly to the server. Confirm all four are rejected.
 - Submit each form empty. Confirm the button was enabled, errors appear next to their fields, and focus moves to the first error.
 - Submit a valid form on a throttled connection. Confirm the button turns light gray and can't be clicked, the page takes a light gray tint, a spinner appears in the middle of the screen (not in the button), and all of it clears when the response arrives.
-- Make a submission fail (such as a declined test card). Confirm a toast slides in from the top with a short summary and the next step, stays until closed, and that field errors still appear beside their fields. Confirm a successful save on the same page shows a toast that closes after about 5 seconds.
+- Make a submission fail (such as a declined test card). Confirm a toast slides in from the top with a short summary and the next step, stays until closed, and that field errors still appear beside their fields. Confirm a successful save on the same page shows a toast that closes about 4 seconds after fully fading in.
 - Submit a form with several errors. Confirm only the first incorrect field shakes, once, after the toast appears, and nothing around it moves. Type a blocked character and enter a wrong code, and confirm each shakes the field.
 - Turn on reduced motion and repeat. Confirm nothing shakes and the field's border pulses its error color instead. In native apps, confirm the error vibration plays where the device allows it.
 - Enter a value with a trailing space. Confirm it validates without an error.
@@ -125,7 +132,8 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - **[Uploads]** Upload a photo with location data and confirm the stored and displayed copy has none.
 
 ## 7. Writing and Content
-- Search all visible text, code comments, READMEs, email templates, and legal pages for `—`, `–`, and ` - ` used as dashes. Expect zero.
+- Search site content for "X, not Y" and "X beats Y" lines, strings of short sentences or fragments, and instructions split across several sentences.
+- Search all visible text, email templates, and legal pages for `—`, `–`, and ` - ` used as dashes. Expect zero.
 - Search the same content for every term on the cliché list in `writing.md`. Expect zero.
 - List every button and link label. Confirm each states a specific action or outcome and none matches the banned CTA list.
 - Force each error state and read the message. Confirm it names the cause and a specific next step (except the generic account-privacy messages).
@@ -291,12 +299,16 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Count the steps to cancel, delete the account, and request data deletion. Confirm each is no more than sign-up took (excluding one re-authentication and one confirmation) and none requires contacting support.
 
 ## 15. Components
+- Confirm only tags (colored background, under their text, icons in the tag's text color) and numbered notification badges are used, and no chips.
+- Trigger each kind of toast and confirm its position by type, the card color (never pastel), about 8 px radius, about 400 ms fades, success toasts closing about 4 seconds after fading in, and a close button whose highlight covers the toast's full height.
+- Confirm the navbar's active-item highlight fills the navbar's full height, and that status text such as "Copied" appears under its button without shifting the layout.
+- Confirm dashed borders are thin and match the input border color.
 - Confirm cards are used only for collections of separate items.
 - Confirm cards in each group share one image ratio, one internal order, and one padding size, stay the same height in a row, and line up their actions at the bottom.
 - Confirm clickable cards have a single stretched link and no nested links or buttons inside links, and at most one primary and one secondary action.
 - At every test width, with text 40% longer and at 200% text size, check every text element's bounding box against its neighbors inside each card. Expect no overlaps.
 - Confirm every download uses a button with a download icon, a label naming the file and format without the size, the `download` attribute, and `Content-Disposition: attachment`.
-- Confirm no element uses the HTML `title` attribute as a tooltip, every tooltip appears on hover and keyboard focus, closes with Escape, has no interactive content, and its information is available on touch devices.
+- On websites, confirm tooltips use the `title` attribute and icon-only buttons also have an `aria-label`. In apps, confirm no element uses the `title` attribute as a tooltip, and every custom tooltip appears on hover and keyboard focus, closes with Escape, has no interactive content, and its information is available on touch devices.
 - Confirm most cards have a visual, no card icon is tilted or animated, buttons in cards of one section match in size and position, and non-clickable cards don't animate on hover.
 - Confirm pages that are mostly a timeline or list of steps use a card per step, and that large blocks of text are broken up with visuals or bento grids.
 - Confirm no grid leaves an empty space where a card could go, and no card looks stretched to fill a row.

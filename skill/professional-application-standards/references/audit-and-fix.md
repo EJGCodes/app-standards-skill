@@ -84,7 +84,9 @@ All audit and fix state lives in `.app-standards/audit.json` in the project root
    - **Chat mode:** run `scripts/lint.js --scan <project>` from this skill's directory (or `scripts/lint.sh` without Node), then work through `verification-checklist.md` section by section.
 4. **Every finding needs evidence:** the file, the line, and the exact text (or exact missing element) that breaks the rule. Drop any finding without evidence. Never record a finding from memory or assumption.
 5. Number findings `F1`, `F2` and so on, assign severity and section, and write the file with every finding `open`.
-6. Report a short summary: findings per severity, tags audited, unverified checks, and whether the audit was independent (`true` only in agent mode).
+6. Report a summary: findings per severity, tags audited, unverified checks, and whether the audit was independent (`true` only in agent mode). Then give information on every topic: each of the 15 sections and each element type (buttons, inputs, tags, cards, toasts, tables, navigation, images, and so on), with what was found or a note that it was checked and passed. Never leave a topic out.
+
+Search thoroughly: check every instance of each element type across every page and screen, not a sample.
 
 Severity:
 - **Critical:** security or privacy exposure, data loss, payments.

@@ -21,7 +21,7 @@ The lint script runs after every file Claude edits and reports possible rule vio
 | `encoded-asset` | Images or fonts encoded into the code as `data:` strings, and pasted SVG icon drawings |
 | `vercel-config` | A `vercel.json` that isn’t valid JSON, lacks the `$schema` line, or uses legacy properties |
 | `transition-all` | `transition: all`, which animates properties that were never meant to move |
-| `title-tooltip` | The HTML `title` attribute used as a tooltip |
+| `title-tooltip` | The HTML `title` attribute used as a tooltip. Runs only when the project file sets `"kind": "app"`, since websites use browser tooltips |
 | `outline-removed` | A removed focus outline, which needs a visible replacement |
 | `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |
 | `unicode-icon` | Unicode characters such as ✓, ×, and → used as icons in buttons, links, and controls |
@@ -30,7 +30,7 @@ The lint script runs after every file Claude edits and reports possible rule vio
 
 ## What the hook skips
 
-The hook skips `node_modules`, build output, lockfiles, and minified files. It sees only the files Claude writes with its edit tools, so files created through shell commands are left to the reviewer at the end of the build. Checks that would go off constantly during normal work, such as clichés, `console.log`, and button wording, are also left to the reviewer.
+The hook skips `node_modules`, build output, lockfiles, and minified files. The writing checks (`dash`, `separator`, and `vague-title`) also skip changelogs, READMEs, contributing guides, the `docs/` folder, and comment lines in code, since the writing rules cover only content in the site or app. It sees only the files Claude writes with its edit tools, so files created through shell commands are left to the reviewer at the end of the build. Checks that would go off constantly during normal work, such as clichés, `console.log`, and button wording, are also left to the reviewer.
 
 ## The end-of-turn check
 

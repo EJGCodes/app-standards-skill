@@ -1,6 +1,6 @@
 # Writing
 
-Read this before writing any content, labels, messages, or emails. These rules apply to visible content, code comments, commit messages, READMEs, documentation, email templates, and legal pages. They do not apply to the delivery summary or chat messages after the build.
+Read this before writing any content, labels, messages, or emails. These rules apply to content in the site or app: visible content, email templates, and legal pages. They don't apply to changelogs, dev logs, READMEs, commit messages, code comments, or developer docs unless the user asks, nor to the delivery summary or chat messages after the build.
 
 ## Lists, Case, and Punctuation
 - Use the Oxford comma before the last item in a list of three or more ("red, white, and blue"), unless the user says otherwise.
@@ -14,6 +14,7 @@ Read this before writing any content, labels, messages, or emails. These rules a
 ## Quotes and Language
 - Visible text uses curly quotes and apostrophes (“ ” ‘ ’). Code, attribute values, and data keep straight quotes.
 - An apostrophe at the start of a shortened word or year curves the same way as in "don’t": ’90s, ’til, rock ’n’ roll. Automatic tools often turn it into an opening quote (‘90s), so check these by hand.
+- Button labels never end with an ellipsis, including buttons that open a file picker or dialog: "Import file," never "Import file…" or "Upload…".
 - Use the real ellipsis character (…) instead of three periods, and the multiplication sign (×) in dimensions and multipliers (1920 × 1080, 2× speed) instead of the letter x.
 - Mark brand names, product names, code, and technical identifiers with `translate="no"` so browser translation leaves them unchanged.
 
@@ -57,6 +58,11 @@ These apply to articles, blog posts, guides, and documentation.
 - Keep it readable: sentences averaging about 15 to 20 words, and paragraphs of 2 to 4 sentences.
 - Link factual claims to their sources.
 - Length comes from the topic, never from a word count target (see Content Volume).
+
+## Phrasing Patterns to Avoid
+- No "X, not Y" contrasts ("Built for teams, not individuals") and no "X beats Y" lines ("Simple beats clever"). State the point directly.
+- No strings of short sentences or fragments ("Fast. Simple. Secure.") where a list, cards, or a visual would explain it better.
+- No instructions split into several short sentences when one sentence would do.
 
 ## Section Titles
 Section titles describe the actual content, ideally as a specific statement or a "how" or "what" question about it.

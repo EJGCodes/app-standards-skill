@@ -38,6 +38,8 @@ Summarize the recommended stack from the Default Stack (framework, styling and c
 ## 5. Write the project file
 Write `.app-standards.json` in the project root following `project-file.md`, including the `brand` fields, `trial` when the app has one, and `iconSet` (`"font-awesome-free"` unless the user asked for another icon set). Do not store legal details, personal information, or secrets in it.
 
+Record `kind` from the description: `"website"` for sites that present content, and `"app"` for anything people use to do things, including web apps such as dashboards, SaaS products, and admin tools, as well as desktop and mobile apps. Whenever the file holds exceptions, add `.app-standards.json` to the project's `.gitignore`.
+
 ## 6. Confirm and stop
 Tell the user:
 - The settings recorded, including the chosen accent color.

@@ -22,12 +22,14 @@ Creative applications are those whose main purpose is art, design, media, games,
 - Leave the frontend choice open unless the user specifies one, with one requirement: **[Web] [Public]** public pages must be server-rendered or statically generated, so search engines and social preview bots can read them. A client-only app is allowed only for pages behind login.
 - Recommend the default stack below for new projects. Existing projects keep the stack they already use, and the user's choices always win.
 
+- When building a new app inspired by the user's old one, fix every conflict with these standards that the original has, instead of copying it over.
+
 ### Default Stack
 | Part | Default |
 |---|---|
 | Styling | Tailwind CSS |
 | Framework | **Next.js** for full web apps. **Vite** with React for simple apps and internal dashboards (behind a login, with no search needs). **Astro** for content-focused sites such as marketing pages, blogs, and docs, since it ships very little JavaScript |
-| Components and layout | **Basecoat UI** for simple components and layout |
+| Components and layout | **Basecoat UI** for simple components and layout. **DaisyUI** for pages built without React |
 | Complex animated elements | Animation tooling chosen to fit the project (see below) |
 | Database and sign-in | Supabase |
 | Payments | Stripe |
@@ -38,6 +40,7 @@ Creative applications are those whose main purpose is art, design, media, games,
 
 - **React, without overusing it.** Build page content and animations from component libraries (Basecoat UI) and element frameworks, not hand-built React components everywhere. Use React for application logic and interactive state. Static content renders on the server as plain HTML, and in Astro, React appears only in small interactive islands.
 - **Basecoat UI:** install `basecoat-css` through npm (it needs Tailwind CSS 4.3 or later), never its CDN files. Its style packs include shadows, so turn them off. Map its theme to the main color, the neutrals, and the radius scale. Prefer its native-element components (such as `<dialog>`). Its theme switcher must follow the light-by-default rule in `accessibility-and-theming.md`, not the device setting.
+- **Pages without React:** when the user wants a page or app built with plain HTML and CSS for layout, use **DaisyUI** for styling, installed from its official npm package (`daisyui`, with Tailwind CSS 4), never its CDN. Its custom theme sets `--depth: 0` and `--noise: 0` (depth adds shadows and noise adds grain), and maps its colors and radius settings to the color rules and the radius scale.
 - **Complex animated elements** (animated backgrounds, hero sections): use CSS for anything simple. For complex pieces, choose a well-maintained animation library that fits the framework: a React animation library in Next.js and Vite apps, and lightweight, framework-free options in Astro and Basecoat pages. Every animation follows the motion rules in `ux-patterns.md`, including reduced motion.
 - **AI model calls:** route them through the AI gateway from the server, with keys kept on the server, fallback models for outages, and the rate limits in `security.md`. Never route an app's requests through a local developer proxy or an unofficial "free" model route.
 - When the app has accounts and the user still chooses a client-only frontend, follow the client-side rules in `security.md` and note the tradeoff in the delivery summary.

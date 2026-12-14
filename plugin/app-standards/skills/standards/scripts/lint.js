@@ -97,6 +97,11 @@ const FA_CDN_RE = /(?:cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome|cdn\.jsde
 const ICON_FONT_CDN_RE = /@tabler\/icons-webfont|(?:cdn\.jsdelivr\.net|unpkg\.com)\/(?:npm\/)?(?:@tabler\/icons|@solar-icons|@iconify-json\/solar)|api\.iconify\.design\/solar|code\.iconify\.design/i;
 
 // Checks that must be fixed before a turn ends (all others only flag).
+// The writing rules cover content in the site or app, not developer files or code comments.
+const WRITING_CHECKS = new Set(['dash', 'separator', 'vague-title']);
+const DEV_DOC_RE = /(?:^|\/)(?:CHANGELOG|README|CONTRIBUTING|HISTORY|DEVLOG|CODE_OF_CONDUCT|SECURITY|LICENSE)[^\/]*$|^docs\//i;
+const COMMENT_LINE_RE = /^\s*(?:\/\/|\/\*|\*|#(?:\s|$)|<!--)/;
+const PROSE_EXT = new Set(['.md', '.mdx', '.txt', '.html', '.htm']);
 const GATE_CHECKS = new Set(['dash', 'separator', 'banned-font', 'encoded-asset', 'vague-title']);
 const MAX_STOP_BLOCKS = 2;
 
@@ -403,9 +408,11 @@ function loadExceptions(root) {
   try {
     const cfg = JSON.parse(fs.readFileSync(path.join(root, '.app-standards.json'), 'utf8'));
     const list = Array.isArray(cfg.exceptions) ? cfg.exceptions.filter((e) => e && typeof e.rule === 'string') : [];
+    // Websites use the browser's own tooltips, so the title-tooltip check runs only for apps.
+    if (cfg.kind !== 'app') list.push({ rule: 'title-tooltip', implicit: true });
     return list;
   } catch (e) {
-    return [];
+    return [{ rule: 'title-tooltip', implicit: true }];
   }
 }
 
@@ -445,6 +452,8 @@ function lintFile(file, root, exceptions) {
   for (const check of CHECKS) {
     const applies = check.ext.has(ext) || (check.extraFiles && check.extraFiles.includes(base)) || (check.envFiles && ENV_FILE_RE.test(base));
     if (!applies) continue;
+    const writing = WRITING_CHECKS.has(check.id);
+    if (writing && DEV_DOC_RE.test(rel.split(path.sep).join('/'))) continue;
     const found = [];
     if (check.fileTest) {
       for (const f of check.fileTest(text, file)) {
@@ -454,6 +463,7 @@ function lintFile(file, root, exceptions) {
     }
     lines.forEach((line, i) => {
       if (line.length > 2000) return;
+      if (writing && !PROSE_EXT.has(ext) && COMMENT_LINE_RE.test(line)) return;
       const hits = check.test(line, ext, file).filter((h) => !isExcepted(exceptions, check.id, h, rel));
       if (hits.length) found.push({ line: i + 1, hits, text: line.trim().slice(0, 120) });
     });
@@ -501,7 +511,7 @@ function scan(target) {
     }
   }
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-  const header = `app-standards lint scan of ${root}: ${plural(files.length, 'file')} checked, ${plural(count, 'possible violation')} in ${plural(reports.length, 'file')}. ${plural(exceptions.length, 'approved exception')} applied.`;
+  const header = `app-standards lint scan of ${root}: ${plural(files.length, 'file')} checked, ${plural(count, 'possible violation')} in ${plural(reports.length, 'file')}. ${plural(exceptions.filter((e) => !e.implicit).length, 'approved exception')} applied.`;
   process.stdout.write(header + (reports.length ? '\n\n' + reports.join('\n\n') : '') + '\n');
   process.exit(0);
 }
