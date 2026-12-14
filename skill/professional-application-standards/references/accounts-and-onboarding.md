@@ -82,7 +82,7 @@ These flows never reveal whether an account exists:
 A dedicated account area (such as `/account`; a settings screen in native apps), reachable from the user menu on every page. Include each area only when the app uses that feature:
 - **Profile:** name, avatar, and email.
 - **Security:** password, connected sign-in providers, two-factor methods, passkeys, trusted devices, and active sessions with "Sign out of all other devices."
-- **Notifications:** message preferences (see `legal-and-privacy.md`).
+- **Notifications:** message preferences (see `email.md`).
 - **Appearance and accessibility:** theme and accessibility options.
 - **Privacy and data:** cookie settings, "Download my data", and account deletion.
 - **[Payments] Billing:** current plan, payment method, printable invoices, and cancellation.

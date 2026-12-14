@@ -35,7 +35,7 @@ For trials without a card, send a reminder 3 days before the end with the upgrad
 
 ## In-App Status
 - The billing area always shows the days remaining and the end date.
-- In the last 3 days of the trial, show an inline, non-blocking banner with the same details (an allowed notice; see `ux-patterns.md`).
+- In the last 3 days of the trial, show an inline, non-blocking banner with the same details (an allowed notice; see `notices-and-toasts.md`).
 - Any countdown must be real. Fake urgency is never allowed.
 
 ## Account Deletion

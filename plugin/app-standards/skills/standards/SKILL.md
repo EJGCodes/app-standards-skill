@@ -2,7 +2,7 @@
 name: standards
 description: Design, UX, writing, accessibility, SEO, legal, security, sign-in, and performance standards for building, editing, or reviewing any website, web app, or software application. Use whenever creating or changing an application's interface, content, accounts, or backend, including landing pages, dashboards, SaaS products, admin tools, desktop and mobile apps, even if the user does not mention standards or quality. Does not apply to in-game UIs.
 metadata:
-  version: 2.4
+  version: 2.5
 ---
 
 # Professional Application Standards
@@ -37,21 +37,26 @@ These rules keep applications professional, secure, and clean, and avoid the com
 |---|---|
 | `references/workflow.md` | Starting any build: project setup, the default stack, frontend and hosting, native apps, existing projects, plugin tools, verification, and the delivery summary |
 | `references/visual-style.md` | Choosing colors, or styling any surface, border, badge, or effect |
-| `references/typography.md` | Choosing any font, or styling any text or title |
+| `references/typography.md` | Choosing any font, or styling any text |
+| `references/titles-and-headings.md` | Writing or styling any title or heading, or the text around it |
 | `references/layout-patterns.md` | Laying out any page or app shell, or a landing page |
+| `references/spacing.md` | Setting any margin, padding, or gap |
 | `references/icons-and-media.md` | Adding any icon, logo, image, video, or chart |
-| `references/ux-patterns.md` | Building loading states, interactions, motion, notices, permission requests, or flows |
+| `references/ux-patterns.md` | Building loading states, interactions, motion, permission requests, or flows |
+| `references/notices-and-toasts.md` | Adding any toast, banner, popup, notice, or edge popout |
 | `references/connectivity-and-requests.md` | Building anything that calls a server or API, saves the user's work, or takes payments |
 | `references/forms-and-data.md` | Building any form, input, data display, or database schema |
-| `references/writing.md` | Writing any content, labels, messages, or emails |
+| `references/writing.md` | Writing any content, labels, or messages |
 | `references/navigation.md` | Building a navbar, mobile menu, dropdown, footer, or breadcrumbs |
 | `references/accessibility-and-theming.md` | Building any page, control, or theme |
-| `references/legal-and-privacy.md` | Building legal pages, cookie consent, deletion, messaging, or analytics |
+| `references/legal-and-privacy.md` | Building legal pages, cookie consent, deletion, or analytics |
+| `references/email.md` | Sending any email or text message |
 | `references/trials-and-subscriptions.md` | Building a free trial, a subscription, or any plan that renews automatically |
 | `references/security.md` | Building any backend, authentication, session, or data storage |
 | `references/accounts-and-onboarding.md` | Building sign-up, sign-in, onboarding, or account pages |
 | `references/components.md` | Building buttons, cards, bento grids, timelines, tooltips, or download buttons |
 | `references/web-developer-checklist.md` | Building any [Web] project |
+| `references/seo.md` | Building any [Public] page: URLs, page titles, structured data, sitemaps, link previews, or articles |
 | `references/testing-tools.md` | Testing performance, accessibility, or security |
 | `references/verification-checklist.md` | Delivering any build |
 | `references/audit-and-fix.md` | Auditing a project or fixing audit findings |
@@ -77,16 +82,16 @@ Read `references/visual-style.md` first.
 
 ## 2. Typography
 
-Read `references/typography.md` first.
+Read `references/typography.md` and `references/titles-and-headings.md` first.
 
 - One main typeface, two at most: an approved font, the user's font, or one that passes every criterion, always self-hosted. Never Inter, Geist, Space Grotesk, monospace UI fonts, or a listed lookalike.
 - Tabular numbers wherever numbers are compared, aligned, or change in place.
 - Titles fit on one line (two on small screens), with no eyebrow labels, italics for emphasis, double-accented phrases, or orphan words.
-- Section and card titles are 2 to 4 words (hero headlines up to 9). No low-value subtitle under a page title or under the app's name in a side menu; helpful section text goes at the bottom of the section.
+- Section and card titles are 2 to 4 words (hero headlines up to 9). No low-value subtitle under a page title, under the app's name in a side menu, or under the title of an app's welcome screen; helpful section text goes at the bottom of the section.
 
 ## 3. Layout and Responsiveness
 
-Read `references/layout-patterns.md` first.
+Read `references/layout-patterns.md` and `references/spacing.md` first.
 
 - The standard layout for the app type, unless the user approves another.
 - Fully responsive with relative units and symmetric spacing. No dead space and no horizontal page scroll. Verify at the widths it lists.
@@ -104,7 +109,7 @@ Read `references/icons-and-media.md` first.
 
 ## 5. Motion, Loading, and Interaction
 
-Read `references/ux-patterns.md` and the interaction state table in `references/components.md` first.
+Read `references/ux-patterns.md`, `references/notices-and-toasts.md`, and the interaction state table in `references/components.md` first.
 
 - Every control has visible hover, pressed, focus, disabled, and loading states.
 - Prevent double-clicks from repeating an action (IMPORTANT): lock the control, send an idempotency key, and roll back with a clear message if the server refuses.
@@ -127,7 +132,7 @@ Read `references/forms-and-data.md` first.
 
 ## 7. Writing and Content
 
-Read `references/writing.md` first.
+Read `references/writing.md` and `references/titles-and-headings.md` first.
 
 - Content is truthful. When real content isn't available, use clearly marked placeholders, and never fake reviews, testimonials, user counts, logos, or statistics.
 - Every button and call to action says exactly what happens, and actions use buttons, not links in a sentence. Every message says what happened and the next step.
@@ -137,7 +142,7 @@ Read `references/writing.md` first.
 
 ## 8. Navigation, Structure, and Search
 
-Read `references/navigation.md` and `references/web-developer-checklist.md` first.
+Read `references/navigation.md`, `references/web-developer-checklist.md`, and `references/seo.md` first.
 
 - The standard navbar order and spacing, a mobile menu panel, a logo linking home, and a working footer.
 - Link text that matches its destination, custom error pages with real status codes, and page titles in the form "Site Name - Page Name," with a one- or two-word page name.
@@ -156,7 +161,7 @@ Read `references/accessibility-and-theming.md` first.
 
 ## 10. Legal, Privacy, and Compliance
 
-Read `references/legal-and-privacy.md` first.
+Read `references/legal-and-privacy.md` first, and `references/email.md` for any email or text message.
 
 - **[Data]** A privacy policy, terms of service, and a data deletion system. **[Web] [Data]** Cookie consent with per-category toggles for non-essential cookies. **[Payments]** A refund policy, and the full total shown before paying.
 - Legal pages contain only confirmed details. Never invent names, addresses, jurisdictions, retention periods, or services.

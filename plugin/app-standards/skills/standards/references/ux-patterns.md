@@ -1,6 +1,6 @@
 # UX Patterns
 
-Read this before building loading states, interactions, notices, or flows.
+Read this before building loading states, interactions, motion, permission requests, or flows. Toasts, banners, popups, and other notices are in `notices-and-toasts.md`.
 
 ## Loaders
 Use only these:
@@ -140,57 +140,6 @@ Kept items survive the reset, but nothing temporary lasts forever, so a user who
   - **All done** (such as an empty inbox): confirm there's nothing left to do.
 - Never a blank area, or a bare "No data."
 
-## Allowed Notices
-Nothing appears on page load except these state-triggered notices and the one-time feature introductions below:
-
-| Notice | Trigger | Form |
-|---|---|---|
-| Cookie consent | First visit with non-essential cookies | Non-blocking bar at the bottom of the screen |
-| Email verification reminder | Signed in with an unverified email | Inline non-modal banner |
-| Offline message | Connection lost | Inline non-modal banner |
-| Idle warning | 2 minutes before idle logout | Modal (it needs a response) |
-| Trial ending | The last 3 days of a free trial | Inline non-blocking banner |
-| Payment problem | A failed charge on a subscription | Inline non-blocking banner |
-
-### Toasts
-- Toasts report something that just happened. They never appear on page load.
-- Where they appear depends on what they report:
-  - **Form results:** from the top of the screen (see `forms-and-data.md`).
-  - **Background events** (an upload finishing, syncing, a lost connection): the bottom right on desktop, and the bottom on phones.
-  - **A result tied to one control** (such as "Copied" or "Saved"): never a toast. Show it as text under that control (see Status Text).
-- Toasts sit flush against the screen edge they come from (see Corner and Edge Popouts in `components.md`), and slide in and out the same way at the same speed. With reduced motion, they fade.
-- They use the same surface color as the site's cards, never a pastel tint. Error toasts add a red icon and red text, never a red background.
-- Corners away from the screen edge use about 8 px of radius: never overly rounded, and never fully square.
-- Fades take about 400 ms in and out.
-- Success toasts stay about 4 seconds after they have fully faded in, pausing while hovered or focused. Error toasts stay until the user closes them or submits again.
-- Every toast has a close button. Its hover and focus highlight covers the full height of the toast. One toast shows at a time, and a new one replaces the old.
-- Error toasts use `role="alert"`, and other toasts `role="status"`, so screen readers announce them.
-- A toast never covers the field the user is working in.
-
-### Status Text
-- Text that changes because of a button or prompt (such as "Copied," "Draft saved," or "Nothing saved yet") sits directly under that button or prompt, in space reserved for it so nothing shifts when it changes.
-
-### One-Time Feature Introductions
-- A short introduction may appear the first time a user opens a new section: a page of a website or web app, or a tab in an app, that they have never opened before.
-- Use these rarely. A tutorial flow is usually better. Save introductions for features that work differently from the rest of the application.
-- It appears only once. Remember that the user has seen it: on their account when they're signed in (so it doesn't return on another device), in the browser for signed-out web users, and in the app's local settings in desktop and mobile apps.
-- It animates in cleanly after the page has settled, and only one shows at a time.
-- It closes with a close button, Escape, and a click outside.
-
-### Popups After Page Load
-- Newsletter, discount, and permission popups never appear on page load.
-- They may appear after the page has loaded, as long as they are non-invasive:
-  - They animate in cleanly (such as a fade or an eased slide), with no layout shift. Never a sudden popup with no animation.
-  - They never block the content or task the user is working on, and never interrupt typing. Discount prompts are the one exception: they may block the content (such as a modal), as long as they animate in cleanly and close easily.
-  - They close easily (a close button and Escape), and don't return after being closed.
-  - They follow the dark pattern bans below, including no confirmshaming.
-- Ask for browser permissions (such as notifications or location) only after the user has had a reason to want them, never on page load. Responses follow Permission Requests below.
-
-### Rules for Every Notice
-- No notice ever covers a focused input.
-- No notice is a thin strip along the top edge of the page.
-- The PWA install option, when a PWA exists, sits in a menu and never appears as a prompt.
-
 ## Permission Requests
 - Ask for a permission (location, camera, microphone, notifications, contacts, and similar) at the moment a feature needs it, with a short explanation first of what it's for.
 - Handle each response separately:
@@ -212,7 +161,7 @@ Never use:
 
 ## Harmful or Unnecessary UX
 Never use:
-- Popups, newsletter modals, or permission prompts on page load (after the page has loaded, see Popups After Page Load).
+- Popups, newsletter modals, or permission prompts on page load (after the page has loaded, see Popups After Page Load in `notices-and-toasts.md`).
 - Auto-playing media with sound. Only muted, non-essential loops may play automatically, and any motion that plays automatically for more than 5 seconds next to other content has a pause, stop, or hide control.
 - Forced account creation just to browse.
 - Disabled paste in any field, including passwords.

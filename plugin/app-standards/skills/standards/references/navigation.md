@@ -1,6 +1,6 @@
 # Navigation
 
-Read this before building a navbar, mobile menu, dropdown, footer, or breadcrumbs. Link behavior, page titles, and error pages are in `web-developer-checklist.md`.
+Read this before building a navbar, mobile menu, dropdown, footer, or breadcrumbs. Link behavior and error pages are in `web-developer-checklist.md`, and page titles are in `seo.md`.
 
 ## Navbar
 
@@ -51,7 +51,6 @@ Icon buttons in the navbar (search, theme toggle, menu, account, cart, notificat
 
 - Columns of grouped links (such as Product, Company, Resources, Legal) with title case section titles.
 - On smaller screens, fit as many columns side by side as the width allows (such as `repeat(auto-fit, minmax(10rem, 1fr))`), instead of stacking them with empty space beside them. Keep clear spacing between columns.
-- Columns are at least 40 px apart on desktop and 32 px on small screens, so text never looks connected across columns. Long link text wraps inside its own column.
 - The accessibility link sits at the bottom right.
 - Projects using Solar icons show "Icons by Solar (480 Design)" in the footer, linked to the license (see `icons-and-media.md`).
 - Bottom row: copyright with the year generated automatically, legal links, and cookie settings.

@@ -33,7 +33,7 @@ Issues and pull requests are welcome, from typo fixes to new rules.
 │   └── app-standards/                       the plugin
 │       ├── .claude-plugin/                  plugin.json and marketplace.json
 │       ├── skills/
-│       │   ├── standards/                   the rules, 22 reference files, and the lint script
+│       │   ├── standards/                   the rules, 27 reference files, and the lint script
 │       │   ├── new-app/
 │       │   ├── audit/
 │       │   ├── fix/

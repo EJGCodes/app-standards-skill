@@ -58,7 +58,10 @@ All audit and fix state lives in `.app-standards/audit.json` in the project root
       "note": ""
     }
   ],
-  "unverified": ["Screen reader testing (manual)"]
+  "unverified": ["Screen reader testing (manual)"],
+  "coverage": [
+    { "section": 1, "elementTypes": ["buttons", "cards", "tags"], "status": "issues", "note": "2 findings" }
+  ]
 }
 ```
 
@@ -83,7 +86,7 @@ All audit and fix state lives in `.app-standards/audit.json` in the project root
    - **Agent mode:** delegate to the `standards-reviewer` agent in audit mode, in the foreground. It returns findings as JSON.
    - **Chat mode:** run `scripts/lint.js --scan <project>` from this skill's directory (or `scripts/lint.sh` without Node), then work through `verification-checklist.md` section by section.
 4. **Every finding needs evidence:** the file, the line, and the exact text (or exact missing element) that breaks the rule. Drop any finding without evidence. Never record a finding from memory or assumption.
-5. Number findings `F1`, `F2` and so on, assign severity and section, and write the file with every finding `open`.
+5. Number findings `F1`, `F2` and so on, assign severity and section, and write the file with every finding `open`. Record `coverage`, one entry for each of the 15 sections, with the element types checked and whether the section had issues, passed, or couldn't be verified.
 6. Report a summary: findings per severity, tags audited, unverified checks, and whether the audit was independent (`true` only in agent mode). Then give information on every topic: each of the 15 sections and each element type (buttons, inputs, tags, cards, toasts, tables, navigation, images, and so on), with what was found or a note that it was checked and passed. Never leave a topic out.
 
 Search thoroughly: check every instance of each element type across every page and screen, not a sample.

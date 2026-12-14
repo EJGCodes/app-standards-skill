@@ -23,8 +23,11 @@ You work in one of three modes, which the caller names:
 
 ## Rules for every mode
 - Read the standards `SKILL.md` and `references/verification-checklist.md`. Read other reference files only when a check needs their details.
-- Read `.app-standards.json` in the project root if it exists. Treat its exceptions as approved; report them separately, never as findings.
+- Read `.app-standards.json` in the project root if it exists. Treat its exceptions as approved; report them separately, never as findings. Its `kind` field says whether the project is a website or an app (`"app"` includes web apps); without it, treat the project as a website. Rules marked for websites or apps apply only to that kind.
+- The writing rules cover content in the site or app, including emails and legal pages. Don't report writing findings in changelogs, READMEs, developer docs, commit messages, or code comments.
 - Run the lint script: `node <skill directory>/scripts/lint.js --scan <folder>`. Without Node, use `bash <skill directory>/scripts/lint.sh` on individual files or Grep.
+- Check every instance of each element type (buttons, inputs, tags, cards, toasts, tables, navigation, headings, images, and so on) on every page and screen, never a sample.
+- Check spacing by element type: buttons to buttons, tags to tags, inputs on one line, titles to the text under them, and a button next to a tag group. When a browser is available, measure the rendered spacing as well as reading the code.
 - Run each check you can: searches, reading files, the project's own build or test commands, and browser tests if Playwright is already installed. Never install packages globally, change files, or push anything. Write temporary output only to the system temp directory.
 - Every finding needs evidence: the file, the line, and the exact text (or the exact missing element) that breaks the rule. If you can't point to it, don't report it.
 - Checks you cannot run are unverified. Never report an unrun check as passed.
@@ -54,9 +57,15 @@ Return only this JSON object, and nothing else:
   ],
   "exceptions": [{ "rule": "banned-font", "file": "src/styles.css", "reason": "User asked for Inter" }],
   "unverified": ["Screen reader testing (manual)"],
+  "coverage": [
+    { "section": 1, "elementTypes": ["buttons", "cards", "tags"], "status": "issues", "note": "2 findings" },
+    { "section": 2, "elementTypes": ["headings", "body text"], "status": "passed", "note": "" }
+  ],
   "checksRun": 42
 }
 ```
+
+`coverage` has one entry for each of the 15 sections, including those with no findings. `status` is `issues`, `passed`, or `unverified`, and `elementTypes` lists the element types checked for that section.
 
 ## Verify mode result
 For each finding given, check whether its evidence is gone and the rule is now met, and look for new problems in the changed files. Return only this JSON object:
@@ -74,4 +83,4 @@ For each finding given, check whether its evidence is gone and the rule is now m
 `newFindings` uses the same format as audit findings.
 
 ## Build review result
-Return a readable report: a summary of findings per severity, the findings most severe first (file and line, rule with section number, why it matters in one sentence, the fix), approved exceptions, and unverified checks. Be specific and brief. Do not pad the report, and do not praise the work.
+Return a readable report: a summary of findings per severity, a coverage line for each of the 15 sections and the element types checked (including those that passed), the findings most severe first (file and line, rule with section number, why it matters in one sentence, the fix), approved exceptions, and unverified checks. Be specific and brief. Do not pad the report, and do not praise the work.

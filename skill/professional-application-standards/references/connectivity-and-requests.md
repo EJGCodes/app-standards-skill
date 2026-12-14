@@ -3,7 +3,7 @@
 Read this before building anything that talks to a server or an API, saves the user's work, or takes payments. These rules apply to websites, web apps, and desktop and mobile apps alike.
 
 ## Connection Loss and Network Changes
-- Detect when the connection drops and show the offline notice (see `ux-patterns.md`). Content that has already loaded stays visible and usable.
+- Detect when the connection drops and show the offline notice (see `notices-and-toasts.md`). Content that has already loaded stays visible and usable.
 - Save the user's unsent work (form drafts, unsent posts, and other queued actions) on the device so it survives a closed tab or app: IndexedDB on the web, and the app's local storage in native apps. Tell the user what is waiting to send.
 - Keep that saved work hidden from the user and protected from editing as far as the platform allows. On the web, encrypt it with the Web Crypto API (AES-GCM) using a non-extractable key, so the browser's developer tools show only unreadable data, and discard any entry that fails its integrity check. In native apps, encrypt it with a key held in the Keychain or Keystore.
 - Delete saved work once it has been sent, on logout, and when it expires (lifetimes in `ux-patterns.md`).

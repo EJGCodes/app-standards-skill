@@ -1,6 +1,6 @@
 # Forms and Data
 
-Read this before building any form, input, data display, or database schema.
+Read this before building any form, input, data display, or database schema. Form result toasts are in `notices-and-toasts.md`.
 
 ## Input Reference
 
@@ -33,9 +33,8 @@ Read this before building any form, input, data display, or database schema.
 - A checkbox or radio and its label share one generous click area. Clicking a label focuses or toggles its control, with no dead space between them.
 - Fields that aren't for signing in (such as search) never use reserved names like `password`, so password managers don't offer to fill them. One-time code fields use `autocomplete="one-time-code"` and always accept pasting.
 - Set `background-color` and `color` explicitly on native `<select>` elements, which avoids a dark-mode contrast bug on Windows.
-- One input per line. The only exception is closely related fields in a form (first and last name, or city, state, and ZIP), which may share a line with 24 px between them.
+- One input per line. The only exception is closely related fields in a form (first and last name, or city, state, and ZIP), which may share a line (see `spacing.md` for the gap).
 - Explainer text for an input sits below the input, as one short, plain sentence with no commas. Explanations for checkboxes stay within 2 lines.
-- Dropdowns keep their chevron 12 to 16 px from the right edge.
 - Input and textarea text is never smaller than 16px (smaller text makes iPhones zoom the page on focus).
 - Every field brings up the keyboard that fits it on touch devices (`inputmode`, `type`, and `enterkeyhint`), and handles input the way the field needs it.
 - Capitalization fits the field: `autocapitalize="words"` for names, `"sentences"` for messages, and `"none"` with `autocorrect="off"` and `spellcheck="false"` for emails, usernames, URLs, and codes. Fields for codes whose letters are always uppercase (such as two-factor backup codes or voucher codes) convert letters to uppercase as the user types or pastes.
@@ -106,13 +105,7 @@ While a form is submitting:
 - A spinner appears in the middle of the screen, not inside the button.
 - Like every loader, the tint and spinner wait 150 to 300 ms before appearing, so fast submissions show nothing, and once shown they stay at least 300 to 500 ms.
 - Set `aria-busy` on the form and announce that it is submitting through a live region. Focus stays where it was.
-- When the response arrives, the tint and spinner fade away, and the result replaces them: the next page, or a form result toast (below) plus any errors beside their fields.
-
-## Form Result Toasts
-- Every form-level outcome shows a toast from the top of the screen: a failed submission, a payment that didn't go through, a successful save when the user stays on the page, and similar results for the form as a whole.
-- An error toast gives a short, semi-generic summary and the next step, such as "Your payment didn't go through. Check your card details and try again." It never lists each field's error or shows raw error codes.
-- Errors for individual fields still appear beside their fields, and focus still moves to the first one. The toast adds the summary; it never replaces them.
-- Toasts follow the toast rules in `ux-patterns.md`.
+- When the response arrives, the tint and spinner fade away, and the result replaces them: the next page, or a form result toast (see `notices-and-toasts.md`) plus any errors beside their fields.
 
 ## Error Shake
 An input shakes briefly when something the user did in it is wrong. It is on by default. The user can turn it off for a project, recorded as an exception for the rule `"error-shake"` (see `project-file.md`).

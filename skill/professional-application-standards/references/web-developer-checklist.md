@@ -1,6 +1,6 @@
 # Web Developer Checklist
 
-Read this before building any [Web] project. It holds the implementation details for the web rules in SKILL.md. The final section lists tasks only the human builder can do; copy every applicable one into the delivery summary under "Builder launch tasks."
+Read this before building any [Web] project. It holds the implementation details for the web rules in SKILL.md. URLs, page titles, crawlability, structured data, sitemaps, link previews, and multilingual pages are in `seo.md`. The final section lists tasks only the human builder can do; copy every applicable one into the delivery summary under "Builder launch tasks."
 
 ## Links
 - External links always open in a new tab.
@@ -26,52 +26,6 @@ Rules:
 - Each subdomain follows every rule in this skill (headers, robots.txt, error pages).
 - Claude cannot create DNS records. Configure the code, and list the DNS steps under Builder launch tasks.
 
-## URLs and Page Organization
-- URLs are lowercase, use hyphens, describe the page, and stay shallow (`/guides/pricing`, not `/p?id=82`).
-- Never use a trailing slash. 301-redirect any trailing slash URL (`/about/`) to its clean version (`/about`). The home page (`/`) is the only exception.
-- Pages never show file extensions (`.html`, `.php`, `.aspx`). Configure the host or framework to serve clean paths, and 301-redirect extension URLs to clean ones.
-- Standard machine-readable files and downloads keep their extensions: robots.txt, sitemap.xml, humans.txt, security.txt, site.webmanifest, favicon.ico, RSS feeds, and downloadable files such as PDF invoices.
-- Choose www or non-www and 301-redirect the other version.
-- Every page has a canonical tag pointing to its own clean URL.
-- Moved pages 301-redirect straight to the new address, with no chains.
-- Every page is linked from at least one other page.
-- Breadcrumbs on pages more than two levels deep, with BreadcrumbList structured data.
-- Page titles (the browser tab) follow the format "Site Name - Page Name", with the page name one or two words at most (such as "Acme - Pricing"), so the title fits the tab cleanly. The home page uses the site name alone. Titles stay about 60 characters or fewer; meta descriptions stay about 155 characters or fewer; both are unique per page and describe the page accurately.
-
-## Crawlability
-- Public pages are server-rendered or statically generated.
-- Navigation uses real `<a href>` links, never click handlers.
-- Important content is in the HTML on page load, not only behind tabs, accordions, or other interactions.
-- `noindex` on account, cart, checkout, search results, error pages, and other private or utility pages.
-- robots.txt blocks private, account, and admin routes and points to the sitemap.
-- Never hide text with CSS (or any other trick) for search engines to read. Content collapsed in tabs and accordions for readers is fine.
-
-## AI Search
-- Google's AI features (AI Overviews and AI Mode) use the same ranking and quality systems as regular Search, so the SEO rules here are what make a page eligible for them.
-- Don't add `llms.txt` files, AI-specific markup, or Markdown copies for Google, and don't split content into small chunks or rewrite it for AI systems. Google ignores these.
-- Add an `llms.txt` file or similar only when the user asks for it for another service that uses it.
-
-## Structured Data (JSON-LD)
-Use JSON-LD only, never microdata. Never put placeholder values in structured data, Open Graph tags, or any other machine-readable data. Add a type only when the page actually shows that content:
-
-| Page | Type |
-|---|---|
-| Home page | Organization or LocalBusiness, WebSite |
-| Pages with breadcrumbs | BreadcrumbList |
-| Product pages | Product (with Offer) |
-| Blog posts and articles | Article or BlogPosting |
-| Events | Event |
-| Videos | VideoObject |
-| Apps and software | SoftwareApplication |
-| Recipes | Recipe |
-
-- Every value must match the visible content exactly.
-- Leave out unconfirmed fields. Never publish placeholders.
-- Review and rating markup only for real reviews shown on the page.
-- No FAQPage or HowTo markup for Google: Google no longer shows FAQ rich results (since May 2026) or HowTo rich results. FAQ pages themselves are still fine, and existing markup does no harm.
-- Articles and blog posts include `datePublished`, plus `dateModified` once revised, and an `author` only when it is a real person or organization the user named.
-- Validate with Google's Rich Results Test and the Schema Markup Validator.
-
 ## Language Switching
 These apply to native apps as well as websites.
 - Start in the device or browser language when the app supports it, and fall back to the default language otherwise.
@@ -80,31 +34,6 @@ These apply to native apps as well as websites.
 - Dates, times, numbers, and currency follow the chosen language's formats.
 - Right-to-left languages (such as Arabic and Hebrew) flip the layout with `dir="rtl"` and logical CSS properties (`margin-inline-start` instead of `margin-left`).
 - Text can grow by 30% or more in other languages without breaking the layout.
-
-## Multilingual Sites
-- Each language has its own URL (such as `/es`).
-- Add `hreflang` tags for every language version, plus `x-default`.
-- Set the correct `lang` attribute on every page.
-- Choose the starting language from the browser's language settings (the `Accept-Language` header on the server, `navigator.languages` in the browser). Never choose it by IP address or location, and always show a visible way to change it.
-
-## Sitemap
-- Generated automatically at build time.
-- Lists only canonical, indexable URLs, with accurate `lastmod` dates.
-- Referenced in robots.txt.
-- Over 50,000 URLs: split into multiple sitemaps with a sitemap index.
-
-## Open Graph
-**Every [Public] page:**
-- `og:title`, `og:description`, `og:url`, `og:type` and `og:site_name`.
-- `og:image` at 1200×630 with `og:image:alt`.
-- `twitter:card` set to `summary_large_image`.
-
-**Multi-user content sharing apps:** every shareable item (post, profile, listing) gets its own server-rendered tags built from that item's content.
-- The preview image is the item's own image. When it has none, use the site's default image.
-- When an image is uploaded, crop and resize a copy to 1200×630 on the server for previews, keeping the original untouched.
-- Generate custom per-item preview images only when the builder asks for them.
-
-**Privacy:** private, unlisted, deleted, and logged-in-only content never appears in Open Graph tags. Those URLs fall back to generic site tags.
 
 ## Public Files
 **humans.txt** (every [Public] site):

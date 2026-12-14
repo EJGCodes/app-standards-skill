@@ -1,6 +1,6 @@
 # Layout Patterns
 
-Read this before laying out any page or app shell. The navbar and footer are in `navigation.md`. People expect a product to work the way the other products they use already work (Jakob's law). Follow the standard layout for the app type and the standard placement for each element. Any layout that departs from these standards requires the user's approval.
+Read this before laying out any page or app shell. The navbar and footer are in `navigation.md`, and spacing values in `spacing.md`. People expect a product to work the way the other products they use already work (Jakob's law). Follow the standard layout for the app type and the standard placement for each element. Any layout that departs from these standards requires the user's approval.
 
 ## Layout by App Type
 
@@ -35,14 +35,9 @@ The layout stays put when content loads, changes, or moves:
 - Banners, notices, and toasts overlay the page instead of pushing it down.
 - **[Web]** Cumulative Layout Shift stays in the "good" range (see `web-developer-checklist.md`).
 
-## Spacing Between Elements
-- Check spacing by element type, not by section: buttons to buttons, tags to tags, inputs to inputs, and so on, each consistent across the whole app.
-- Different kinds of elements are separated more than elements of the same kind. A button next to a group of tags sits at least 24 px from them, so it never looks like one of them.
-- Defaults: 12 px between buttons, 8 px between tags, 24 px between inputs on the same line, and 12 px between a title and the text under it.
-
 ## Hero Sections
+- Spacing between hero elements is in `spacing.md`.
 - A clear order: the H1 is the largest text on the page, then the tagline, then one or two buttons, then the visual (below or beside the text).
-- Spacing: 16 px from the H1 to the tagline, 32 px from the tagline to the buttons, and 48 px from the buttons to the visual. On wide screens, the visual may sit beside the text instead.
 
 ## Go Back Links
 - A "go back" link or button always sits in the same spot: the top left of the content, above the page title.

@@ -116,7 +116,7 @@ gate_checks() {
   fi
   case "$EXT" in
     .md|.html|.htm|.jsx|.tsx|.vue|.svelte|.astro|.mdx|.js|.ts|.mjs|.cjs)
-      [ "$DEVDOC" -eq 0 ] && add_heading vague-title "Vague or dramatic section title (Section 7, see writing.md)" "$VAGUE" ;;
+      [ "$DEVDOC" -eq 0 ] && add_heading vague-title "Vague or dramatic section title (Section 7, see titles-and-headings.md)" "$VAGUE" ;;
   esac
 }
 
@@ -201,7 +201,17 @@ $(printf '%s\n' "$hits" | sed 's/^/    line /')"
       fi ;;
   esac
   case "$EXT" in
-    .html|.htm|.jsx|.tsx|.vue|.svelte|.astro|.mdx)
+    .html|.htm|.jsx|.tsx|.vue|.svelte|.astro|.mdx|.js|.ts|.mjs|.cjs)
+      if ! excepted button-ellipsis; then
+        hits="$(grep -nE -- "<(button|Button)([[:space:]>]|$)|role[[:space:]]*=[[:space:]]*[\"']button[\"']" "$FILE" 2>/dev/null \
+          | grep -E -- "[>}][^<>{}]*(…|\.\.\.)[[:space:]]*(<|$)" | head -5 | cut -c1-130)"
+        [ -n "$hits" ] && REPORT="$REPORT
+  [button-ellipsis] Button label ending with an ellipsis (Section 7)
+$(printf '%s\n' "$hits" | sed 's/^/    line /')"
+      fi ;;
+  esac
+  case "$EXT" in
+    .html|.htm|.jsx|.tsx|.vue|.svelte|.astro|.mdx|.js|.ts|.mjs|.cjs)
       if ! excepted title-tooltip; then
         hits="$(grep -nE -- "<[A-Za-z][A-Za-z0-9.-]*[^>]*[[:space:]]title[[:space:]]*=[[:space:]]*[\"'{]" "$FILE" 2>/dev/null \
           | grep -vE -- "<(title|abbr|iframe|link|frame|style|meta|svg|html|head|input)([[:space:]>/]|$)" | head -5 | cut -c1-130)"

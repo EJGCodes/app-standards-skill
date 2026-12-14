@@ -4,12 +4,30 @@ Run every applicable check before delivering a build. Skip checks whose applicab
 
 Use Playwright where available, running visual and interaction checks in Chromium, Firefox, and WebKit. Where no browser is available, run the static checks and list the rest under "Unverified checks" in the delivery summary. Never report an unrun check as passed.
 
+## Contents
+- [1. Color and Visual Style](#1-color-and-visual-style)
+- [2. Typography](#2-typography)
+- [3. Layout and Responsiveness](#3-layout-and-responsiveness)
+- [4. Icons, Images, and Media](#4-icons-images-and-media)
+- [5. Motion, Loading, and Interaction](#5-motion-loading-and-interaction)
+- [6. Forms and Input](#6-forms-and-input)
+- [7. Writing and Content](#7-writing-and-content)
+- [8. Navigation, Structure, and Search](#8-navigation-structure-and-search)
+- [9. Accessibility and Theming](#9-accessibility-and-theming)
+- [10. Legal, Privacy, and Compliance](#10-legal-privacy-and-compliance)
+- [11. Security](#11-security)
+- [12. Performance and Reliability](#12-performance-and-reliability)
+- [13. Web Compatibility and Delivery](#13-web-compatibility-and-delivery)
+- [14. Accounts, Sign-In, and Onboarding](#14-accounts-sign-in-and-onboarding)
+- [15. Components](#15-components)
+- [Trials and Subscriptions](#trials-and-subscriptions)
+
 ## 1. Color and Visual Style
 - Search all CSS and class names for `box-shadow`, `text-shadow`, `drop-shadow(`, Tailwind `shadow` and `ring` classes, `linear-gradient(`, `radial-gradient(`, and `conic-gradient(`. Expect zero results, except shadows the operating system draws, loaders, soft overlays behind text on images, and the landing page gradient.
 - Confirm focus rings use `outline`, not `box-shadow`.
 - Search for colored `border-left`, `border-inline-start`, `border-top`, and `border-right` strips on any element. Expect zero, apart from the underline under an active tab.
 - List every color token. Confirm one main color with a single shade scale, roughly balanced at 60% neutral backgrounds, 30% main color surfaces, and 10% accent, with all remaining colors being neutrals, semantic status colors, or official brand colors on provider buttons and brand logos.
-- Confirm only tags (with colored backgrounds, under their text) and numbered notification badges are used, and no chips. Remove any tag that doesn't tell the user something they need.
+- Confirm only tags (with colored backgrounds, under their text) and badges on buttons or icons are used, and no chips. Confirm notification badges show a number once there is more than one, with a maximum such as "99+". Remove any tag that doesn't tell the user something they need.
 - Confirm all corner radii come from the defined radius scale.
 - Confirm the user chose the accent color, or that the choice and reason were stated when the user didn't answer.
 - Confirm nested elements have a radius no larger than their parent's.
@@ -18,7 +36,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm text buttons are pill-shaped (never full circles), inputs use about 8 px, cards about 12 to 16 px, and nothing beyond icon buttons, tags, notification badges, toggles, and avatars is fully round.
 
 ## 2. Typography
-- Confirm nothing sits under the app's name in a vertical navbar or side menu, helpful section text sits at the bottom of its section, and no button label ends with an ellipsis.
+- Confirm nothing sits under the app's name in a vertical navbar or side menu or under the title of an app's welcome screen, helpful section text sits at the bottom of its section, and no button label ends with an ellipsis.
 - Confirm section and card titles are 2 to 4 words (hero headlines up to 9), with no exaggerated adjectives or corporate jargon, and no low-value subtitle directly under a page title.
 - Search all `font-family` declarations and font files for every banned font name in `typography.md`. Expect zero results.
 - Confirm no more than two typefaces are loaded, and monospace appears only on code, codes, keys, and IDs.
@@ -80,7 +98,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm hover, pressed, focus-visible, disabled, and loading states all render.
 - Edit a form, navigate away, and confirm an unsaved-changes warning appears.
 - Confirm all opt-in checkboxes default to unchecked, and Accept/Reject or Confirm/Decline buttons have equal visual weight.
-- Load each page fresh. Confirm nothing appears except the allowed notices in `ux-patterns.md`, in their defined form.
+- Load each page fresh. Confirm nothing appears except the allowed notices in `notices-and-toasts.md`, in their defined form.
 - Paste into every field, including passwords. Confirm paste works.
 - Go offline mid-action. Confirm the offline notice appears, and the action is saved encrypted on the device and retried when the connection returns.
 - For every button, link, card, input, and icon button, confirm the styles define hover, pressed (`:active`) and `:focus-visible` states, plus disabled and loading where they apply, matching the interaction state table in `components.md`. Hover, press, and tab to each in the browser and confirm a visible response.
@@ -142,7 +160,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - **[Backend]** Review the schema. Confirm UTC `timestamptz` dates, no floating-point money, consistent naming, constraints, and migrations for every change.
 - Search all visible text for `·`, `•`, `⋅`, `&middot;`, `&bull;`, and ` | ` used as separators. Expect zero.
 - For every title or introduction that states a number ("4 steps"), count the items that follow. Confirm they match.
-- List every section title. Confirm none is on the banned list in `writing.md` and each describes its actual content.
+- List every section title. Confirm none is on the banned list in `titles-and-headings.md` and each describes its actual content.
 - Confirm visible text uses curly quotes and apostrophes, and brand and product names carry `translate="no"`.
 - Confirm every general message opening ("Something went wrong.") is followed by a specific cause and next step.
 - Confirm prices in each context use the same number of decimal places.
@@ -299,7 +317,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Count the steps to cancel, delete the account, and request data deletion. Confirm each is no more than sign-up took (excluding one re-authentication and one confirmation) and none requires contacting support.
 
 ## 15. Components
-- Confirm only tags (colored background, under their text, icons in the tag's text color) and numbered notification badges are used, and no chips.
+- Confirm only tags (colored background, under their text, icons in the tag's text color) and badges on buttons or icons are used, and no chips.
 - Trigger each kind of toast and confirm its position by type, the card color (never pastel), about 8 px radius, about 400 ms fades, success toasts closing about 4 seconds after fading in, and a close button whose highlight covers the toast's full height.
 - Confirm the navbar's active-item highlight fills the navbar's full height, and that status text such as "Copied" appears under its button without shifting the layout.
 - Confirm dashed borders are thin and match the input border color.

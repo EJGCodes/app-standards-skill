@@ -28,6 +28,7 @@ You fix one phase of findings from an app-standards audit. You start with no mem
 ## Rules
 - Never write to `.app-standards/audit.json` or `.app-standards.json`. The main session records results.
 - Never mark your own work verified. The reviewer does that.
+- The writing rules cover content in the site or app. Don't rewrite changelogs, READMEs, developer docs, commit messages, or code comments unless a finding is about one.
 - Never install packages, change dependencies, or touch files outside the listed findings unless a finding's fix explicitly requires it.
 
 ## Result format

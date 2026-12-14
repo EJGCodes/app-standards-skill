@@ -1,6 +1,6 @@
 # Typography
 
-Read this before choosing any font or styling any text, including titles. For fonts, use one from the Approved list, a font the user specifies, or a font that passes every Font Criteria rule.
+Read this before choosing any font or styling any text. Titles and headings are in `titles-and-headings.md`. For fonts, use one from the Approved list, a font the user specifies, or a font that passes every Font Criteria rule.
 
 ## Banned Fonts
 
@@ -60,22 +60,6 @@ All are open-licensed and work across platforms when self-hosted.
 - **[Web]** `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs, with fallbacks for browsers that don't support them.
 - Left-align any text longer than three lines (align to the start in right-to-left languages). Center only short text: headings, hero taglines, short empty-state messages, and buttons.
 - Italics only for titles of works, foreign terms, and quotations. Never italics for emphasis.
-- Text under a heading only when it adds information found nowhere else on the page, never a summary that repeats the heading.
-- No eyebrow labels (small text or badges above a heading), including on timelines and numbered cards.
-- No double-accented phrases: at most one word per title may differ in color, size, or rotation, and only by choice, never by default.
 - No orphan words: never single out words from normal text for emphasis, never split a headline word by word, and never strand one word on the last line.
 
-## Titles
-
-- A title (page, section, card, or navbar label) fits on one line on typical displays.
-- On small displays (under 768 px), a title may wrap to two lines at most. Never three.
-- Never cut a title off with an ellipsis.
-- Section and card titles are 2 to 4 words. Hero headlines may run up to 9 words.
-- Titles state plainly what follows. No exaggerated adjectives ("revolutionary," "ultimate," "seamless") and no corporate jargon that makes something sound bigger than it is.
-- Don't put a low-value subtitle directly under a page title. If the instructions or information are needed at all, they go in their own element or card, separate from the title. Hero sections are the exception: their subtitle is the tagline.
-- In apps with a vertical navbar or side menu, nothing appears under the app's title or name in that menu: no subtitle, tagline, or description.
-- When supporting text for a section is genuinely helpful, it goes at the bottom of the section, after its content, never at the top under the heading. Hero taglines stay directly under the H1.
-- Spacing: 12 px between a title and the text directly under it (16 px under the H1).
-- Shrink title sizes slightly on small screens with `clamp()`.
-- Titles that come from users or data (a long product name) may wrap to two lines inside cards, and the card leaves room so nothing overlaps.
-- Section titles describe the actual content (see `writing.md` for banned vague titles).
+Title and heading rules, including the text around them, are in `titles-and-headings.md`.

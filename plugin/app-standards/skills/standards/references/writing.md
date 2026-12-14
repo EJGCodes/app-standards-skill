@@ -1,6 +1,6 @@
 # Writing
 
-Read this before writing any content, labels, messages, or emails. These rules apply to content in the site or app: visible content, email templates, and legal pages. They don't apply to changelogs, dev logs, READMEs, commit messages, code comments, or developer docs unless the user asks, nor to the delivery summary or chat messages after the build.
+Read this before writing any content, labels, messages, or emails. Titles and headings are in `titles-and-headings.md`, and article rules in `seo.md`. These rules apply to content in the site or app: visible content, email templates, and legal pages. They don't apply to changelogs, dev logs, READMEs, commit messages, code comments, or developer docs unless the user asks, nor to the delivery summary or chat messages after the build.
 
 ## Lists, Case, and Punctuation
 - Use the Oxford comma before the last item in a list of three or more ("red, white, and blue"), unless the user says otherwise.
@@ -49,27 +49,10 @@ Every call to action, button, and instruction names the action or the outcome.
 - Avoid numbers in section titles. Write "The Components," not "The Six Components."
 - A number in an introduction must match the number of items that follow.
 
-## Articles and Long-Form Content
-These apply to articles, blog posts, guides, and documentation.
-- Show a byline with the real author's name, only when the user names one. Never invent authors or credentials.
-- Show the published date, and a "last updated" date whenever the content is revised.
-- Add a table of contents to articles with 5 or more sections, or over about 1,500 words.
-- The main topic appears naturally in the title, the H1, and the first paragraph. Never repeat keywords to stuff them in.
-- Keep it readable: sentences averaging about 15 to 20 words, and paragraphs of 2 to 4 sentences.
-- Link factual claims to their sources.
-- Length comes from the topic, never from a word count target (see Content Volume).
-
 ## Phrasing Patterns to Avoid
 - No "X, not Y" contrasts ("Built for teams, not individuals") and no "X beats Y" lines ("Simple beats clever"). State the point directly.
 - No strings of short sentences or fragments ("Fast. Simple. Secure.") where a list, cards, or a visual would explain it better.
 - No instructions split into several short sentences when one sentence would do.
-
-## Section Titles
-Section titles describe the actual content, ideally as a specific statement or a "how" or "what" question about it.
-
-**Good:** "How billing works," "What's included in the Pro plan," "Plans and pricing," "Setting up your first project."
-
-**Banned:** "Why it matters," "Why it helps," "Why this matters," "The problem," "The solution," "The bottom line," "Under the hood," "What makes us different," "Here's the thing," "The big picture," "The magic," "Behind the scenes," "Let's dive in," and other titles that could sit above any content.
 
 ## Truthfulness
 - All content must be truthful about the site.

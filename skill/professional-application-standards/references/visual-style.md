@@ -1,6 +1,6 @@
 # Visual Style
 
-Read this before choosing colors or styling any surface, border, badge, or effect. These rules apply to every component and page, except where Exempt Elements says otherwise.
+Read this before choosing colors or styling any surface, border, tag, or effect. These rules apply to every component and page, except where Exempt Elements says otherwise. Spacing is in `spacing.md`.
 
 ## Color
 - One main color, usually the user's brand color. Use lighter and darker shades of that one hue instead of a second color, unless the user specifies another.
@@ -38,27 +38,25 @@ Read this before choosing colors or styling any surface, border, badge, or effec
 | Icon-only buttons, tags, notification badges, toggles, and avatars | Fully rounded (icon-only buttons, badges, and avatars may be circles) |
 | Text inputs, dropdowns, and text areas | About 8 px |
 | Menus, popovers, and tooltips | About 8 to 12 px |
+| Toasts | About 8 px on corners away from the screen edge |
 | Cards | About 12 to 16 px |
 | Modals and sheets | About 16 to 24 px |
 
 - Never round every element the same way. Cards, panels, tables, and images (other than avatars) are never fully rounded.
 - A child element's radius is never larger than its parent's. When elements are nested with padding between them, make the curves concentric: inner radius = outer radius minus the padding (never below zero).
 
-## Spacing
-- Use a spacing scale in 4 or 8 px steps, and take every margin, padding, and gap from it.
-- Leave clear space between text, icons, and buttons, following standard spacing conventions.
-- Keep spacing consistent across elements of the same type.
-- Spacing is symmetric: equal space above and below each section, and equal margins on the left and right of each section and its content.
-- Where it fits the layout, use one `gap` value so items (such as buttons and cards) have the same space between them horizontally and vertically.
-
 ## Tags, Badges, and Chips
 These are three different things:
 - **Tags** label an item with a category, topic, or status, such as "Design" on a post or "Shipped" on an order. They are allowed.
   - Tags have a colored background (a tonal shade from the main color's scale, or a status color) with darker text of the same hue, never just a colored border.
   - Tags sit under the text they describe, never on the same line.
+  - In a table, a tag may sit in its own column (such as Status), with nothing but the tag in that cell.
   - Icons inside a tag (such as its remove X) use the tag's own text color: a blue tag never has a red X.
   - A "New" tag appears only when the item really is new, and disappears after a set time. Tags on posts must mean something, such as real categories.
-- **Badges** are small markers on top of something else. Only notification badges are allowed: a dot on an icon (such as the bell) that shows the count of new items. A badge always shows its number.
+- **Badges** are small markers on a button or icon that show something new, such as a dot on the bell. They are allowed only for that purpose, never as decoration.
+  - A badge may be a plain dot with no number.
+  - Notification badges show a number once there is more than one notification. A single notification may show as a plain dot. Badges for other things, such as new messages or likes, may stay a plain dot.
+  - Numbers have a maximum: past it, the badge shows the maximum with a plus, such as "99+" (or "9+" where space is tight).
 - **Chips** are small interactive pills, such as removable filters or selectable options. They are banned. Use checkboxes, a dropdown, or a segmented control instead.
 - No decorative pills, and no highlighter pills (colored rounded backgrounds behind words in text or titles).
 

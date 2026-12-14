@@ -21,6 +21,7 @@ The lint script runs after every file Claude edits and reports possible rule vio
 | `encoded-asset` | Images or fonts encoded into the code as `data:` strings, and pasted SVG icon drawings |
 | `vercel-config` | A `vercel.json` that isn’t valid JSON, lacks the `$schema` line, or uses legacy properties |
 | `transition-all` | `transition: all`, which animates properties that were never meant to move |
+| `button-ellipsis` | Button labels ending with an ellipsis (`…` or `...`), such as "Import file…" |
 | `title-tooltip` | The HTML `title` attribute used as a tooltip. Runs only when the project file sets `"kind": "app"`, since websites use browser tooltips |
 | `outline-removed` | A removed focus outline, which needs a visible replacement |
 | `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |

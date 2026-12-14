@@ -273,7 +273,7 @@ const CHECKS = [
   },
   {
     id: 'vague-title',
-    label: 'Vague or dramatic section title (Section 7, see writing.md)',
+    label: 'Vague or dramatic section title (Section 7, see titles-and-headings.md)',
     ext: new Set([...MARKUP_EXT, '.md']),
     test(line) {
       if (!HEADING_RE.test(line)) return [];
@@ -348,7 +348,7 @@ const CHECKS = [
   },
   {
     id: 'uneven-spacing',
-    label: 'Uneven spacing: top and bottom, left and right, or horizontal and vertical gaps differ (Section 3, see visual-style.md)',
+    label: 'Uneven spacing: top and bottom, left and right, or horizontal and vertical gaps differ (Section 3, see spacing.md)',
     ext: CODE_EXT,
     test(line) {
       return unevenSpacing(line) ? ['uneven spacing'] : [];
@@ -360,6 +360,16 @@ const CHECKS = [
     ext: CODE_EXT,
     test(line) {
       return /\btransition(?:-property)?\s*:\s*all\b/i.test(line) || /\btransition(?:Property)?\s*:\s*["'`]all\b/.test(line) || (CLASS_CONTEXT_RE.test(line) && /(?:^|[\s"'`{])(?:[\w-]+:)*transition-all(?=$|[\s"'`}])/.test(line)) ? ['transition all'] : [];
+    }
+  },
+  {
+    id: 'button-ellipsis',
+    label: 'Button label ending with an ellipsis (Section 7, see writing.md)',
+    ext: MARKUP_EXT,
+    test(line) {
+      if (!/<(button|Button)\b|role\s*=\s*["']button["']/.test(line)) return [];
+      const m = line.match(/[>}]([^<>{}]*?(?:…|\.\.\.))\s*(?:<|$)/);
+      return m ? [m[1].trim()] : [];
     }
   },
   {

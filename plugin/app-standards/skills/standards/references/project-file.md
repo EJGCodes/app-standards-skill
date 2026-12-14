@@ -96,6 +96,7 @@ Record an exception only when the user explicitly asks for something a rule bans
 | `encoded-asset` | Images or fonts encoded as `data:` strings, and pasted SVG icon drawing data |
 | `vercel-config` | A `vercel.json` that is not valid JSON, lacks the `$schema` line, or uses legacy properties |
 | `transition-all` | `transition: all` or `transition-property: all` |
+| `button-ellipsis` | Button labels ending with an ellipsis (`…` or `...`), such as "Import file…" |
 | `title-tooltip` | The HTML `title` attribute used as a tooltip. Runs only when the project file sets `"kind": "app"`, since websites use browser tooltips |
 | `outline-removed` | `outline: none` or `outline: 0`, which needs a visible `:focus-visible` replacement |
 | `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |

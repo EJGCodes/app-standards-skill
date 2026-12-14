@@ -1,6 +1,6 @@
 # Components
 
-Read this before building buttons, cards, bento grids, timelines, tooltips, or download buttons. Every component also follows `visual-style.md` and `typography.md`. Navbar controls are in `navigation.md`, icons in `icons-and-media.md`, and the theme toggle in `accessibility-and-theming.md`.
+Read this before building buttons, cards, bento grids, timelines, tooltips, or download buttons. Toasts and edge popouts are in `notices-and-toasts.md`. Every component also follows `visual-style.md` and `typography.md`. Navbar controls are in `navigation.md`, icons in `icons-and-media.md`, and the theme toggle in `accessibility-and-theming.md`.
 
 ## Interaction States
 
@@ -31,7 +31,7 @@ Every interactive element has every state below that applies to it. A component 
 
 ### Structure
 - Cards that display information match the page background (or a neutral surface) with a border, and follow the color rules in `visual-style.md`. Never pastel or pale tinted card backgrounds.
-- Content made of a title and more than 2 lines of text is shown as cards, organized in a grid or list, never as plain stacked paragraphs.
+- Content made of a title and more than 2 lines of text is shown as cards (long-form pages are exempt; see `titles-and-headings.md`), organized in a grid or list, never as plain stacked paragraphs.
 - Cards rarely contain only a heading and text. Use a text-only card only when the layout calls for simple cards. Most cards include a visual: a small icon from the project's icon set, an image, or an animated or interactive visual of what the card's text describes.
 - When the user hasn't provided visuals, fill the space with free stock images and animated or interactive cards instead of large blocks of text. Every visual shows what the card is about; decorative filler is still banned (`icons-and-media.md`).
 - Images use one fixed aspect ratio across a group (16:9 or 4:3), fill their area with `object-fit: cover` without stretching, and have alt text. When an item has no image, show a relevant icon in the same space.
@@ -48,7 +48,6 @@ Every interactive element has every state below that applies to it. A component 
 ### Grids
 - Use CSS grid with `repeat(auto-fill, minmax(<min>, 1fr))` so columns adjust to the available width.
 - Cards in a row are the same height. Make each card a flex column and push the actions to the bottom with `margin-top: auto`, so actions line up even when the text above them differs in length.
-- Use the same gap between cards as the spacing scale defines for grids, horizontally and vertically.
 - Grids and cards in a designated layout never leave an empty space where a card could go, such as a shorter card with blank space under it beside a taller one, or a gap in a bento grid.
 - Avoid rows of three cards as much as possible. Card grids default to 2 or 4 columns on wide screens, so 6 cards become 2 columns of 3 rows. When there are exactly three items, use a bento layout (one large card beside two smaller ones) or a stacked list instead of three in a row. Choose the layout that presents the content in a clear order, never one picked just to make a neat row of three.
 - When the cards don't fill the last row, first choose a column count (2 or 4) that divides them evenly. Otherwise, let the last card span the row only when its design works at that width (such as a horizontal layout with the image beside the text), or rebalance the card sizes as a bento grid. Cards never look stretched: images keep their aspect ratio, and text lines stay a readable length.
@@ -59,9 +58,8 @@ Every interactive element has every state below that applies to it. A component 
 - When the user does ask for hover animation on cards, it plays once, or has a cooldown before it can play again.
 
 ### Spacing and text
-- One padding size for all cards, from the spacing scale (16 px on mobile and 24 px on wider screens unless the design system says otherwise).
 - One consistent gap between every element inside a card.
-- Never position text absolutely inside a card. Text must never overlap images, badges, icons, or other text.
+- Never position text absolutely inside a card. Text must never overlap images, tags, icons, or other text.
 - Body text in cards uses a line height between 1.4 and 1.6.
 - Descriptions longer than the card allows are shortened in the content itself, not hidden behind an ellipsis.
 - Test every card group with text 40% longer than normal, with the browser text size at 200%, and at every test width.
@@ -105,12 +103,6 @@ Every interactive element has every state below that applies to it. A component 
 - Open above the element by default, and flip to another side near the edges of the screen so the whole tooltip stays visible.
 - Start the appear animation from the side nearest the element.
 - Use the theme's colors with a contrasting background or a border (never a shadow), meet the contrast requirements in light and dark mode, and use a radius from the scale.
-
-## Corner and Edge Popouts
-- A popout that slides out from a screen corner or edge (such as a toast, a chat panel, or a cookie notice in a corner) sits flush against the screen edges nearest to it, with no gap.
-- Its corners that touch a screen edge are square, unless the user asks for them rounded. Its corners away from the edges may be rounded.
-- The content inside keeps its padding and respects safe areas (`env(safe-area-inset-*)`).
-- Dropdowns and tooltips are anchored to a control, not the screen, and aren't affected.
 
 ## Download Buttons
 

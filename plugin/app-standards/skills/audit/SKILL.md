@@ -21,6 +21,8 @@ Then report:
 
 **Findings,** grouped by severity, then by skill section. For each: its ID, the file and line, the rule broken (with its section number), why it matters in one sentence, and the fix.
 
+**Coverage:** every one of the 15 sections and each element type checked, with what was found or a note that it passed. Never leave a topic out.
+
 **Approved exceptions:** listed separately, not counted as findings.
 
 **Unverified checks:** every check that could not be run, and why.
