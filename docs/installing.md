@@ -55,9 +55,44 @@ In regular chat, the rules and commands work, and Claude checks its own work wit
 
 ## The standalone skill
 
-In the Claude app, compress the `skill/professional-application-standards` folder itself into a zip file, then upload it under Customize, in the Skills tab.
+In the Claude app, compress the `skills/professional-application-standards` folder itself into a zip file, then upload it under Customize, in the Skills tab.
 
-In Claude Code, copy `skill/professional-application-standards` into `~/.claude/skills/` to use it in every project, or into a project’s `.claude/skills/` folder to use it in that project only.
+In Claude Code, copy `skills/professional-application-standards` into `~/.claude/skills/` to use it in every project, or into a project’s `.claude/skills/` folder to use it in that project only.
+
+## Other AI tools
+
+The standalone skill follows the open Agent Skills format, so other AI tools that read `SKILL.md` can use it. The plugin’s hooks, agents, and commands are Claude Code features, so other tools get the rules and the lint script but not the automatic checks. Without the review agents, the skill runs audits and fixes in the conversation instead (its “chat mode”), and the lint runs when the AI calls it.
+
+### With the Skills CLI
+
+The Skills CLI installs the skill into the right folder for each AI tool you have:
+
+```bash
+npx skills add EJGCodes/app-standards-skill
+```
+
+Add `-g` to install it for every project instead of the current one, or `-a` with a tool name (such as `-a codex`) to choose which tools get it. The CLI offers only the standalone skill. The plugin’s skills are marked internal so they stay out of the list, because they only work inside the Claude plugin.
+
+### Codex, Gemini CLI, Cursor, GitHub Copilot, and VS Code
+
+To install by hand, copy the `skills/professional-application-standards` folder into one of these:
+
+- `.agents/skills/` in a project, to use it in that project only.
+- `~/.agents/skills/` in your home folder, to use it in every project.
+
+Most tools that read skills check these folders. Gemini CLI also reads `.gemini/skills/`, Cursor reads `.cursor/skills/`, and GitHub Copilot reads `.github/skills/`. Cursor, GitHub Copilot, and VS Code also read `.claude/skills/`, so a project that already has the skill there doesn’t need a second copy for them.
+
+### Gemini app
+
+1. Compress the `skills/professional-application-standards` folder into a zip file. If you have the `.skill` file instead, rename it to `.zip`.
+2. In the Gemini app on the web or on a Mac, open Customize, then Skills.
+3. Choose Create, then Upload, and select the zip file.
+
+The Gemini app blocks scripts that need the internet. The lint script works offline, so it isn’t affected.
+
+### ChatGPT
+
+In the ChatGPT desktop app and Codex, add the skill as described for Codex above. ChatGPT on the web and on phones only loads skills that come inside a ChatGPT plugin, which this repository doesn’t include.
 
 ## Requirements
 

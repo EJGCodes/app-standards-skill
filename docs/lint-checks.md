@@ -7,7 +7,7 @@ The lint script runs after every file Claude edits and reports possible rule vio
 | `banned-font` | Inter, Geist, Space Grotesk, and fonts that look like them |
 | `shadow` | Box, text, and drop shadows, including Tailwind shadow and ring classes |
 | `gradient` | CSS gradients and Tailwind gradient classes, skipping loaders |
-| `icon-set` | Banned icon sources only: Lucide, and paid Font Awesome styles, packages, or Kit scripts. Other icon sets aren't flagged |
+| `icon-set` | Banned icon sources only: Lucide, and paid Font Awesome styles, packages, or Kit scripts. Other icon sets aren’t flagged |
 | `font-stream` | Fonts loaded from a font service such as Google Fonts, Adobe Fonts, or Bunny Fonts instead of self-hosted files |
 | `icon-bundle` | The full Font Awesome stylesheet, Font Awesome from a CDN, the Tabler webfont, and Tabler or Solar from a CDN |
 | `dash` | Em dashes, and en dashes used as dashes |
@@ -21,7 +21,7 @@ The lint script runs after every file Claude edits and reports possible rule vio
 | `encoded-asset` | Images or fonts encoded into the code as `data:` strings, and pasted SVG icon drawings |
 | `vercel-config` | A `vercel.json` that isn’t valid JSON, lacks the `$schema` line, or uses legacy properties |
 | `transition-all` | `transition: all`, which animates properties that were never meant to move |
-| `button-ellipsis` | Button labels ending with an ellipsis (`…` or `...`), such as "Import file…" |
+| `button-ellipsis` | Button labels ending with an ellipsis (`…` or `...`), such as “Import file…” |
 | `title-tooltip` | The HTML `title` attribute used as a tooltip. Runs only when the project file sets `"kind": "app"`, since websites use browser tooltips |
 | `outline-removed` | A removed focus outline, which needs a visible replacement |
 | `public-secret` | Secret-looking names in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, and similar, except publishable keys), and secret key values in code |

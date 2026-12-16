@@ -3,6 +3,8 @@ name: fix
 description: Finds and fixes app-standards violations in phases, auditing first if needed, with every judgment call asked up front, every fix verified against saved findings, and the findings file removed once everything is resolved.
 argument-hint: "[next | status | clear | phase <id> | critical | high | medium | low | section <number>]"
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Standards Fix

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EJGCodes/app-standards-skill/main/docs/images/banner-dark.png">
-  <img src="https://raw.githubusercontent.com/EJGCodes/app-standards-skill/main/docs/images/banner-light.png" alt="app-standards: holds every website, web app, and software build Claude makes to one professional standard. Rules cover visual style, typography, writing, accessibility, security, and performance.">
+  <img src="https://raw.githubusercontent.com/EJGCodes/app-standards-skill/main/docs/images/banner-light.png" alt="app-standards banner: one standard for visual style, typography, writing, accessibility, security, and performance">
 </picture>
 
 <p>
@@ -12,7 +12,7 @@
 
 app-standards is a set of rules Claude follows when it builds or changes a website, web app, or desktop or mobile app. The rules cover design, UX, writing, accessibility, SEO, legal and privacy, security, sign-in, and performance.
 
-It comes in two forms. The Claude plugin adds commands, a separate reviewer that checks Claude’s work, and hooks that flag problems while Claude edits files. The standalone skill holds the same rules on their own, for places where plugins can’t be installed. In-game interfaces are out of scope.
+It comes in two forms. The Claude plugin adds commands, a separate reviewer that checks Claude’s work, and hooks that flag problems while Claude edits files. The standalone skill holds the same rules on their own, for places where plugins can’t be installed, and works in other AI tools that read `SKILL.md`, such as Codex, Gemini, and Cursor. Install it in those with `npx skills add EJGCodes/app-standards-skill`. In-game interfaces are out of scope.
 
 ## Quick start
 
@@ -108,17 +108,17 @@ Each rule carries a tag such as Accounts, Payments, or Web, and the project file
 
 ## Where each part runs
 
-| Part | Claude chat | Cowork | Claude Code |
-|---|---|---|---|
-| Rules | Yes | Yes | Yes |
-| Commands | Yes | Yes | Yes |
-| Audit and fix | One phase per message | All phases in one go | All phases in one go |
-| Reviewer and fixer agents | No. Claude checks its own work with the lint script | Yes | Yes |
-| Hooks | No | Yes | Yes |
+| Part | Claude chat | Cowork | Claude Code | Other AI tools (standalone skill) |
+|---|---|---|---|---|
+| Rules | Yes | Yes | Yes | Yes |
+| Commands | Yes | Yes | Yes | No. Ask in plain words instead |
+| Audit and fix | One phase per message | All phases in one go | All phases in one go | One phase per message |
+| Reviewer and fixer agents | No. Claude checks its own work with the lint script | Yes | Yes | No. The AI checks its own work with the lint script |
+| Hooks | No | Yes | Yes | No |
 
 ## Documentation
 
-- [Installing](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/installing.md): every install method, the standalone skill, and requirements
+- [Installing](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/installing.md): every install method, the standalone skill, other AI tools, and requirements
 - [Using the plugin](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/using.md): starting a project, building, auditing, fixing, and launch tasks
 - [The project file](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/project-file.md): `.app-standards.json` and rule exceptions
 - [Lint checks](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/lint-checks.md): every check, what the hooks skip, and scanning a whole project

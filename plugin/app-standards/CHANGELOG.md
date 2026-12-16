@@ -15,6 +15,12 @@
 - The SKILL.md reference table, section pointers, the reference files' opening lines, and the lint labels point to the new files.
 - The good section title examples now follow the 2 to 4 word limit.
 - The verification checklist starts with a table of contents linking its 16 sections.
+- The README banners and social preview follow the skill’s own rules: cards match the page color with a neutral border instead of a pastel fill, the card title is 2 to 4 words, and padding is even on every side. The banner’s alt text is under 125 characters.
+- The docs are updated for 2.5: the project file example includes `kind`, `iconSet`, and `brand`, the README’s table of where each part runs covers other AI tools, the usage guide covers audit coverage, and every doc uses curly quotes and apostrophes.
+- The standalone skill includes its own MIT `LICENSE` file, and both copies of `SKILL.md` declare `license: MIT`, so the license travels with the skill wherever it's installed.
+- The skill's `version` is stored as text (`"2.5"`), as the Agent Skills format expects, so stricter tools accept it.
+- The install guide covers other AI tools that read `SKILL.md`: Codex, Gemini CLI, Cursor, GitHub Copilot, VS Code, the Gemini app, and ChatGPT.
+- The standalone skill moved from `skill/` to `skills/`, the folder the Skills CLI (`npx skills add EJGCodes/app-standards-skill`) and `gh skill install` look in. The plugin's skills are marked internal, so the Skills CLI offers only the standalone skill, because the plugin's skills only work inside the Claude plugin.
 
 ## 2.4
 

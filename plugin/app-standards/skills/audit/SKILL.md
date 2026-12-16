@@ -3,6 +3,8 @@ name: audit
 description: Audits an existing application against the app-standards rules, saves the findings with evidence for later fixing, and reports them by severity without changing any project files.
 argument-hint: "[folder to audit]"
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Standards Audit

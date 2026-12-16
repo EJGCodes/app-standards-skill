@@ -7,7 +7,7 @@ Issues and pull requests are welcome, from typo fixes to new rules.
 - Keep each rule in one section, and refer to it from other sections instead of repeating it.
 - Add or update its check in `verification-checklist.md`.
 - If a pattern search can check the rule without false alarms, add the check to both `lint.js` and `lint.sh`, and keep their results the same.
-- Make the same change in both copies of the rules, `plugin/app-standards/skills/standards/` and `skill/professional-application-standards/`. The two copies differ only in the `name` line of `SKILL.md`.
+- Make the same change in both copies of the rules, `plugin/app-standards/skills/standards/` and `skills/professional-application-standards/`. The two copies differ only in `SKILL.md`’s frontmatter (the `name` line, and the plugin copy’s `internal: "true"` metadata line, which keeps it out of the Skills CLI) and in the standalone copy’s own `LICENSE` file, which travels with the skill when it’s installed on its own.
 - Write rule text the way the rules ask for app content: no dashes, the Oxford comma, and titles that describe what follows.
 
 ## Releases
@@ -42,9 +42,10 @@ Issues and pull requests are welcome, from typo fixes to new rules.
 │       └── hooks/
 │           ├── hooks.json
 │           └── scripts/                     hook launcher and session start, in Node and bash
-└── skill/
+└── skills/
     └── professional-application-standards/  the standalone skill
         ├── SKILL.md
+        ├── LICENSE
         ├── references/
         └── scripts/                         the lint script
 ```

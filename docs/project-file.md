@@ -5,6 +5,7 @@
 ```json
 {
   "schemaVersion": 1,
+  "kind": "website",
   "appType": "professional",
   "platforms": ["web"],
   "tags": ["Web", "Public", "Accounts", "Backend", "Data"],
@@ -12,11 +13,20 @@
   "frontend": "Next.js",
   "host": "Vercel",
   "backend": "Supabase",
+  "iconSet": "font-awesome-free",
   "regions": ["United States"],
   "legalDetails": "pending",
+  "brand": {
+    "accentColor": "user-chosen",
+    "logo": "provided",
+    "favicon": "placeholder",
+    "defaultTheme": "light"
+  },
   "exceptions": []
 }
 ```
+
+`kind` says whether the project is a website, which presents content, or an app, which people use to do things. Apps include web apps such as dashboards and SaaS products, as well as desktop and mobile apps. It decides a few rules, such as whether tooltips use the browser’s own or custom ones.
 
 The tags decide which rules apply. A static landing page without the Accounts tag never gets sign-in rules, and a native app without the Web tag skips web-only rules such as sitemaps and Open Graph tags.
 
@@ -36,3 +46,5 @@ Your instructions come first. When you ask for something a rule bans, Claude men
 ```
 
 Leave out `value` to make an exception for the whole rule, or add `paths` to limit it to certain folders.
+
+Once the file holds an exception, Claude adds `.app-standards.json` to `.gitignore`, so exceptions stay out of the repository. Teammates then don’t share them, so remove the line from `.gitignore` if your team should.

@@ -3,6 +3,8 @@ name: new-app
 description: Sets up a new application project under the app-standards rules by asking the project-start questions, recommending a stack, and writing the .app-standards.json project file.
 argument-hint: "[short description of the app]"
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # New App Setup

@@ -2,6 +2,8 @@
 name: launch-tasks
 description: Writes LAUNCH-CHECKLIST.md listing the launch tasks only the builder can complete for this project, and explains how to complete each one.
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Launch Tasks

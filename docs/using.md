@@ -20,7 +20,7 @@ Every build ends with a summary that lists anything not implemented, checks that
 
 ## Auditing and fixing an existing project
 
-`/app-standards:audit` reviews a project and saves what it finds without changing any project files. Add a folder name to limit it, as in `/app-standards:audit src`. `/app-standards:fix` repairs the saved findings, and runs an audit first if there isn’t one.
+`/app-standards:audit` reviews a project and saves what it finds without changing any project files. It checks every page and every instance of each element, and the report covers all 15 sections of the rules, including those with nothing to fix. Add a folder name to limit it, as in `/app-standards:audit src`. `/app-standards:fix` repairs the saved findings, and runs an audit first if there isn’t one.
 
 A fix runs in this order:
 
@@ -49,7 +49,7 @@ These options narrow what a fix does:
 | `/app-standards:fix status` | Shows progress without changing anything |
 | `/app-standards:fix clear` | Deletes the findings file now, asking first if anything is still open |
 
-With the standalone skill, ask Claude to audit or fix the project in plain words. It follows the same process without the slash commands.
+With the standalone skill, ask Claude (or another AI tool that has the skill) to audit or fix the project in plain words. It follows the same process without the slash commands, one phase per message, as in regular chat.
 
 ## Preparing for launch
 
