@@ -33,9 +33,6 @@ Nothing appears on page load except these state-triggered notices and the one-ti
 - An error toast gives a short, semi-generic summary and the next step, such as "Your payment didn't go through. Check your card details and try again." It never lists each field's error or shows raw error codes.
 - Errors for individual fields still appear beside their fields, and focus still moves to the first one. The toast adds the summary; it never replaces them.
 
-### Status Text
-- Text that changes because of a button or prompt (such as "Copied," "Draft saved," or "Nothing saved yet") sits directly under that button or prompt, in space reserved for it so nothing shifts when it changes.
-
 ### One-Time Feature Introductions
 - A short introduction may appear the first time a user opens a new section: a page of a website or web app, or a tab in an app, that they have never opened before.
 - Use these rarely. A tutorial flow is usually better. Save introductions for features that work differently from the rest of the application.
@@ -56,6 +53,9 @@ Nothing appears on page load except these state-triggered notices and the one-ti
 - No notice ever covers a focused input.
 - No notice is a thin strip along the top edge of the page.
 - The PWA install option, when a PWA exists, sits in a menu and never appears as a prompt.
+
+## Status Text
+- Text that changes because of a button or prompt (such as "Copied," "Draft saved," or "Nothing saved yet") sits directly under that button or prompt, in space reserved for it so nothing shifts when it changes.
 
 ## Corner and Edge Popouts
 - A popout that slides out from a screen corner or edge (such as a toast, a chat panel, or a cookie notice in a corner) sits flush against the screen edges nearest to it, with no gap.

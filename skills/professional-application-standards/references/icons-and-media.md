@@ -6,14 +6,14 @@ Read this before adding any icon, logo, image, video, or chart.
 - Use only the user's logo. Never invent, generate, or borrow one.
 - Without a logo, the wordmark is the site name set as text in the site's main font, with nothing beside it: no icon, symbol, or placeholder graphic.
 - The wordmark looks the same everywhere it appears (navbar, footer, sign-in pages, emails): same text, font, weight, and color treatment.
-- Without a favicon, use a generic neutral placeholder and list it in the delivery summary.
+- Without a favicon, use a generic neutral placeholder and list it under Content sources in the delivery summary.
 - A logo the user provides as an SVG file is used as that file, not pasted inline.
 
 ## Icons
 
 ### Icon set
 Three recommended sets, in this order:
-1. **Font Awesome Free** (version 7), the default for every application, professional and creative alike.
+1. **Font Awesome Free** (version 7; check the current docs), the default for every application, professional and creative alike.
 2. **Tabler Icons**, when the user wants different icons but doesn't name a set.
 3. **Solar**, when the user wants a softer, rounder look, or two-tone icons.
 
@@ -91,7 +91,7 @@ With only the Free styles, the main difference between app types is how icons ar
 - An icon that carries meaning on its own (such as a warning icon in a status column) gets a text label, visible or screen-reader-only.
 
 ## Images and Media
-- Images and media are the user's, or free-to-use stock (no paid license) when none are provided. When none fits, use a neutral, clearly marked placeholder.
+- Images and media are the user's, or free-to-use stock (no paid license) when none are provided. When none fits, use a neutral, clearly marked placeholder, and list it under Content sources in the delivery summary.
 - No licensed or unapproved outside media, and no AI-generated media unless the user asks for it.
 - When the user does ask for AI-generated images, label each file as AI-generated with the IPTC `DigitalSourceType` value `trainedAlgorithmicMedia` (use `compositeWithTrainedAlgorithmicMedia` when AI edited a real photo). Google Merchant Center requires this label on product images.
 - Add creator and copyright details to image files (IPTC or XMP) only when the builder provides them. Never invent them.

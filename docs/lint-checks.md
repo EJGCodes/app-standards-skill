@@ -21,6 +21,10 @@ The lint script runs after every file Claude edits and reports possible rule vio
 | `encoded-asset` | Images or fonts encoded into the code as `data:` strings, and pasted SVG icon drawings |
 | `vercel-config` | A `vercel.json` that isn’t valid JSON, lacks the `$schema` line, or uses legacy properties |
 | `transition-all` | `transition: all`, which animates properties that were never meant to move |
+| `pastel-card` | Pastel or tinted card backgrounds: unprefixed Tailwind `bg-<color>-50` to `-200` (or a light tinted `bg-[#hex]`) on rounded boxes with a border, padding, or shadow, and light tinted background colors in CSS rules for cards. Neutral grays and fully rounded tags aren’t flagged |
+| `not-contrast` | “X, not Y” and “X beats Y” lines in page text. Reads only visible text, and skips code blocks, comments, and developer docs |
+| `temporary-content` | Temporary values still marked `app-standards: temporary`, as a reminder to replace them before launch |
+| `input-font-size` | Input, textarea, and select text smaller than 16px: CSS font sizes inside rules for those elements, and unprefixed Tailwind `text-xs`, `text-sm`, or small `text-[Npx]` classes on those tags |
 | `button-ellipsis` | Button labels ending with an ellipsis (`…` or `...`), such as “Import file…” |
 | `title-tooltip` | The HTML `title` attribute used as a tooltip. Runs only when the project file sets `"kind": "app"`, since websites use browser tooltips |
 | `outline-removed` | A removed focus outline, which needs a visible replacement |
@@ -31,7 +35,7 @@ The lint script runs after every file Claude edits and reports possible rule vio
 
 ## What the hook skips
 
-The hook skips `node_modules`, build output, lockfiles, and minified files. The writing checks (`dash`, `separator`, and `vague-title`) also skip changelogs, READMEs, contributing guides, the `docs/` folder, and comment lines in code, since the writing rules cover only content in the site or app. It sees only the files Claude writes with its edit tools, so files created through shell commands are left to the reviewer at the end of the build. Checks that would go off constantly during normal work, such as clichés, `console.log`, and button wording, are also left to the reviewer.
+The hook skips `node_modules`, build output, lockfiles, and minified files. The writing checks (`dash`, `separator`, `vague-title`, and `not-contrast`) also skip changelogs, READMEs, contributing guides, the `docs/` folder, and comment lines in code, since the writing rules cover only content in the site or app. It sees only the files Claude writes with its edit tools, so files created through shell commands are left to the reviewer at the end of the build. Checks that would go off constantly during normal work, such as clichés, `console.log`, and button wording, are also left to the reviewer.
 
 ## The end-of-turn check
 

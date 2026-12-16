@@ -2,7 +2,7 @@
 
 Read this before building any [Web] project. It holds the implementation details for the web rules in SKILL.md. URLs, page titles, crawlability, structured data, sitemaps, link previews, and multilingual pages are in `seo.md`. The final section lists tasks only the human builder can do; copy every applicable one into the delivery summary under "Builder launch tasks."
 
-## Links
+## Link Behavior
 - External links always open in a new tab.
 - Internal links open in the same tab, except links inside a task (form, checkout, sign-up, settings) that lead to a non-function page (FAQ, help center, legal pages), which open in a new tab so the user keeps their progress.
 - Links to non-function pages from the nav, footer, home page, or any other non-task page open in the same tab.
@@ -24,7 +24,7 @@ Rules:
 - Scope cookies to the exact subdomain that needs them. The cookie consent choice is the exception: store it on the parent domain.
 - When the app lives on `app.`, the marketing site's logo always goes home, and its nav shows a "Sign in" link that sends signed-in users straight to their dashboard.
 - Each subdomain follows every rule in this skill (headers, robots.txt, error pages).
-- Claude cannot create DNS records. Configure the code, and list the DNS steps under Builder launch tasks.
+- The AI cannot create DNS records. Configure the code, and list the DNS steps under Builder launch tasks.
 
 ## Language Switching
 These apply to native apps as well as websites.
@@ -225,7 +225,7 @@ Vercel is the default host. A `vercel.json` with outdated or invalid settings st
 On other hosts, follow the same principles and write the equivalent configuration.
 
 ## Builder Launch Tasks
-Tasks Claude cannot complete. Add each applicable one to the delivery summary, explained with `launch-task-guide.md`. `/app-standards:launch-tasks` writes them to a checklist file.
+Tasks the AI cannot complete. Add each applicable one to the delivery summary, explained with `launch-task-guide.md`. The launch-tasks command, where the platform has it (see `platforms.md`), writes them to a checklist file.
 
 **Domains and hosting**
 - Connect the domain and any subdomains in Vercel (or the chosen host), and create their DNS records.
@@ -252,6 +252,7 @@ Tasks Claude cannot complete. Add each applicable one to the delivery summary, e
 **Content and legal**
 - Fill in every open legal field and have the legal pages reviewed.
 - Replace every content placeholder, including a placeholder favicon or text-only logo.
+- Replace every temporary value (marked `app-standards: temporary` in the code) with real content.
 - Fill in the TEAM and THANKS sections of humans.txt.
 - Confirm a security contact so security.txt can be published, and renew it before its `Expires` date.
 

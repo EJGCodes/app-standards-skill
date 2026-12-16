@@ -200,6 +200,127 @@ $(printf '%s\n' "$hits" | sed 's/^/    line /')"
 $(printf '%s\n' "$hits" | sed 's/^/    line /')"
       fi ;;
   esac
+  # pastel-card: tinted card backgrounds (Tailwind classes on card-like boxes, and CSS rules for cards).
+  case "$EXT" in
+    .html|.htm|.css|.scss|.sass|.less|.js|.jsx|.ts|.tsx|.mjs|.cjs|.vue|.svelte|.astro|.mdx)
+      if ! excepted pastel-card; then
+        hits="$(awk '
+          function hexval(c) { return index("0123456789abcdef", c) - 1 }
+          function pastel(h,   r, g, b, mx, mn) {
+            h = tolower(h)
+            if (length(h) == 3) h = substr(h,1,1) substr(h,1,1) substr(h,2,1) substr(h,2,1) substr(h,3,1) substr(h,3,1)
+            r = hexval(substr(h,1,1)) * 16 + hexval(substr(h,2,1))
+            g = hexval(substr(h,3,1)) * 16 + hexval(substr(h,4,1))
+            b = hexval(substr(h,5,1)) * 16 + hexval(substr(h,6,1))
+            mx = r; if (g > mx) mx = g; if (b > mx) mx = b
+            mn = r; if (g < mn) mn = g; if (b < mn) mn = b
+            return ((mx + mn) / 510 > 0.85 && mx - mn >= 10)
+          }
+          {
+            line = $0
+            if (length(line) > 2000) next
+            found = 0
+            if (line ~ /class(Name)?[ \t]*=|:class[ \t]*=|class:|@apply|cn\(|clsx\(|cva\(|tw`|twMerge\(/ \
+                && line ~ /(^|[ \t"\047`{])rounded(-(sm|md|lg|xl|2xl|3xl))?($|[ \t"\047`}])/ \
+                && line ~ /(^|[ \t"\047`{])(border(-[0-9])?|p[xy]?-[0-9.]+|shadow(-[a-z]+)?)($|[ \t"\047`}])/) {
+              rest = line
+              while (match(rest, /(^|[ \t"\047`{])bg-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|100|200)(\/[0-9]+)?($|[ \t"\047`}])/)) { found = 1; break }
+              rest = line
+              while (match(rest, /(^|[ \t"\047`{])bg-\[#([0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]([0-9a-fA-F][0-9a-fA-F][0-9a-fA-F])?)\]($|[ \t"\047`}])/)) {
+                tok = substr(rest, RSTART, RLENGTH); rest = substr(rest, RSTART + RLENGTH - 1)
+                h = tok; sub(/.*bg-\[#/, "", h); sub(/\].*/, "", h)
+                if (pastel(h)) found = 1
+              }
+            }
+            bpos = 0
+            for (i = length(line); i > 0; i--) if (substr(line, i, 1) == "{") { bpos = i; break }
+            if (bpos > 0) { s = substr(line, 1, bpos - 1); gsub(/^[ \t]+|[ \t]+$/, "", s); if (s != "") sel = s }
+            if (tolower(sel) ~ /card/ && match(line, /[Bb][Aa][Cc][Kk][Gg][Rr][Oo][Uu][Nn][Dd](-[Cc][Oo][Ll][Oo][Rr])?[ \t]*:[ \t]*#[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]([0-9a-fA-F][0-9a-fA-F][0-9a-fA-F])?([^0-9a-fA-F]|$)/)) {
+              h = substr(line, RSTART, RLENGTH); sub(/.*#/, "", h); sub(/[^0-9a-fA-F].*$/, "", h)
+              if (length(h) == 3 || length(h) == 6) if (pastel(h)) found = 1
+            }
+            if (index(line, "}") > 0) sel = ""
+            if (found) print NR ":" line
+          }' "$FILE" 2>/dev/null | head -5 | cut -c1-130)"
+        [ -n "$hits" ] && REPORT="$REPORT
+  [pastel-card] Pastel or tinted card background; cards use the page background or a neutral (Section 1)
+$(printf '%s\n' "$hits" | sed 's/^/    line /')"
+      fi
+      if ! excepted temporary-content; then
+        hits="$(grep -nE -- 'app-standards:[[:space:]]*temporary' "$FILE" 2>/dev/null | head -5 | cut -c1-130)"
+        [ -n "$hits" ] && REPORT="$REPORT
+  [temporary-content] Temporary value still in the project; replace it before launch (Section 7)
+$(printf '%s\n' "$hits" | sed 's/^/    line /')"
+      fi ;;
+  esac
+  # not-contrast: "X, not Y" and "X beats Y" lines in page text.
+  case "$EXT" in
+    .md|.mdx|.txt|.html|.htm|.jsx|.tsx|.vue|.svelte|.astro)
+      if [ "$DEVDOC" -eq 0 ] && ! excepted not-contrast; then
+        hits="$(awk -v ext="$EXT" '
+          function bad(s) {
+            gsub(/\342\200\231/, "\047", s); gsub(/^[ \t]+|[ \t]+$/, "", s)
+            if (s == "") return 0
+            if (s ~ /[A-Za-z\047"]+,[ \t]+not[ \t]+(a |an |the )?[A-Za-z]/) return 1
+            if (s ~ /(^|[.!?][ \t]+)[A-Z][A-Za-z0-9_\047-]*([ \t]+[A-Za-z0-9_\047-]+)?([ \t]+[A-Za-z0-9_\047-]+)?[ \t]+beats[ \t]+[A-Za-z0-9_\047-]+([ \t]+[A-Za-z0-9_\047-]+)?([ \t]+[A-Za-z0-9_\047-]+)?[ \t]*[.!]?[ \t]*$/) return 1
+            return 0
+          }
+          {
+            line = $0
+            if (length(line) > 2000) next
+            md = (ext == ".md" || ext == ".mdx" || ext == ".txt")
+            if (md && line ~ /^[ \t]*```/) { fence = !fence; next }
+            if (fence || (md && line ~ /^    /)) next
+            if (!md && line ~ /^[ \t]*(\/\/|\/\*|\*|#([ \t]|$)|<!--)/) next
+            hit = 0
+            if (md) { s = line; gsub(/`[^`]*`/, " ", s); hit = bad(s) }
+            else {
+              rest = line
+              while (!hit && match(rest, />[^<>{}]+</)) { hit = bad(substr(rest, RSTART + 1, RLENGTH - 2)); rest = substr(rest, RSTART + RLENGTH - 1) }
+              if (!hit && line !~ /[<>{}();=]/) hit = bad(line)
+            }
+            if (hit) print NR ":" line
+          }' "$FILE" 2>/dev/null | head -5 | cut -c1-130)"
+        [ -n "$hits" ] && REPORT="$REPORT
+  [not-contrast] \"X, not Y\" or \"X beats Y\" line in page text; state the point directly (Section 7)
+$(printf '%s\n' "$hits" | sed 's/^/    line /')"
+      fi ;;
+  esac
+  case "$EXT" in
+    .html|.htm|.css|.scss|.sass|.less|.js|.jsx|.ts|.tsx|.mjs|.cjs|.vue|.svelte|.astro|.mdx)
+      if ! excepted input-font-size; then
+        hits="$( {
+          awk '{
+            line = $0
+            if (length(line) > 2000) next
+            b = 0
+            for (i = length(line); i > 0; i--) if (substr(line, i, 1) == "{") { b = i; break }
+            if (b > 0) { s = substr(line, 1, b - 1); gsub(/^[ \t]+|[ \t]+$/, "", s); if (s != "") sel = s }
+            if (tolower(sel) ~ /(^|[^a-z0-9_-])(input|textarea|select)([^a-z0-9_-]|$)/) {
+              l = tolower(line)
+              if (match(l, /font-size[ \t]*:[ \t]*[0-9]*\.?[0-9]+(px|rem|em)/)) {
+                t = substr(l, RSTART, RLENGTH); sub(/font-size[ \t]*:[ \t]*/, "", t)
+                u = t; sub(/^[0-9]*\.?[0-9]+/, "", u); v = t; sub(/(px|rem|em)$/, "", v); v = v + 0
+                if ((u == "px" && v < 16) || (u != "px" && v < 1)) print NR ":" line
+              }
+            }
+            if (index(line, "}") > 0) sel = ""
+          }' "$FILE" 2>/dev/null
+          grep -nE -- '<(input|textarea|select|Input|Textarea|Select)([^A-Za-z0-9_]|$)' "$FILE" 2>/dev/null \
+            | awk '{
+                rest = $0; found = 0
+                while (match(rest, /(^|[ \t"\047`{])(text-xs|text-sm|text-\[[0-9]*\.?[0-9]+px\])($|[ \t"\047`}])/)) {
+                  tok = substr(rest, RSTART, RLENGTH); rest = substr(rest, RSTART + RLENGTH - 1)
+                  if (tok ~ /text-\[/) { v = tok; sub(/.*text-\[/, "", v); sub(/px\].*/, "", v); if (v + 0 < 16) found = 1 } else found = 1
+                }
+                if (found) print
+              }'
+        } | sort -t: -k1,1n -u | head -5 | cut -c1-130)"
+        [ -n "$hits" ] && REPORT="$REPORT
+  [input-font-size] Input text smaller than 16px; iPhones zoom the page on focus (Section 6)
+$(printf '%s\n' "$hits" | sed 's/^/    line /')"
+      fi ;;
+  esac
   case "$EXT" in
     .html|.htm|.jsx|.tsx|.vue|.svelte|.astro|.mdx|.js|.ts|.mjs|.cjs)
       if ! excepted button-ellipsis; then

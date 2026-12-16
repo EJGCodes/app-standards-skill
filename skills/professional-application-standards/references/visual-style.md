@@ -10,6 +10,7 @@ Read this before choosing colors or styling any surface, border, tag, or effect.
   - **30%:** elements in the main color's shades: buttons, links, selected and active states, icons, and navigation highlights.
   - **10%:** the accent, which is a strong shade of the main color, or a separate accent color when the user specifies one.
 - Cards and other surfaces that display information use the page background or a neutral surface, separated by a border. Never fill them with pastel colors or pale tints of the main color (such as a faded blue).
+  - Test: a surface fails when its background is neither the page background nor a neutral (white, a gray, or a near-black with almost no color).
 - Neutrals (grays, near-white, and near-black) and the semantic status colors (error, success, warning) don't count as a second color. Use status colors only for status.
 - Neutrals may be tinted slightly toward the main color's hue (warmer or cooler grays) instead of pure gray.
 - Charts use the main color's shades first, then neutrals, with colorblind-friendly contrast between neighboring series.
@@ -70,7 +71,7 @@ These are three different things:
 - **Loaders:** skeletons, spinners, and other loaders aren't bound by these visual rules, and animate in their standard way (such as a shimmering gradient across a skeleton). The loader rules in `ux-patterns.md` still apply.
 - **Text over images:** a soft gradient overlay may sit behind text on a photo or video to keep it readable. It is never harsh: it fades smoothly into the image, in neutrals or the main color's shades. `text-shadow` is still banned.
 - **Operating system shadows:** shadows that the platform draws for windows and native menus are allowed. The app never adds its own.
-- **The user's own assets:** these rules cover the styling Claude writes, not the logos, photos, and other images the user provides, which may contain gradients or shadows.
+- **The user's own assets:** these rules cover the styling the AI writes, not the logos, photos, and other images the user provides, which may contain gradients or shadows.
 
 ## Illustrations
 - Prefer illustrations that can be recolored to the main color's shades and the neutrals.

@@ -16,11 +16,17 @@ Claude asks only the questions your description leaves open, recommends a stack,
 
 Ask Claude to build or change the app as you normally would. While it works, the lint hook reports rule violations after each edit, and before it reports back, the reviewer agent checks the finished build.
 
-Every build ends with a summary that lists anything not implemented, checks that couldn’t run, legal fields you still need to fill in, placeholder content, and the launch tasks only you can do.
+Every build ends with a summary that lists anything not implemented, checks that couldn’t run, legal fields you still need to fill in, and the launch tasks only you can do. It also lists every stat, price, testimonial, or other fact Claude wrote under **Content sources**, marked as from you, temporary, or a placeholder, with temporary values and placeholders marked “replace before launch.” Before writing facts you haven’t given, Claude asks whether you want temporary values or placeholders for now.
+
+When Claude applies a rule that needs judgment, such as avoiding pastel colors or low-value subtitles, and isn’t sure it got it right, it lists the item under **Items to double-check** and asks whether anything looks off. Items it’s confident about aren’t listed.
 
 ## Auditing and fixing an existing project
 
-`/app-standards:audit` reviews a project and saves what it finds without changing any project files. It checks every page and every instance of each element, and the report covers all 15 sections of the rules, including those with nothing to fix. Add a folder name to limit it, as in `/app-standards:audit src`. `/app-standards:fix` repairs the saved findings, and runs an audit first if there isn’t one.
+`/app-standards:audit` reviews a project and saves what it finds without changing any project files. It checks every page and every instance of each element, and the report covers all 15 sections of the rules, including those with nothing to fix. A section only counts as passed when the report names the checks that were run for it. Add a folder name to limit it, as in `/app-standards:audit src`. `/app-standards:fix` repairs the saved findings, and runs an audit first if there isn’t one.
+
+Audits also list **Items to double-check** and **Facts to confirm**. Facts to confirm are stats, prices, testimonials, and other facts already in the project with no known source. Claude asks you to confirm them instead of reporting them as problems, and any you say aren’t accurate become findings.
+
+Some checks can’t run everywhere, such as browser tests without Playwright or a PageSpeed score without a live site. Those are listed as unverified, each with the reason, and Claude asks which ones you want checked again. An unverified check means the skill is working as intended: it reports what it couldn’t check instead of guessing a pass.
 
 A fix runs in this order:
 

@@ -37,7 +37,8 @@ These rules keep applications professional, secure, and clean, and avoid the com
 
 | File | Read before |
 |---|---|
-| `references/workflow.md` | Starting any build: project setup, the default stack, frontend and hosting, native apps, existing projects, plugin tools, verification, and the delivery summary |
+| `references/platforms.md` | Anything else: read it first, every time. It explains the neutral names the rules use for tools (question tool, reviewer agent, lint hook, commands) and what each means on your platform |
+| `references/workflow.md` | Starting any build: project setup, the default stack, frontend and hosting, native apps, existing projects, platform tools, verification, and the delivery summary |
 | `references/visual-style.md` | Choosing colors, or styling any surface, border, badge, or effect |
 | `references/typography.md` | Choosing any font, or styling any text |
 | `references/titles-and-headings.md` | Writing or styling any title or heading, or the text around it |
@@ -62,16 +63,17 @@ These rules keep applications professional, secure, and clean, and avoid the com
 | `references/testing-tools.md` | Testing performance, accessibility, or security |
 | `references/verification-checklist.md` | Delivering any build |
 | `references/audit-and-fix.md` | Auditing a project or fixing audit findings |
-| `references/project-file.md` | Reading or writing `.app-standards.json` |
+| `references/project-file.md` | Reading or writing `.app-standards.json`, or working out the project type when there isn't one |
 | `references/launch-task-guide.md` | Explaining builder launch tasks |
 
 ### Every Build
-1. Read `references/workflow.md` and follow it: project start questions, setup, and tools.
-2. Build to the rules below, reading each reference file when the table says.
-3. Verify with `references/verification-checklist.md` (through the `standards-reviewer` agent when available). Never report an unrun check as passed.
-4. End with the delivery summary defined in `references/workflow.md`.
+1. Read `references/platforms.md` first.
+2. Read `references/workflow.md` and follow it: project start questions, setup, and tools.
+3. Build to the rules below, reading each reference file when the table says.
+4. Verify with `references/verification-checklist.md` (through the reviewer agent when available). Never report an unrun check as passed, and never estimate a measured value. Confirm third-party package details from the installed package or official docs, never from memory.
+5. End with the delivery summary defined in `references/workflow.md`. List any items you're unsure you judged correctly under Items to double-check and ask whether anything looks off. List each unverified check with its reason, then ask the user which ones to check again.
 
-When the user asks to audit, review, check, or fix a project against these standards, follow `references/audit-and-fix.md`.
+When the user asks to audit, review, check, or fix a project against these standards, read `references/platforms.md` first, then follow `references/audit-and-fix.md`.
 
 ## 1. Color and Visual Style
 
@@ -114,8 +116,8 @@ Read `references/icons-and-media.md` first.
 Read `references/ux-patterns.md`, `references/notices-and-toasts.md`, and the interaction state table in `references/components.md` first.
 
 - Every control has visible hover, pressed, focus, disabled, and loading states.
-- Prevent double-clicks from repeating an action (IMPORTANT): lock the control, send an idempotency key, and roll back with a clear message if the server refuses.
-- Handle every content and state change cleanly, with no abrupt jumps in layout (IMPORTANT). Animate with `transform` and `opacity`, with the same type of animation at the same speed in both directions. Never `transition: all`, and always respect reduced motion.
+- Prevent double-clicks from repeating an action: lock the control, send an idempotency key, and roll back with a clear message if the server refuses.
+- Handle every content and state change cleanly, with no abrupt jumps in layout. Animate with `transform` and `opacity`, with the same type of animation at the same speed in both directions. Never `transition: all`, and always respect reduced motion.
 - No looping arrow loaders, bars along the top edge of the page, popups on page load beyond the allowed notices, or dark patterns.
 - Every empty state teaches the first action with one clear button. In apps, the main action stays in the same spot, and a fully quit app reopens on the home screen.
 - After 30 minutes without interaction, the app returns to the home screen, and every kind of temporary data has a lifetime.
@@ -136,7 +138,7 @@ Read `references/forms-and-data.md` first.
 
 Read `references/writing.md` and `references/titles-and-headings.md` first.
 
-- Content is truthful. When real content isn't available, use clearly marked placeholders, and never fake reviews, testimonials, user counts, logos, or statistics.
+- Content is truthful: never fake reviews, testimonials, user counts, logos, or statistics. Before writing facts the user hasn't given, ask whether they want temporary values (marked in the code) or placeholders, and list every fact and placeholder under Content sources in the delivery summary.
 - Every button and call to action says exactly what happens, and actions use buttons, not links in a sentence. Every message says what happened and the next step.
 - The Oxford comma, curly quotes and apostrophes (including ’90s), the real ellipsis (…) and multiplication sign (×), and title case for footer section titles and navbar labels.
 - No em dashes, en dashes, or spaced hyphens used as dashes, and no separator characters (middle dot, bullet, vertical bar) between inline items.

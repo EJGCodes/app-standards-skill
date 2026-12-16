@@ -2,7 +2,7 @@
 
 Read this before testing performance, accessibility, or security.
 
-## Web Applications
+## Web Testing Tools
 
 | Area | Tools |
 |---|---|
@@ -35,7 +35,7 @@ Read this before testing performance, accessibility, or security.
 - Test on macOS with "Show scroll bars" set to "Always."
 - In React apps, check re-renders with React DevTools or React Scan.
 
-## Native and Desktop Applications
+## Native and Desktop Testing Tools
 
 | Area | Tools |
 |---|---|
@@ -47,4 +47,4 @@ Read this before testing performance, accessibility, or security.
 | Desktop (Electron or Tauri) | Chrome DevTools for the web layer, plus the platform tools above |
 
 ## When a Tool Is Unavailable
-If a tool cannot run in the current environment, run the static checks that can, and list the rest under "Unverified checks" in the delivery summary.
+If a tool cannot run in the current environment, run the static checks that can, and list the rest under "Unverified checks" in the delivery summary, each with its reason. Then ask the user which to check again (see Unverified Checks in `workflow.md`).

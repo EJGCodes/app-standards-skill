@@ -86,6 +86,12 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 
 ## Content and Legal
 
+### Replace temporary values
+- **What:** Replace every sample stat, price, testimonial, or other fact that was added as a temporary value.
+- **Why:** Temporary values look real, so shipping them would publish claims that aren't true.
+- **How:** Search the project for `app-standards: temporary`, replace each value with real content (or a placeholder until you have it), and remove the comment. The lint script's `temporary-content` check lists any that remain.
+- **Done when:** A search for `app-standards: temporary` finds nothing.
+
 ### Fill in open legal fields
 - **What:** Replace every labeled field in the legal pages (such as "[Company legal name]").
 - **Why:** Legal pages with placeholders are not valid, and published placeholders look unprofessional.
@@ -101,7 +107,7 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 ### Replace the placeholder favicon and logo
 - **What:** Swap the generic placeholder favicon, and the text-only logo if one was used, for the real brand assets.
 - **Why:** Browser tabs, bookmarks and shared links show the favicon, so a placeholder looks unfinished.
-- **How:** Provide the logo and favicon files and ask Claude to add them, or replace the files in the project's public folder, keeping the file names in the favicon set.
+- **How:** Provide the logo and favicon files and ask the AI to add them, or replace the files in the project's public folder, keeping the file names in the favicon set.
 - **Done when:** The real favicon shows in the browser tab and the header shows the real logo.
 
 ### Complete humans.txt
@@ -141,11 +147,11 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 ### Make the site an installable PWA
 - **What:** Add offline support for public pages and an install option.
 - **Why:** Users can open the app from their home screen.
-- **How:** Ask Claude to add a service worker that caches only public pages and the app shell, following the storage rules.
+- **How:** Ask the AI to add a service worker that caches only public pages and the app shell, following the storage rules.
 - **Done when:** The browser offers to install the site and public pages load offline.
 
 ### Block disposable email addresses
 - **What:** Reject throwaway email services at sign-up.
 - **Why:** It reduces repeat sign-ups in apps with free trials or rewards.
-- **How:** Ask Claude to add a check against a maintained disposable email blocklist.
+- **How:** Ask the AI to add a check against a maintained disposable email blocklist.
 - **Done when:** A disposable address is rejected with a clear message.

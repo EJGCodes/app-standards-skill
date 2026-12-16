@@ -27,6 +27,10 @@ Then report:
 
 **Approved exceptions:** listed separately, not counted as findings.
 
-**Unverified checks:** every check that could not be run, and why.
+**Items to double-check:** only the items where the audit is unsure it judged a rule correctly, then ask whether anything looks off.
+
+**Facts to confirm:** stats, prices, testimonials, and other facts with no known source, listed for the user to confirm instead of reported as findings.
+
+**Unverified checks:** every check that could not be run, and why. Note that this means the checks were skipped honestly rather than guessed, then ask which ones to check again (see Unverified Checks in the standards skill's `references/workflow.md`).
 
 End by telling the user that `/app-standards:fix` will fix these in phases, asking any needed decisions first.

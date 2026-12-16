@@ -2,6 +2,8 @@
 
 `.app-standards.json` sits in a project’s root folder and records the choices that decide which rules apply. `/app-standards:new-app` writes it, and Claude reads it before every build, audit, and fix.
 
+When a project has no project file, Claude works out the project type from the code, confirms it with you, and then saves it as a new `.app-standards.json`.
+
 ```json
 {
   "schemaVersion": 1,

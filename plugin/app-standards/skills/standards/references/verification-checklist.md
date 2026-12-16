@@ -4,6 +4,8 @@ Run every applicable check before delivering a build. Skip checks whose applicab
 
 Use Playwright where available, running visual and interaction checks in Chromium, Firefox, and WebKit. Where no browser is available, run the static checks and list the rest under "Unverified checks" in the delivery summary. Never report an unrun check as passed.
 
+Record the measured value from the tool for every check that measures something (scores, contrast ratios, file sizes, timings), and name the tool. A value that wasn't measured is unverified, with its reason (see Unverified Checks in `workflow.md`).
+
 ## Contents
 - [1. Color and Visual Style](#1-color-and-visual-style)
 - [2. Typography](#2-typography)
@@ -49,7 +51,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 
 ## 3. Layout and Responsiveness
 - Check spacing by element type: 12 px between buttons, at least 24 px between a button and a group of tags, 24 px between inputs on one line, and 12 px under titles (16 px under the H1).
-- Confirm the hero order (H1, tagline, buttons, visual) with 16, 32, and 48 px between them, "go back" at the top left above the page title, and settings with common items first and an expandable "Advanced" section.
+- Confirm the hero order (H1, tagline, buttons, visual) with 16, 32, and 48 px between them, and settings with common items first and an expandable "Advanced" section.
 - Confirm tables center their headers and cells, with number columns right-aligned and long text left-aligned.
 - At 320, 375, 768, 1024, 1440 and 1920 px, run `document.documentElement.scrollWidth <= document.documentElement.clientWidth`. Expect true.
 - Screenshot at each test width and while resizing. Check alignment, spacing consistency, and long-text handling.
@@ -150,6 +152,8 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - **[Uploads]** Upload a photo with location data and confirm the stored and displayed copy has none.
 
 ## 7. Writing and Content
+- Confirm every stat, price, testimonial, customer name, and company, legal, or contact detail is from the user, a marked placeholder, or marked `app-standards: temporary`, and that each appears under Content sources in the delivery summary. Confirm none of them sits in JSON-LD, Open Graph, or security.txt.
+- Apply every rule that needs judgment. List only the items you're unsure you got right under Items to double-check, then ask the user whether anything looks off (see `workflow.md`).
 - Search site content for "X, not Y" and "X beats Y" lines, strings of short sentences or fragments, and instructions split across several sentences.
 - Search all visible text, email templates, and legal pages for `—`, `–`, and ` - ` used as dashes. Expect zero.
 - Search the same content for every term on the cliché list in `writing.md`. Expect zero.
@@ -172,6 +176,7 @@ Use Playwright where available, running visual and interaction checks in Chromiu
 - Confirm leading apostrophes curve correctly (’90s), ellipses use the … character, and dimensions use ×.
 
 ## 8. Navigation, Structure, and Search
+- Confirm every "go back" link sits at the top left of the content, above the page title.
 - Run a link checker on every internal and external link. Expect zero broken links and zero redirect chains.
 - Confirm external links open in a new tab, links to non-function pages open in a new tab only from inside a task, and all other internal links open in the same tab. Every new-tab link has `rel="noopener noreferrer"` and a visible indicator.
 - At mobile widths, open and close the navbar and confirm every item is reachable.

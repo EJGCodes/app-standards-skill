@@ -2,7 +2,7 @@
 
 Read this before sending any email or text message: account emails, receipts, notifications, or marketing.
 
-## Messaging
+## Unsubscribing and Preferences
 - **[Messaging]** Every email and text includes an unsubscribe link. Unsubscribing takes one click, requires no login, and is honored immediately.
 - **[Messaging]** When more than one message type is sent, provide a preferences page where users choose which types they still want, alongside an option to unsubscribe from all.
 - Required transactional messages (receipts, password resets, verification, security alerts, trial reminders, renewal notices, and price change notices) are not part of unsubscribe options.
@@ -25,6 +25,6 @@ Read this before sending any email or text message: account emails, receipts, no
 - **Marketing email:**
   - Sent only to people who opted in, confirmed through a link in the first email (double opt-in).
   - Every marketing email includes the sender's physical mailing address.
-  - Every marketing email carries the `List-Unsubscribe` and `List-Unsubscribe-Post` headers for one-click unsubscribe, which Gmail and Yahoo require from bulk senders.
-  - Keep the spam complaint rate under 0.3%.
+  - Every marketing email carries the `List-Unsubscribe` and `List-Unsubscribe-Post` headers for one-click unsubscribe, which Gmail and Yahoo require from bulk senders (check the current docs).
+  - Keep the spam complaint rate under 0.3% (check the current docs).
 - **Testing:** before launch, send every template to Gmail, Outlook, and Apple Mail, in light and dark mode.

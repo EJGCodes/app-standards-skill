@@ -92,13 +92,13 @@ Accept every correct format, then normalize on the server.
 - Password fields validate on every keystroke, with the requirement checklist underneath (requirements in `accounts-and-onboarding.md`) and a show/hide toggle.
 - Validate on the server as well. Client validation is only for fast feedback.
 
-## Submitting
+## Submit Button
 - Never disable the submit button because the form is incomplete or invalid. Clicking it on an incomplete form shows what's missing.
 - The submit button is disabled only in two cases:
   - While the data the form needs is still loading (see Load Order in `ux-patterns.md`).
-  - After it is clicked, while the submission is in progress, with an idempotency key (see `ux-patterns.md`). The submitting state follows Submitting State below.
+  - After it is clicked, while the submission is in progress, with an idempotency key (see `ux-patterns.md`). The submitting state follows While a Form Submits below.
 
-## Submitting State
+## While a Form Submits
 While a form is submitting:
 - The submit button turns a light gray and looks and acts unclickable: no hover or pressed effect, and a `not-allowed` cursor.
 - The whole page takes a light gray tint (a semi-transparent neutral overlay), so nothing else can be clicked either.

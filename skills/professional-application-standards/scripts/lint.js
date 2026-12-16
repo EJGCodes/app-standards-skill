@@ -98,7 +98,7 @@ const ICON_FONT_CDN_RE = /@tabler\/icons-webfont|(?:cdn\.jsdelivr\.net|unpkg\.co
 
 // Checks that must be fixed before a turn ends (all others only flag).
 // The writing rules cover content in the site or app, not developer files or code comments.
-const WRITING_CHECKS = new Set(['dash', 'separator', 'vague-title']);
+const WRITING_CHECKS = new Set(['dash', 'separator', 'vague-title', 'not-contrast']);
 const DEV_DOC_RE = /(?:^|\/)(?:CHANGELOG|README|CONTRIBUTING|HISTORY|DEVLOG|CODE_OF_CONDUCT|SECURITY|LICENSE)[^\/]*$|^docs\//i;
 const COMMENT_LINE_RE = /^\s*(?:\/\/|\/\*|\*|#(?:\s|$)|<!--)/;
 const PROSE_EXT = new Set(['.md', '.mdx', '.txt', '.html', '.htm']);
@@ -115,6 +115,34 @@ const HEADING_RE = /^\s{0,3}#{1,6}\s|<h[1-6][\s>]|\b(?:as|level)=["'{]?h?[1-6]/i
 const LEGACY_VERCEL_KEYS = ['name', 'version', 'alias', 'builds'];
 
 const CLASS_CONTEXT_RE = /class(?:Name)?\s*=|:class\s*=|class:|@apply|\bcn\(|\bclsx\(|\bcva\(|\btw`|\btwMerge\(/;
+
+// Shared by the pastel-card check: a light background with a visible tint (not a neutral).
+const PASTEL_HUES = 'red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
+function pastelHex(hex) {
+  let h = hex.toLowerCase();
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  const v = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const max = Math.max(...v);
+  const min = Math.min(...v);
+  return (max + min) / 510 > 0.85 && max - min >= 10;
+}
+// Shared by the not-contrast check: the visible text on a line.
+const MD_EXT = new Set(['.md', '.mdx', '.txt']);
+const TEXT_MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro']);
+const NOT_RE = /[A-Za-z'"]+,[ \t]+not[ \t]+(?:a |an |the )?[A-Za-z]/;
+const BEATS_RE = /(?:^|[.!?][ \t]+)[A-Z][A-Za-z0-9_'-]*(?:[ \t]+[A-Za-z0-9_'-]+){0,2}[ \t]+beats[ \t]+[A-Za-z0-9_'-]+(?:[ \t]+[A-Za-z0-9_'-]+){0,2}[ \t]*[.!]?[ \t]*$/;
+function textSegments(line, ext) {
+  const segs = [];
+  if (MD_EXT.has(ext)) {
+    segs.push(line.replace(/`[^`]*`/g, ' '));
+  } else if (TEXT_MARKUP_EXT.has(ext)) {
+    const re = />([^<>{}]+)</g;
+    let m;
+    while ((m = re.exec(line))) segs.push(m[1]);
+    if (!/[<>{}();=]/.test(line) && line.trim()) segs.push(line);
+  }
+  return segs.map((s) => s.replace(/’/g, "'").trim()).filter(Boolean);
+}
 
 const CHECKS = [
   {
@@ -360,6 +388,112 @@ const CHECKS = [
     ext: CODE_EXT,
     test(line) {
       return /\btransition(?:-property)?\s*:\s*all\b/i.test(line) || /\btransition(?:Property)?\s*:\s*["'`]all\b/.test(line) || (CLASS_CONTEXT_RE.test(line) && /(?:^|[\s"'`{])(?:[\w-]+:)*transition-all(?=$|[\s"'`}])/.test(line)) ? ['transition all'] : [];
+    }
+  },
+  {
+    id: 'pastel-card',
+    label: 'Pastel or tinted card background; cards use the page background or a neutral (Section 1, see visual-style.md)',
+    ext: CODE_EXT,
+    // Tailwind: unprefixed bg-<color>-50 to -200 (or a light tinted bg-[#hex]) on a rounded box with a border, padding, or shadow.
+    test(line) {
+      if (!CLASS_CONTEXT_RE.test(line)) return [];
+      const B = '(?:^|[\\s"\'`{])';
+      const E = '(?=$|[\\s"\'`}])';
+      if (!new RegExp(B + 'rounded(?:-(?:sm|md|lg|xl|2xl|3xl))?' + E).test(line)) return [];
+      if (!new RegExp(B + '(?:border(?:-[0-9])?|p[xy]?-[0-9.]+|shadow(?:-[a-z]+)?)' + E).test(line)) return [];
+      const hits = [];
+      const re = new RegExp(B + '(bg-(?:' + PASTEL_HUES + ')-(?:50|100|200)(?:/[0-9]+)?|bg-\\[#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\])' + E, 'g');
+      let m;
+      while ((m = re.exec(line))) {
+        if (m[2] === undefined || pastelHex(m[2])) hits.push(m[1]);
+      }
+      return hits;
+    },
+    // CSS: a light tinted background color inside a rule whose selector names a card.
+    fileTest(text) {
+      const out = [];
+      let sel = '';
+      text.split(/\r?\n/).forEach((l, i) => {
+        if (l.length > 2000) return;
+        const b = l.lastIndexOf('{');
+        if (b !== -1) {
+          const s = l.slice(0, b).trim();
+          if (s) sel = s;
+        }
+        if (/card/i.test(sel)) {
+          const m = l.match(/background(?:-color)?\s*:\s*#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/i);
+          if (m && pastelHex(m[1])) out.push({ line: i + 1, hits: ['#' + m[1]], text: l.trim().slice(0, 120) });
+        }
+        if (l.includes('}')) sel = '';
+      });
+      return out;
+    }
+  },
+  {
+    id: 'not-contrast',
+    label: '"X, not Y" or "X beats Y" line in page text; state the point directly (Section 7, see writing.md)',
+    ext: new Set([...MD_EXT, ...TEXT_MARKUP_EXT]),
+    test() { return []; },
+    fileTest(text, file) {
+      const ext = path.extname(file).toLowerCase();
+      const out = [];
+      let fence = false;
+      text.split(/\r?\n/).forEach((l, i) => {
+        if (l.length > 2000) return;
+        if (MD_EXT.has(ext) && /^\s*```/.test(l)) { fence = !fence; return; }
+        if (fence || (MD_EXT.has(ext) && /^ {4}/.test(l))) return;
+        if (!MD_EXT.has(ext) && COMMENT_LINE_RE.test(l)) return;
+        for (const s of textSegments(l, ext)) {
+          if (NOT_RE.test(s) || BEATS_RE.test(s)) { out.push({ line: i + 1, hits: [s.slice(0, 60)], text: l.trim().slice(0, 120) }); break; }
+        }
+      });
+      return out;
+    }
+  },
+  {
+    id: 'temporary-content',
+    label: 'Temporary value still in the project; replace it before launch (Section 7, see writing.md)',
+    ext: CODE_EXT,
+    test(line) {
+      return /app-standards:\s*temporary/.test(line) ? ['temporary value'] : [];
+    }
+  },
+  {
+    id: 'input-font-size',
+    label: 'Input text smaller than 16px; iPhones zoom the page on focus (Section 6, see forms-and-data.md)',
+    ext: CODE_EXT,
+    // Tailwind: unprefixed small text classes on input, textarea, and select tags.
+    test(line) {
+      if (!/<(input|textarea|select|Input|Textarea|Select)\b/.test(line)) return [];
+      const hits = [];
+      const re = /(?:^|[\s"'`{])(text-xs|text-sm|text-\[([0-9]*\.?[0-9]+)px\])(?=$|[\s"'`}])/g;
+      let m;
+      while ((m = re.exec(line))) {
+        if (m[2] === undefined || parseFloat(m[2]) < 16) hits.push(m[1]);
+      }
+      return hits;
+    },
+    // CSS: font-size under 16px (or 1rem) inside a rule whose selector targets an input, textarea, or select.
+    fileTest(text) {
+      const out = [];
+      let sel = '';
+      text.split(/\r?\n/).forEach((l, i) => {
+        if (l.length > 2000) return;
+        const b = l.lastIndexOf('{');
+        if (b !== -1) {
+          const s = l.slice(0, b).trim();
+          if (s) sel = s;
+        }
+        if (/(?:^|[^\w-])(?:input|textarea|select)(?:[^\w-]|$)/i.test(sel)) {
+          const m = l.toLowerCase().match(/font-size\s*:\s*([0-9]*\.?[0-9]+)(px|rem|em)/);
+          if (m) {
+            const v = parseFloat(m[1]);
+            if ((m[2] === 'px' && v < 16) || (m[2] !== 'px' && v < 1)) out.push({ line: i + 1, hits: ['font-size ' + m[1] + m[2]], text: l.trim().slice(0, 120) });
+          }
+        }
+        if (l.includes('}')) sel = '';
+      });
+      return out;
     }
   },
   {

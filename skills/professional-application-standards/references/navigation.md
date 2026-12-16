@@ -58,5 +58,8 @@ Icon buttons in the navbar (search, theme toggle, menu, account, cart, notificat
 - Footer links open their page smoothly, without the browser's loading bar: use the framework's client-side navigation with prefetching, plus the View Transitions API where supported. Where that isn't possible, scroll smoothly to the top of the new page. Links stay real `<a href>` links that work without JavaScript, and reduced motion turns the effect off.
 - Social links use official brand logos styled like the other icons (see `icons-and-media.md`).
 
+## Go Back Links
+- A "go back" link or button always sits in the same spot: the top left of the content, above the page title.
+
 ## Breadcrumbs
 - Add breadcrumbs to any page more than two levels deep.

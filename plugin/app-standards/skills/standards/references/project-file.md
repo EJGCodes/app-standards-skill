@@ -1,6 +1,6 @@
 # Project File
 
-Read this before reading or writing `.app-standards.json`. The file lives in the project root. `/app-standards:new-app` creates it; the lint hook, the reviewer agent, and every later session read it.
+Read this before reading or writing `.app-standards.json`. The file lives in the project root. The new-app command creates it (see `platforms.md`); the lint hook, the reviewer agent, and every later session read it.
 
 ## Format
 
@@ -52,7 +52,7 @@ Read this before reading or writing `.app-standards.json`. The file lives in the
 | `backend` | Backend name | The chosen backend (Supabase by default) |
 | `regions` | List of countries or regions | Decides legal content and minimum age |
 | `legalDetails` | `"provided"`, `"pending"`, or `"declined"` | Whether the builder has answered the legal questions. When `"pending"`, ask again after the first build |
-| `brand.accentColor` | `"user-chosen"` or `"claude-chosen"` | Whether the user picked the accent color. `"claude-chosen"` means the user didn't answer, so offer the options again at the next chance |
+| `brand.accentColor` | `"user-chosen"` or `"ai-chosen"` (older files may say `"claude-chosen"`, which means the same) | Whether the user picked the accent color. `"ai-chosen"` means the user didn't answer, so offer the options again at the next chance |
 | `brand.logo` | `"provided"` or `"text"` | Whether the header uses the user's logo or the site name as text |
 | `brand.favicon` | `"provided"` or `"placeholder"` | Whether the favicon is the user's or a generic placeholder |
 | `brand.defaultTheme` | `"light"` or `"dark"` | The theme shown on first visit. Light unless the builder asked for dark; the other theme is always available |
@@ -63,6 +63,38 @@ Never store legal business details, personal information, or secrets in this fil
 Whenever this file holds exceptions, add `.app-standards.json` to the project's `.gitignore`, so the exceptions stay out of the repository.
 
 Audit findings and fix progress are kept separately, in `.app-standards/audit.json` (see `audit-and-fix.md`). That folder is listed in `.gitignore`.
+
+## Without a Project File
+When there's no `.app-standards.json`, work out the project type from the code and the user's description using the criteria below. Then confirm `kind`, `appType`, `platforms`, and the tags with the user (with the question tool where available) before applying any rules, and save the confirmed values to a new `.app-standards.json`, saying so in one line. When nobody can answer, such as in a scheduled run, state your guesses at the top of the report, mark them as guesses, and don't save them.
+
+### Kind
+- **Website:** most pages present content (marketing pages, a blog, a portfolio, documentation), visitors can use it without signing in, and forms are limited to contact, newsletter, or search.
+- **App:** people use it to do something: they sign in, create or edit their own data, or work in dashboards, editors, settings, or multi-step tools. Every desktop and mobile app is an app, and so is any web app (SaaS products, admin tools, dashboards).
+- A product with a marketing site and a signed-in app is an app; its public pages still follow the [Public] rules.
+
+### App type
+- **Creative:** the main purpose is art, design, media, games, entertainment, or personal expression (see Creative Applications in `workflow.md`).
+- **Professional:** everything else, including tools for creative work that are used for business (a project tracker for a design agency is professional).
+
+### Platforms
+- **web:** runs in a browser (HTML pages, a web framework such as Next.js, Vite, or Astro).
+- **desktop:** a Qt, Electron, or Tauri project, or other native desktop code.
+- **ios:** an Xcode project, or Swift or SwiftUI code.
+- **android:** a Gradle project, or Kotlin or Jetpack Compose code.
+
+### Tags
+| Tag | Signs in the project |
+|---|---|
+| Accounts | A sign-in library or auth provider (Supabase Auth, Auth.js, Clerk), or sign-up, login, or profile pages |
+| Data | A database or ORM storing personal data, analytics or tracking scripts, or cookies beyond the essential ones |
+| Payments | Stripe or another payment library, checkout or pricing pages with a buy button, or in-app purchases |
+| Trials | Trial periods in the pricing or billing code, or "free trial" in the content |
+| Uploads | File inputs that send files to the server, or a storage bucket for user files |
+| Messaging | An email or text message service (Resend, SendGrid, Twilio), or email templates |
+| Backend | Server routes, API endpoints, a database, or server functions |
+| Public | Pages anyone can reach without signing in, or user content that others can see |
+| Web | Runs in a browser |
+| MCP | An MCP server SDK, or code that exposes tools for AI clients |
 
 ## Exceptions
 
@@ -96,6 +128,10 @@ Record an exception only when the user explicitly asks for something a rule bans
 | `encoded-asset` | Images or fonts encoded as `data:` strings, and pasted SVG icon drawing data |
 | `vercel-config` | A `vercel.json` that is not valid JSON, lacks the `$schema` line, or uses legacy properties |
 | `transition-all` | `transition: all` or `transition-property: all` |
+| `pastel-card` | Pastel or tinted card backgrounds: unprefixed Tailwind `bg-<color>-50` to `-200` (or a light tinted `bg-[#hex]`) on rounded boxes with a border, padding, or shadow, and light tinted background colors in CSS rules for cards. Neutral grays and fully rounded tags aren’t flagged |
+| `not-contrast` | “X, not Y” and “X beats Y” lines in page text. Reads only visible text, and skips code blocks, comments, and developer docs |
+| `temporary-content` | Temporary values still marked `app-standards: temporary`, as a reminder to replace them before launch |
+| `input-font-size` | Input, textarea, and select text smaller than 16px: CSS font sizes inside rules for those elements, and unprefixed Tailwind `text-xs`, `text-sm`, or small `text-[Npx]` classes on those tags |
 | `button-ellipsis` | Button labels ending with an ellipsis (`…` or `...`), such as "Import file…" |
 | `title-tooltip` | The HTML `title` attribute used as a tooltip. Runs only when the project file sets `"kind": "app"`, since websites use browser tooltips |
 | `outline-removed` | `outline: none` or `outline: 0`, which needs a visible `:focus-visible` replacement |

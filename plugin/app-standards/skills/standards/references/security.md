@@ -144,7 +144,7 @@ Private data is never accessible after logout or session expiry:
 ## MCP Servers
 **[MCP]** These apply when the app offers an MCP server that AI tools connect to.
 - Serve it from the backend over HTTP (the Streamable HTTP transport). It never runs in the browser, and users never install a local server.
-- Follow the current MCP authorization spec, which is based on OAuth 2.1:
+- Follow the current MCP authorization spec, which is based on OAuth 2.1 (check the current docs):
   - The first time an AI tool connects, the user signs in with their app account and approves a consent screen that lists what the tool will be able to read and change.
   - Publish the server's protected resource metadata, so AI tools can find where to sign in.
   - Accept only tokens issued for this server (check the token's audience), reject expired tokens with a 401, and never accept tokens in the URL.

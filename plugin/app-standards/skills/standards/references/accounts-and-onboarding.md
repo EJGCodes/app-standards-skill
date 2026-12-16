@@ -97,7 +97,7 @@ Rules:
 - It contains everything the user created and everything stored about them, never other users' personal data. Messages the user exchanged are included, with only display names shown for other people.
 - Package it as JSON or CSV and deliver it through a private, expiring download link. Rate-limit exports per user.
 
-## Easy Exit
+## Cancelling and Deleting
 Cancelling a subscription or trial, deleting an account, and requesting data deletion each:
 - Take no more steps than signing up did. One re-authentication and one confirmation don't count.
 - Never require contacting support.

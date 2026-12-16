@@ -65,7 +65,8 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 - Animate only when it clarifies cause and effect (such as interaction states and items entering or leaving) or adds deliberate, occasional delight. Never animate just to decorate.
 - Choose easing for what is changing: ease-out for things entering or responding to input, ease-in for things leaving, and a gentler curve for large movements.
 
-### Handle Every Change Cleanly (IMPORTANT)
+### Handle Every Change Cleanly
+This matters most in this section.
 - Handle every change of content or state cleanly, with no abrupt jumps in layout or content. Animation is the usual way to do it:
   - A checkbox animates its check, and a switch slides its knob.
   - The theme toggle fades the colors smoothly from one theme to the other.

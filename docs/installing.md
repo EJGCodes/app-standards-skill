@@ -2,7 +2,7 @@
 
 Install either the plugin or the standalone skill, not both. They hold the same rules, so installing both loads every rule twice.
 
-The plugin adds commands, two review agents, and hooks on top of the rules. Choose the standalone skill only where plugins can’t be installed.
+The plugin adds commands, two review agents, and hooks on top of the rules. Choose the standalone skill where plugins can’t be installed, or in other AI tools (see [Other AI tools](#other-ai-tools)).
 
 ## Claude Code
 

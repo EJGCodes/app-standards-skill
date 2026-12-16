@@ -61,7 +61,7 @@ Read this before building anything that talks to a server or an API, saves the u
 - Jobs retry a limited number of times and are safe to run twice.
 - Cache data that rarely changes on the server, and public data at the CDN, and clear the cache whenever the data changes. Private data never goes in a shared cache.
 
-## Reliability
+## Clean Code and Failures
 - Handle failed requests and API timeouts cleanly on both frontend and backend.
 - Leave no fixable console errors behind.
 - Prevent memory leaks: clean up event listeners, timers, observers, and pending requests when a component or page closes.

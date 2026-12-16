@@ -39,9 +39,6 @@ The layout stays put when content loads, changes, or moves:
 - Spacing between hero elements is in `spacing.md`.
 - A clear order: the H1 is the largest text on the page, then the tagline, then one or two buttons, then the visual (below or beside the text).
 
-## Go Back Links
-- A "go back" link or button always sits in the same spot: the top left of the content, above the page title.
-
 ## Settings
 - Use progressive disclosure: common settings first, grouped by topic, and advanced settings behind an "Advanced" section that expands.
 

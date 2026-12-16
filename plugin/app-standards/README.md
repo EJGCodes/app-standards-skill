@@ -47,13 +47,13 @@ AI-built sites tend to repeat the same defaults. The rules replace them with spe
 
 ![The lint script scanning a sample page and reporting 12 possible violations, including a banned font, a shadow, a gradient, an em dash, and a login token in localStorage.](https://raw.githubusercontent.com/EJGCodes/app-standards-skill/main/docs/images/lint-demo.gif)
 
-This is the lint script’s real output for a [sample page](https://github.com/EJGCodes/app-standards-skill/blob/main/examples/lint-demo/index.html) written with common AI defaults. In Claude Code and Cowork, the same checks run after every file Claude edits, so Claude hears about each problem right after making it. All 24 checks are listed in [docs/lint-checks.md](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/lint-checks.md).
+This is the lint script’s real output for a [sample page](https://github.com/EJGCodes/app-standards-skill/blob/main/examples/lint-demo/index.html) written with common AI defaults. In Claude Code and Cowork, the same checks run after every file Claude edits, so Claude hears about each problem right after making it. All 28 checks are listed in [docs/lint-checks.md](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/lint-checks.md).
 
 ## What the plugin includes
 
 | Part | What it does |
 |---|---|
-| `standards` skill | The rules in 15 sections, plus 27 reference files that Claude reads only when a task needs them |
+| `standards` skill | The rules in 15 sections, plus 28 reference files that Claude reads only when a task needs them |
 | `/app-standards:new-app` | Asks what your description leaves open, recommends a stack, and writes the project file |
 | `/app-standards:audit` | Reviews an existing project and saves every finding with evidence, without changing project files |
 | `/app-standards:fix` | Fixes saved findings in small phases and verifies each one, running an audit first if needed |
@@ -94,7 +94,7 @@ Each rule carries a tag such as Accounts, Payments, or Web, and the project file
 | 4. Icons, images, and media | Font Awesome Free by default (then Tabler Icons or Solar), official brand logos, your own images or free stock, and compressed media |
 | 5. Motion and interaction | Every change is handled cleanly with no abrupt layout jumps, a double click never repeats an action, and loading states don’t flicker |
 | 6. Forms | The right input types, flexible input formats, and validation messages that say how to fix the problem |
-| 7. Writing | No em dashes or clichés, buttons that name their action, and nothing invented |
+| 7. Writing | No em dashes or clichés, buttons that name their action, and every fact either yours or clearly marked |
 | 8. Navigation and search | Navbar order and spacing, the mobile menu, the footer, clean URLs, structured data, and error pages |
 | 9. Accessibility and theming | WCAG 2.2 AA, full keyboard support, screen reader support, and light and dark themes |
 | 10. Legal and privacy | Legal pages, cookie consent, account deletion, email deliverability, and the rules for free trials and renewals |
@@ -102,7 +102,7 @@ Each rule carries a tag such as Accounts, Payments, or Web, and the project file
 | 12. Performance | PageSpeed scores of 90 or more, a JavaScript budget, retries, and offline handling |
 | 13. Web compatibility | Browser support, fallbacks for when JavaScript fails, print styles, and caching headers |
 | 14. Accounts and onboarding | Sign-in through providers, two-factor authentication, interactive onboarding, and an account section |
-| 15. Components | Interaction states for every control, cards, bento grids, timelines, tooltips, and download buttons |
+| 15. Components | Interaction states for every control, cards, tags and badges, toasts, bento grids, timelines, tooltips, and download buttons |
 
 </details>
 
