@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Professional Apps"
+  short_description: "Professional standards for every app you build"
+  default_prompt: "Use $app-standards:build-professional-apps to build this page to the app standards."

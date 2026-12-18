@@ -1,0 +1,7 @@
+interface:
+  display_name: "App Standards New App"
+  short_description: "Set up a new app under the standards"
+  default_prompt: "Use $app-standards:new-app to set up a new app under the app standards."
+
+policy:
+  allow_implicit_invocation: false

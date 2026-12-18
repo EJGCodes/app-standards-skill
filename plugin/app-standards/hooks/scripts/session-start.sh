@@ -24,7 +24,9 @@ NOTE="This folder is an application project. The app-standards plugin's standard
 if [ -e "$DIR/.app-standards.json" ]; then
   NOTE="$NOTE Project settings and approved rule exceptions are recorded in .app-standards.json."
 else
-  NOTE="$NOTE No .app-standards.json exists yet; /app-standards:new-app creates one."
+  NOTE="$NOTE No .app-standards.json exists yet; the plugin's new-app command creates one."
 fi
-printf '%s\n' "$NOTE"
+# JSON output works in both Claude Code and Codex.
+ESC="$(printf '%s' "$NOTE" | sed 's/\\/\\\\/g; s/"/\\"/g')"
+printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$ESC"
 exit 0

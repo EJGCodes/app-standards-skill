@@ -9,12 +9,14 @@ metadata:
 
 # Standards Audit
 
-Load the `standards` skill from this plugin, then read `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/audit-and-fix.md` and run **Stage 1: Audit** only.
+The standards skill's folder (written below as `<standards folder>`) sits next to this skill's folder: `../standards/` from here. In Claude Code it's `${CLAUDE_PLUGIN_ROOT}/skills/standards`.
 
-- Audit the folder in `$ARGUMENTS` if given, otherwise the current project root.
-- In agent mode, give the `standards-reviewer` agent the target folder, the tags and exceptions, the skill directory `${CLAUDE_PLUGIN_ROOT}/skills/standards`, and audit mode.
+Load the `standards` skill from this plugin, then read `<standards folder>/references/audit-and-fix.md` and run **Stage 1: Audit** only.
+
+- Audit the folder the user named with the command (`$ARGUMENTS` in Claude Code), if any, otherwise the current project root.
+- In agent mode, give the `standards-reviewer` agent the target folder, the tags and exceptions, the standards folder as the skill directory, and audit mode.
 - Run the reviewer in the foreground and wait for its result.
-- In chat mode, run `${CLAUDE_PLUGIN_ROOT}/skills/standards/scripts/lint.js --scan <folder>` and work through the verification checklist yourself.
+- In chat mode, run `<standards folder>/scripts/lint.js --scan <folder>` and work through the verification checklist yourself.
 - Save the findings to `.app-standards/audit.json`. That file, and adding `.app-standards/` to `.gitignore`, are the only changes this command makes.
 
 Then report:

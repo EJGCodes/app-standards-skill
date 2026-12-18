@@ -33,5 +33,23 @@ The plugin adds these commands in the Claude apps, Claude Code, and Cowork:
 ### Skill names
 - In the plugin, this skill is `standards`. On its own, it's `professional-application-standards`.
 
+## OpenAI
+
+### Codex
+Codex runs in the ChatGPT desktop app, Codex CLI, and the IDE extension.
+- **Question tool:** `request_user_input`, where Codex offers it (Plan mode, and Default mode in current releases). It takes up to three questions at a time, so split longer sets across several calls. Otherwise, ask in plain text.
+- **Reviewer and fixer agents:** the custom agents `standards-reviewer` and `standards-fixer`, when the user has copied their files from the plugin's `codex/agents/` folder into `~/.codex/agents/` or a project's `.codex/agents/`. Start one by asking Codex to spawn that agent by name and waiting for its result. Codex can't make an agent read-only, so the reviewer keeps to its own read-only instructions. Without the agents, use the fallbacks.
+- **Lint hook, end-of-turn check, and session start:** the plugin's hooks, in the ChatGPT desktop app and Codex CLI, once the user has reviewed and trusted them (`/hooks` in Codex CLI). They don't run in the IDE extension or in cloud tasks. If no lint feedback arrives after an edit, run the lint script yourself.
+- **Commands:** the plugin's command skills, which only run when the user names them: `$app-standards:new-app`, `$app-standards:audit`, `$app-standards:fix` (with its arguments after it, as in `$app-standards:fix next`), and `$app-standards:launch-tasks`.
+- **Skill names:** recent Codex CLI versions choose skills by name only, so the plugin also has `build-professional-apps`, a short entry point that sends Codex to this skill. Either name leads to the same rules.
+- **Project instructions:** a project's `AGENTS.md` can tell Codex to use this skill for every interface change.
+
+### ChatGPT
+ChatGPT on the web, desktop, and phones (outside Codex).
+- **Question tool:** none. Ask in plain text.
+- **Agents, hooks, and commands:** none. Audits and fixes run in chat mode, one phase per message. The user can pick this skill with `@`.
+- **Lint script:** when the code environment can run Node.js, run `node scripts/lint.js --scan <folder>` on the files you have. Otherwise, list the lint checks as unverified, with the reason "Tool not available here."
+- **Files:** work only from files the user uploaded or shared in the chat, and say which files you checked.
+
 ## Other Platforms
 Other AI platforms don't have their own section yet. Use the fallbacks in the Neutral Names table.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "App Standards Fix"
+  short_description: "Fix saved standards problems in phases"
+  default_prompt: "Use $app-standards:fix to fix the next phase of app standards findings."
+
+policy:
+  allow_implicit_invocation: false

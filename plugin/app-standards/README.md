@@ -4,7 +4,7 @@
 </picture>
 
 <p>
-  <img alt="Version 2.5" src="https://img.shields.io/badge/version-2.5-2F5BC4">
+  <img alt="Version 3.0" src="https://img.shields.io/badge/version-3.0-2F5BC4">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2F5BC4">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-2F5BC4">
   <img alt="Claude skill" src="https://img.shields.io/badge/Claude-skill-2F5BC4">
@@ -12,7 +12,7 @@
 
 app-standards is a set of rules Claude follows when it builds or changes a website, web app, or desktop or mobile app. The rules cover design, UX, writing, accessibility, SEO, legal and privacy, security, sign-in, and performance.
 
-It comes in two forms. The Claude plugin adds commands, a separate reviewer that checks Claude’s work, and hooks that flag problems while Claude edits files. The standalone skill holds the same rules on their own, for places where plugins can’t be installed, and works in other AI tools that read `SKILL.md`, such as Codex, Gemini, and Cursor. Install it in those with `npx skills add EJGCodes/app-standards-skill`. In-game interfaces are out of scope.
+It comes in two forms. The plugin, for Claude and Codex, adds commands, a separate reviewer that checks the AI’s work, and hooks that flag problems while it edits files. The standalone skill holds the same rules on their own, for places where plugins can’t be installed, and works in other AI tools that read `SKILL.md`, such as Codex, Gemini, and Cursor. Install it in those with `npx skills add EJGCodes/app-standards-skill`. In-game interfaces are out of scope.
 
 ## Quick start
 
@@ -24,6 +24,8 @@ In Claude Code:
 ```
 
 In the Claude app or Cowork, download `app-standards.plugin` from the [latest release](https://github.com/EJGCodes/app-standards-skill/releases/latest), then upload it in Customize, on the Plugins tab.
+
+In Codex CLI, run `codex plugin marketplace add EJGCodes/app-standards-skill`, install App Standards from `/plugins`, and trust its hooks in `/hooks`.
 
 After that, ask Claude to build something as you normally would. For a new project, `/app-standards:new-app` followed by a sentence about the project sets up the project file first. Other ways to install, including the standalone skill, are in [docs/installing.md](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/installing.md).
 
@@ -108,13 +110,13 @@ Each rule carries a tag such as Accounts, Payments, or Web, and the project file
 
 ## Where each part runs
 
-| Part | Claude chat | Cowork | Claude Code | Other AI tools (standalone skill) |
-|---|---|---|---|---|
-| Rules | Yes | Yes | Yes | Yes |
-| Commands | Yes | Yes | Yes | No. Ask in plain words instead |
-| Audit and fix | One phase per message | All phases in one go | All phases in one go | One phase per message |
-| Reviewer and fixer agents | No. Claude checks its own work with the lint script | Yes | Yes | No. The AI checks its own work with the lint script |
-| Hooks | No | Yes | Yes | No |
+| Part | Claude chat | Cowork | Claude Code | Codex | ChatGPT | Other AI tools (standalone skill) |
+|---|---|---|---|---|---|---|
+| Rules | Yes | Yes | Yes | Yes | Desktop app now; web and phones once listed | Yes |
+| Commands | Yes | Yes | Yes | Yes, named with `$` | No. Ask in plain words instead | No. Ask in plain words instead |
+| Audit and fix | One phase per message | All phases in one go | All phases in one go | All phases with the optional agents, otherwise one per message | One phase per message | One phase per message |
+| Reviewer and fixer agents | No. Claude checks its own work with the lint script | Yes | Yes | Optional, installed separately | No | No. The AI checks its own work with the lint script |
+| Hooks | No | Yes | Yes | Yes, once you trust them (desktop app and CLI) | No | No |
 
 ## Documentation
 

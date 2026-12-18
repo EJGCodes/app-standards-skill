@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // app-standards session start
 // Prints a one-line note when the session starts in an application project,
-// so Claude loads the standards skill before building. Prints nothing elsewhere.
+// so the AI loads the standards skill before building. Prints nothing elsewhere.
 'use strict';
 
 const fs = require('fs');
@@ -30,8 +30,9 @@ function main(raw) {
   if (!isApp) return;
   let note = 'This folder is an application project. The app-standards plugin\'s standards skill applies to building, editing or reviewing it, and is loaded before that work begins.';
   if (has(dir, '.app-standards.json')) note += ' Project settings and approved rule exceptions are recorded in .app-standards.json.';
-  else note += ' No .app-standards.json exists yet; /app-standards:new-app creates one.';
-  process.stdout.write(note + '\n');
+  else note += ' No .app-standards.json exists yet; the plugin\'s new-app command creates one.';
+  // JSON output works in both Claude Code and Codex.
+  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: note } }) + '\n');
 }
 
 let raw = '';

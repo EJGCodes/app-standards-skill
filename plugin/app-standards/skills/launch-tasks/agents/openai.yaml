@@ -1,0 +1,7 @@
+interface:
+  display_name: "App Standards Launch Tasks"
+  short_description: "List the launch tasks only you can do"
+  default_prompt: "Use $app-standards:launch-tasks to list my launch tasks."
+
+policy:
+  allow_implicit_invocation: false

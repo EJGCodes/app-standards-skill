@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.0
+
+### New
+- Codex support. The plugin now installs in Codex (the ChatGPT desktop app and Codex CLI) from this repository with `codex plugin marketplace add EJGCodes/app-standards-skill`, using a new portable manifest (`plugin/app-standards/plugin.json`) and a Codex marketplace file (`.agents/plugins/marketplace.json`). The Claude files are unchanged, and both platforms install from the same plugin folder.
+- Codex hooks: the lint check after edits, the end-of-turn check, and the session start note run in Codex once the user trusts them, from a new `hooks/codex-hooks.json` that points at the same scripts.
+- The lint script reads Codex edits. Codex reports an edit as patch text, so the lint now finds every added, updated, or moved file in the patch, checks each one, and records it for the end-of-turn check. Claude edits work as before.
+- Codex versions of the reviewer and fixer agents, in `plugin/app-standards/codex/agents/`, to copy into `~/.codex/agents/` or a project's `.codex/agents/`. Codex plugins can't include agents, so this step is optional; without it, Codex runs audits and fixes in chat mode.
+- A short entry point, `build-professional-apps`, sends Codex to the rules. Recent Codex CLI versions choose skills by name only, and "standards" doesn't say what the skill is for. Claude never loads it on its own, so nothing changes there. The install guide also explains Codex's `omit_skill_descriptions` setting as another option.
+- Every skill has an `agents/openai.yaml` with its Codex display name and default prompt. The four commands are explicit-only in Codex, so they only run when named (`$app-standards:audit` and so on).
+- `platforms.md` has an "OpenAI" section, with Codex (`request_user_input` as the question tool, the hooks once trusted, the optional agents, and the `$` commands) and ChatGPT (questions in text, chat mode, and the lint script only when its code environment can run Node.js).
+- The install guide covers Codex (installing, trusting the hooks, the optional agents, and an `AGENTS.md` snippet) and ChatGPT, and the README's table of where each part runs has Codex and ChatGPT columns.
+
+### Changed
+- The session start note is sent as JSON, which both Claude Code and Codex accept, and names "the plugin's new-app command" instead of the Claude command.
+- The command skills refer to the standards skill's folder by its place next to them (`../standards/`), so their paths work in Codex as well as Claude Code.
+- CONTRIBUTING covers keeping both manifests, both hook files, and both sets of agents in step.
+
 ## 2.5
 
 ### New

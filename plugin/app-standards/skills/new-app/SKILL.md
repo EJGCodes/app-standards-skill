@@ -9,24 +9,26 @@ metadata:
 
 # New App Setup
 
+The standards skill's folder (written below as `<standards folder>`) sits next to this skill's folder: `../standards/` from here. In Claude Code it's `${CLAUDE_PLUGIN_ROOT}/skills/standards`.
+
 Set up a new project so every later session builds it to the app-standards rules.
 
 ## 1. Load the standards
 Load the `standards` skill from this plugin. Then read:
-- `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/project-file.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/layout-patterns.md`, to name the standard layout for the app type
-- The Legal Questions section of `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/legal-and-privacy.md`
+- `<standards folder>/references/project-file.md`
+- `<standards folder>/references/layout-patterns.md`, to name the standard layout for the app type
+- The Legal Questions section of `<standards folder>/references/legal-and-privacy.md`
 
 ## 2. Check for an existing project file
 If `.app-standards.json` already exists in the project root, read it, show the user its current settings, and ask only what they want to change. Otherwise continue.
 
 ## 3. Ask the setup questions
-Use the description in `$ARGUMENTS` (if given) to skip anything it already answers. Ask the rest in as few rounds as possible, using AskUserQuestion when available:
+Use the description the user gave with the command (`$ARGUMENTS` in Claude Code), if any, to skip anything it already answers. Ask the rest in as few rounds as possible, using AskUserQuestion when available:
 1. **Platforms:** web, desktop, iOS, Android.
 2. **Features:** accounts, payments, a free trial, file uploads, email or text messages, public pages or public user content, and an MCP server for AI tools. For a free trial, also ask whether it collects a card (always recommend it), its length and the price after it. Derive the applicability tags from the answers. Add `Backend` when any feature needs a server or database, and `Data` when personal data or non-essential cookies are involved.
 3. **Sensitive data:** health, financial, precise location, government ID, or anything involving minors.
 4. **App type:** professional or creative. Ask only if the description doesn't make it clear.
-5. **Frontend:** recommend per the Default Stack in the Frontend and Hosting section of `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/workflow.md` (Next.js, Vite, or Astro by project type, with Tailwind CSS and Basecoat UI), and let the user choose.
+5. **Frontend:** recommend per the Default Stack in the Frontend and Hosting section of `<standards folder>/references/workflow.md` (Next.js, Vite, or Astro by project type, with Tailwind CSS and Basecoat UI), and let the user choose.
 6. **Host:** Vercel unless the user prefers another.
 7. **Regions:** where the app operates or has users.
 8. **Brand colors:** ask whether the user has brand colors. If not, show a few accent color options as swatches (with their names and how each suits the app) and let the user choose. Never pick one without asking. If the user skips, pick one, say which and why, and record `"accentColor": "ai-chosen"`.

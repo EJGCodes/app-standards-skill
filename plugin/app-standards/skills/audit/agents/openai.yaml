@@ -1,0 +1,7 @@
+interface:
+  display_name: "App Standards Audit"
+  short_description: "Find standards problems and save them"
+  default_prompt: "Use $app-standards:audit to audit this project against the app standards."
+
+policy:
+  allow_implicit_invocation: false

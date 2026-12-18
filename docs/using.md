@@ -2,6 +2,8 @@
 
 The rules load whenever Claude builds or changes an application, so most of the time you just ask for what you want. The commands below cover starting a project, auditing one, fixing it, and preparing it for launch.
 
+In Codex, the commands are named with `$` instead of `/`, as in `$app-standards:audit`. In ChatGPT and other AI tools, ask for the same thing in plain words.
+
 ## Starting a project
 
 Run `/app-standards:new-app` with a short description:

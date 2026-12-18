@@ -1,0 +1,20 @@
+{
+  "name": "app-standards-marketplace",
+  "interface": {
+    "displayName": "App Standards"
+  },
+  "plugins": [
+    {
+      "name": "app-standards",
+      "source": {
+        "source": "local",
+        "path": "./plugin/app-standards"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

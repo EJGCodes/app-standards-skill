@@ -3,7 +3,7 @@ name: standards
 description: Design, UX, writing, accessibility, SEO, legal, security, sign-in, and performance standards for building, editing, or reviewing any website, web app, or software application. Use whenever creating or changing an application's interface, content, accounts, or backend, including landing pages, dashboards, SaaS products, admin tools, desktop and mobile apps, even if the user does not mention standards or quality. Does not apply to in-game UIs.
 license: MIT
 metadata:
-  version: "2.5"
+  version: "3.0"
   internal: "true"
 ---
 

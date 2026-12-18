@@ -8,12 +8,14 @@ metadata:
 
 # Launch Tasks
 
+The standards skill's folder (written below as `<standards folder>`) sits next to this skill's folder: `../standards/` from here. In Claude Code it's `${CLAUDE_PLUGIN_ROOT}/skills/standards`.
+
 Produce the checklist of tasks the builder must complete before launch, and explain each one.
 
 ## 1. Gather the project context
 - Read `.app-standards.json` if it exists for the tags, host, backend, and `legalDetails` status. If it doesn't exist, infer the tags from the code and say which you inferred.
-- Read the Builder Launch Tasks section of `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/web-developer-checklist.md`.
-- Read `${CLAUDE_PLUGIN_ROOT}/skills/standards/references/launch-task-guide.md`.
+- Read the Builder Launch Tasks section of `<standards folder>/references/web-developer-checklist.md`.
+- Read `<standards folder>/references/launch-task-guide.md`.
 
 ## 2. Choose the applicable tasks
 Include a task only when the project needs it. Check the code, not just the tags:

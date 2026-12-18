@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Standards"
+  short_description: "Professional standards for every app you build"
+  default_prompt: "Use $app-standards:standards to build this page to the app standards."

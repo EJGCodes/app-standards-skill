@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // app-standards lint
-// Hook mode (default): reads a PostToolUse event on stdin, checks the edited file,
+// Hook mode (default): reads a PostToolUse event on stdin (a Claude file edit or a Codex apply_patch), checks the edited files,
 // and reports possible violations to Claude as non-blocking context (JSON on stdout).
 // Scan mode: `node lint.js --scan <folder>` checks every file and prints a report.
 // Stop mode: `node lint.js --stop` runs at the end of a turn. It re-checks the files edited
@@ -724,21 +724,39 @@ function recordEdit(sessionId, file, root) {
   }
 }
 
+// Files a Codex apply_patch edit touched: added, updated, and moved-to paths. Deleted files are skipped.
+function patchFiles(command) {
+  const text = Array.isArray(command) ? command.join('\n') : String(command || '');
+  if (!text.includes('*** Begin Patch')) return [];
+  const files = [];
+  const re = /^\*\*\* (?:Add File|Update File|Move to): (.+?)\s*$/gm;
+  let m;
+  while ((m = re.exec(text))) if (!files.includes(m[1])) files.push(m[1]);
+  return files;
+}
+
 function hook(raw) {
   let input;
   try { input = JSON.parse(raw || '{}'); } catch (e) { process.exit(0); }
   const toolInput = input.tool_input || {};
-  let file = toolInput.file_path || toolInput.path;
-  if (!file || typeof file !== 'string') process.exit(0);
+  // Claude sends one file path; Codex sends the patch text of an apply_patch edit.
+  const direct = toolInput.file_path || toolInput.path;
+  const targets = typeof direct === 'string' && direct ? [direct] : patchFiles(toolInput.command);
+  if (!targets.length) process.exit(0);
   const cwd = input.cwd || process.cwd();
-  if (!path.isAbsolute(file)) file = path.resolve(cwd, file);
-  const root = findProjectRoot(path.dirname(file), cwd);
-  if (shouldSkip(file, root)) process.exit(0);
-  recordEdit(input.session_id, file, root);
-  const results = lintFile(file, root, loadExceptions(root));
-  if (!results.length) process.exit(0);
-  let message = 'app-standards lint found possible rule violations in the file just edited.\n' +
-    formatFile(path.relative(root, file) || path.basename(file), results) +
+  const parts = [];
+  for (let file of targets) {
+    if (!path.isAbsolute(file)) file = path.resolve(cwd, file);
+    if (!fs.existsSync(file)) continue;
+    const root = findProjectRoot(path.dirname(file), cwd);
+    if (shouldSkip(file, root)) continue;
+    recordEdit(input.session_id, file, root);
+    const results = lintFile(file, root, loadExceptions(root));
+    if (results.length) parts.push(formatFile(path.relative(root, file) || path.basename(file), results));
+  }
+  if (!parts.length) process.exit(0);
+  let message = 'app-standards lint found possible rule violations in the ' + (targets.length > 1 ? 'files' : 'file') + ' just edited.\n' +
+    parts.join('\n\n') +
     '\nThese are flags, not blocks. Each one is either fixed, or recorded as an exception in .app-standards.json if the user explicitly approved it.';
   if (message.length > MAX_MESSAGE_CHARS) message = message.slice(0, MAX_MESSAGE_CHARS) + '\n(truncated)';
   process.stdout.write(JSON.stringify({

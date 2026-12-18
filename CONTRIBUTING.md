@@ -13,7 +13,10 @@ Issues and pull requests are welcome, from typo fixes to new rules.
 
 ## Releases
 
-- Update the version in `plugin.json`, in both `SKILL.md` files, and in the version badge in both READMEs, and add an entry to both changelogs.
+- Update the version in both plugin manifests (`plugin/app-standards/.claude-plugin/plugin.json` for Claude and `plugin/app-standards/plugin.json` for Codex), in both `SKILL.md` files, and in the version badge in both READMEs, and add an entry to both changelogs.
+- Hooks are declared twice, in `hooks/hooks.json` for Claude and `hooks/codex-hooks.json` for Codex. Both point at the same scripts; keep their events in step.
+- The Codex agents in `codex/agents/` are generated from the Claude agents in `agents/`. When you change an agent, change both.
+- `skills/build-professional-apps/` only points to `skills/standards/`, so Codex can find the rules by a descriptive name. Keep the rules in `standards`, and keep the pointer's Claude setting `disable-model-invocation: true`, so Claude doesn't load the rules twice.
 - Versions use two numbers, such as 2.3. A third number is only for a fix to an existing release, such as 2.3.1.
 - The plugin folder keeps its own README, license, and changelog so it can work as a repository on its own. Keep them in step with the files at the top of the repository.
 
@@ -27,26 +30,33 @@ Issues and pull requests are welcome, from typo fixes to new rules.
 ├── LICENSE
 ├── .claude-plugin/
 │   └── marketplace.json                     lets Claude Code install from this repository
+├── .agents/
+│   └── plugins/marketplace.json             lets Codex install from this repository
 ├── docs/                                    installation, usage, the project file, and lint checks
 ├── examples/
 │   └── lint-demo/                           the sample page scanned in the README demo
 ├── plugin/
 │   └── app-standards/                       the plugin
-│       ├── .claude-plugin/                  plugin.json and marketplace.json
-│       ├── skills/
+│       ├── plugin.json                      the plugin manifest for Codex
+│       ├── .claude-plugin/                  the plugin manifest and marketplace for Claude
+│       ├── skills/                          each with agents/openai.yaml for Codex
 │       │   ├── standards/                   the rules, 28 reference files, and the lint script
+│       │   ├── build-professional-apps/     a short entry point to the rules, for Codex
 │       │   ├── new-app/
 │       │   ├── audit/
 │       │   ├── fix/
 │       │   └── launch-tasks/
-│       ├── agents/                          standards-reviewer and standards-fixer
+│       ├── agents/                          standards-reviewer and standards-fixer, for Claude
+│       ├── codex/agents/                    the same two agents for Codex, copied in separately
 │       └── hooks/
-│           ├── hooks.json
+│           ├── hooks.json                   hooks for Claude
+│           ├── codex-hooks.json             the same hooks for Codex
 │           └── scripts/                     hook launcher and session start, in Node and bash
 └── skills/
     └── professional-application-standards/  the standalone skill
         ├── SKILL.md
         ├── LICENSE
+        ├── agents/openai.yaml               Codex display settings
         ├── references/
         └── scripts/                         the lint script
 ```

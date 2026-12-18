@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # app-standards lint (bash fallback for machines without Node.js).
-# Hook mode (default): checks the edited file and reports possible violations as non-blocking context.
-# Stop mode (--stop): re-checks the files edited this turn for the gate checks, and asks Claude to fix them, at most twice.
+# Hook mode (default): checks the edited files (a Claude file edit or a Codex apply_patch) and reports possible violations as non-blocking context.
+# Stop mode (--stop): re-checks the files edited this turn for the gate checks, and asks the AI to fix them, at most twice.
 # Runs a reduced set of the checks in lint.js. Exceptions in .app-standards.json are honored per rule only:
 # any exception for a rule turns that rule off here.
 MODE="${1:-hook}"
@@ -386,16 +386,31 @@ $TAIL"
   exit 0
 fi
 
-# Hook mode
-TARGET="$(json_str file_path)"
-[ -z "$TARGET" ] && exit 0
-prepare "$TARGET" || exit 0
-mkdir -p "$STATE_DIR" 2>/dev/null && { grep -qxF "$FILE" "$STATE_FILES" 2>/dev/null || printf '%s\n' "$FILE" >> "$STATE_FILES"; }
-gate_checks
-flag_checks
-[ -z "$REPORT" ] && exit 0
-MSG="app-standards lint found possible rule violations in the file just edited.
-${FILE#$ROOT/}$REPORT
+# Hook mode: Claude sends one file path; Codex sends the patch text of an apply_patch edit.
+TARGETS="$(json_str file_path)"
+if [ -z "$TARGETS" ]; then
+  TARGETS="$(printf '%s' "$INPUT" | grep -oE '\*\*\* (Add File|Update File|Move to): [^\\"]+' | sed -E 's/^\*\*\* (Add File|Update File|Move to): //; s/[[:space:]]+$//' | awk '!seen[$0]++')"
+fi
+[ -z "$TARGETS" ] && exit 0
+COUNT="$(printf '%s\n' "$TARGETS" | grep -c .)"
+ALL=""
+while IFS= read -r T; do
+  [ -z "$T" ] && continue
+  prepare "$T" || continue
+  mkdir -p "$STATE_DIR" 2>/dev/null && { grep -qxF "$FILE" "$STATE_FILES" 2>/dev/null || printf '%s\n' "$FILE" >> "$STATE_FILES"; }
+  REPORT=""
+  gate_checks
+  flag_checks
+  [ -n "$REPORT" ] && ALL="${ALL:+$ALL
+
+}${FILE#$ROOT/}$REPORT"
+done <<EOF
+$TARGETS
+EOF
+[ -z "$ALL" ] && exit 0
+WHAT="file"; [ "$COUNT" -gt 1 ] && WHAT="files"
+MSG="app-standards lint found possible rule violations in the $WHAT just edited.
+$ALL
 These are flags, not blocks. Each one is either fixed, or recorded as an exception in .app-standards.json if the user explicitly approved it."
 printf '{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"%s"}}\n' "$(json_escape "$MSG")"
 exit 0

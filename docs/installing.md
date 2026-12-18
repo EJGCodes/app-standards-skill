@@ -2,7 +2,7 @@
 
 Install either the plugin or the standalone skill, not both. They hold the same rules, so installing both loads every rule twice.
 
-The plugin adds commands, two review agents, and hooks on top of the rules. Choose the standalone skill where plugins can’t be installed, or in other AI tools (see [Other AI tools](#other-ai-tools)).
+The plugin adds commands, two review agents, and hooks on top of the rules, in Claude and in Codex. Choose the standalone skill where plugins can’t be installed, or in other AI tools (see [Other AI tools](#other-ai-tools)).
 
 ## Claude Code
 
@@ -53,6 +53,49 @@ The repository has two marketplace files with the same marketplace name:
 
 In regular chat, the rules and commands work, and Claude checks its own work with the lint script. The hooks and agents run only in Cowork and Claude Code. Sharing an uploaded plugin with other people requires a Team or Enterprise plan.
 
+## Codex
+
+Codex (in the ChatGPT desktop app and Codex CLI) installs the same plugin from this repository: the rules, the four commands, and the hooks. The reviewer and fixer agents are a separate, optional step, because Codex plugins can’t include agents.
+
+### Install the plugin
+
+In Codex CLI:
+
+```bash
+codex plugin marketplace add EJGCodes/app-standards-skill
+```
+
+Then enter `/plugins`, install App Standards from the app-standards marketplace, and start a new session. In the ChatGPT desktop app, add the same marketplace in Codex, then install the plugin from the Plugins tab.
+
+### Trust the hooks
+
+Codex doesn’t run a plugin’s hooks until you review and trust them. In Codex CLI, enter `/hooks` and trust the three App Standards hooks (the lint check after edits, the end-of-turn check, and the session start note). Trust them again after updating the plugin if Codex asks. Hooks don’t run in the IDE extension or in cloud tasks.
+
+### Add the reviewer and fixer agents (optional)
+
+Copy the two files in `plugin/app-standards/codex/agents/` into `~/.codex/agents/` (every project) or a project’s `.codex/agents/` (that project only). With them, audits and fixes use a separate reviewer and run every phase in one go. Without them, Codex runs audits and fixes in the conversation, one phase per message.
+
+### Use it
+
+The commands are skills you name with `$`: `$app-standards:new-app`, `$app-standards:audit`, `$app-standards:fix` (add `next`, `status`, or another argument after it), and `$app-standards:launch-tasks`. They never start on their own. The rules apply automatically when Codex builds or changes an interface, and you can load them by hand with `$app-standards:build-professional-apps`.
+
+Recent versions of Codex CLI show the model only each skill’s name, not its description, when choosing skills. So the plugin also includes `build-professional-apps`, a short entry point whose name says what it’s for, which sends Codex to the same rules. Claude never loads it on its own and keeps using the rules as before.
+
+To make sure Codex always uses the rules in a project, add this to the project’s `AGENTS.md`:
+
+```markdown
+## Interface standards
+Use the app-standards skill whenever you build, change, or review this project’s interface, content, accounts, or backend.
+```
+
+Another option is to show Codex every skill’s description again, as it did before version 0.176: add `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml`, then restart Codex. This affects all of your skills, not just this one.
+
+## ChatGPT
+
+In the ChatGPT desktop app, install the plugin through Codex as described above, or add the standalone skill. ChatGPT on the web and on phones only loads skills inside a plugin from the public plugin directory, and App Standards isn’t listed there yet. A version without hooks may be submitted later.
+
+In ChatGPT outside Codex there are no hooks, agents, or commands: name the skill with `@`, and ask for an audit or fix in plain words. ChatGPT runs the lint script when its code environment can, and lists the lint checks as unverified when it can’t.
+
 ## The standalone skill
 
 In the Claude app, compress the `skills/professional-application-standards` folder itself into a zip file, then upload it under Customize, in the Skills tab.
@@ -61,7 +104,7 @@ In Claude Code, copy `skills/professional-application-standards` into `~/.claude
 
 ## Other AI tools
 
-The standalone skill follows the open Agent Skills format, so other AI tools that read `SKILL.md` can use it. The plugin’s hooks, agents, and commands are Claude Code features, so other tools get the rules and the lint script but not the automatic checks. Without the review agents, the skill runs audits and fixes in the conversation instead (its “chat mode”), and the lint runs when the AI calls it.
+The standalone skill follows the open Agent Skills format, so other AI tools that read `SKILL.md` can use it. The plugin’s hooks, agents, and commands only run in Claude and Codex, so other tools get the rules and the lint script but not the automatic checks. Without the review agents, the skill runs audits and fixes in the conversation instead (its “chat mode”), and the lint runs when the AI calls it.
 
 ### With the Skills CLI
 
@@ -73,7 +116,7 @@ npx skills add EJGCodes/app-standards-skill
 
 Add `-g` to install it for every project instead of the current one, or `-a` with a tool name (such as `-a codex`) to choose which tools get it. The CLI offers only the standalone skill. The plugin’s skills are marked internal so they stay out of the list, because they only work inside the Claude plugin.
 
-### Codex, Gemini CLI, Cursor, GitHub Copilot, and VS Code
+### Gemini CLI, Cursor, GitHub Copilot, VS Code, and Codex without the plugin
 
 To install by hand, copy the `skills/professional-application-standards` folder into one of these:
 
@@ -90,12 +133,8 @@ Most tools that read skills check these folders. Gemini CLI also reads `.gemini/
 
 The Gemini app blocks scripts that need the internet. The lint script works offline, so it isn’t affected.
 
-### ChatGPT
-
-In the ChatGPT desktop app and Codex, add the skill as described for Codex above. ChatGPT on the web and on phones only loads skills that come inside a ChatGPT plugin, which this repository doesn’t include.
-
 ## Requirements
 
 - Node.js 18 or later, for the plugin’s hooks. Without Node, the hooks fall back to bash and run a smaller set of checks.
-- Git for Windows (Git Bash) on Windows, which Claude Code uses to run hook commands.
+- On Windows, bash (Git for Windows includes it), which runs the hook commands in Claude Code and Codex.
 - Playwright, optionally, for the reviewer’s browser checks. Without it, the reviewer reports those checks as unverified.
