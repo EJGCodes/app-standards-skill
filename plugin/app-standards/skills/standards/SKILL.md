@@ -120,6 +120,7 @@ Read `references/ux-patterns.md`, `references/notices-and-toasts.md`, and the in
 - Handle every content and state change cleanly, with no abrupt jumps in layout. Animate with `transform` and `opacity`, with the same type of animation at the same speed in both directions. Never `transition: all`, and always respect reduced motion.
 - No looping arrow loaders, bars along the top edge of the page, popups on page load beyond the allowed notices, or dark patterns.
 - Every empty state teaches the first action with one clear button. In apps, the main action stays in the same spot, and a fully quit app reopens on the home screen.
+- Text that changes because of a button ("Copied," "Nothing saved yet") sits under that button, in space reserved for it, never in a toast.
 - After 30 minutes without interaction, the app returns to the home screen, and every kind of temporary data has a lifetime.
 
 ## 6. Forms and Input
@@ -128,6 +129,7 @@ Read `references/forms-and-data.md` first.
 
 - Every field follows its input table, with a visible label, text of at least 16 px, the right keyboard, and a length limit enforced on the server.
 - Accept every correct format and block only characters that can never be valid. Validate when a field is left, and never disable submit because a form is incomplete (only while loading or submitting, when the page tints and a spinner shows in the middle of the screen).
+- An input's explainer text sits below it as one short sentence with no commas. Phone, card, and code numbers are grouped the way people read them, both shown and while typing.
 - Form results, especially errors, also show a toast from the top of the screen with a short summary and the next step, while field errors stay beside their fields.
 - The first incorrect field shakes briefly on a failed submit, a blocked character, or a wrong code, except with reduced motion.
 - Backspace never clears a whole field, and search ignores case, accents, extra spaces, and small typos.
@@ -149,6 +151,7 @@ Read `references/writing.md` and `references/titles-and-headings.md` first.
 Read `references/navigation.md`, `references/web-developer-checklist.md`, and `references/seo.md` first.
 
 - The standard navbar order and spacing, a mobile menu panel, a logo linking home, and a working footer.
+- A "go back" link always sits at the top left of the content, above the page title.
 - Link text that matches its destination, custom error pages with real status codes, and page titles in the form "Site Name - Page Name," with a one- or two-word page name.
 - **[Web]** Clean URLs, canonical tags, meta descriptions, and real `<a href>` links. **[Web] [Public]** JSON-LD, Open Graph tags, a sitemap, robots.txt, and humans.txt.
 - The starting language comes from browser settings, never the IP address.

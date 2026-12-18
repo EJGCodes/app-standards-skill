@@ -303,6 +303,8 @@ Record the measured value from the tool for every check that measures something 
 - With macOS "Show scroll bars" set to "Always," confirm no unneeded scrollbars appear.
 - Confirm `theme-color` matches the page background in each theme.
 - Confirm Basecoat UI and other packages are installed through npm with no CDN files, Basecoat's shadows are off, and its theme switcher starts in light mode.
+- For pages built without React, confirm DaisyUI is installed through npm with no CDN files, its theme sets `--depth: 0` and `--noise: 0`, and its colors and radius follow the color rules and the radius scale.
+- Confirm every icon name, component, class name, and config key that comes from a package exists in the installed version (check its files or type definitions, or its official docs).
 - For native apps, confirm the platform stack (SwiftUI, Jetpack Compose, or Qt 6), that Expo was used only for previews, the store payment rules, and Qt's license terms.
 
 ## 14. Accounts, Sign-In, and Onboarding
@@ -322,7 +324,7 @@ Record the measured value from the tool for every check that measures something 
 - Count the steps to cancel, delete the account, and request data deletion. Confirm each is no more than sign-up took (excluding one re-authentication and one confirmation) and none requires contacting support.
 
 ## 15. Components
-- Confirm only tags (colored background, under their text, icons in the tag's text color) and badges on buttons or icons are used, and no chips.
+- Confirm only tags (colored background, under their text, icons in the tag's text color) and badges on buttons or icons are used, and no chips. In tables, confirm a tag sits alone in its own column, with nothing else in that cell.
 - Trigger each kind of toast and confirm its position by type, the card color (never pastel), about 8 px radius, about 400 ms fades, success toasts closing about 4 seconds after fading in, and a close button whose highlight covers the toast's full height.
 - Confirm the navbar's active-item highlight fills the navbar's full height, and that status text such as "Copied" appears under its button without shifting the layout.
 - Confirm dashed borders are thin and match the input border color.
