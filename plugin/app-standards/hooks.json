@@ -1,0 +1,30 @@
+{
+  "app-standards": {
+    "PostToolUse": [
+      {
+        "matcher": "^(edit_file|write_file|write_to_file|replace_file_content|multi_replace_file_content)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ./hooks/scripts/run.sh lint",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bash ./hooks/scripts/run.sh session-start",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bash ./hooks/scripts/run.sh stop",
+        "timeout": 30
+      }
+    ]
+  }
+}

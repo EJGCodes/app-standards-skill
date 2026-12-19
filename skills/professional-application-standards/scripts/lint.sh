@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # app-standards lint (bash fallback for machines without Node.js).
-# Hook mode (default): checks the edited files (a Claude file edit or a Codex apply_patch) and reports possible violations as non-blocking context.
+# Hook mode (default): checks the edited files (a Claude or Antigravity file edit, or a Codex apply_patch) and reports possible violations as non-blocking context.
 # Stop mode (--stop): re-checks the files edited this turn for the gate checks, and asks the AI to fix them, at most twice.
 # Runs a reduced set of the checks in lint.js. Exceptions in .app-standards.json are honored per rule only:
 # any exception for a rule turns that rule off here.
@@ -15,9 +15,25 @@ json_escape() {
     | awk 'BEGIN{ORS=""} NR>1{print "\\n"} {print}'
 }
 
+# Antigravity sends camelCase fields (hookEventName, toolCall, conversationId) and expects a JSON reply every time.
+AG=0
+printf '%s' "$INPUT" | grep -q '"hookEventName"' && AG=1
+# Ends a hook with no message. Antigravity logs an error for empty output, so it gets an empty JSON object.
+done_quiet() {
+  [ "$AG" -eq 1 ] && printf '{}\n'
+  exit 0
+}
+
 CWD="$(json_str cwd)"
+if [ -z "$CWD" ]; then
+  CWD="$(printf '%s' "$INPUT" | grep -o '"workspacePaths"[[:space:]]*:[[:space:]]*\[[[:space:]]*"[^"]*"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/; s/\\\\/\\/g')"
+fi
 [ -z "$CWD" ] && CWD="$(pwd)"
-SESSION="$(json_str session_id | tr -c 'A-Za-z0-9_-' '_' | cut -c1-100)"
+# Edits made by an Antigravity subagent are recorded under the top-level conversation, so the end-of-turn check sees them.
+SESSION="$(json_str session_id)"
+[ -z "$SESSION" ] && SESSION="$(json_str rootConversationId)"
+[ -z "$SESSION" ] && SESSION="$(json_str conversationId)"
+SESSION="$(printf '%s' "$SESSION" | tr -c 'A-Za-z0-9_-' '_' | cut -c1-100)"
 [ -z "$SESSION" ] && SESSION="default"
 STATE_DIR="${TMPDIR:-/tmp}/app-standards-hooks"
 STATE_FILES="$STATE_DIR/$SESSION.files"
@@ -358,7 +374,12 @@ $(printf '%s\n' "$legacy" | sed 's/^/    line /;s/$/ (legacy property)/')"
 }
 
 if [ "$MODE" = "--stop" ]; then
-  [ -f "$STATE_FILES" ] || exit 0
+  # An Antigravity subagent finishing is not the end of the user's turn.
+  if [ "$AG" -eq 1 ]; then
+    ROOT_ID="$(json_str rootConversationId)"; CONV_ID="$(json_str conversationId)"
+    [ -n "$ROOT_ID" ] && [ -n "$CONV_ID" ] && [ "$ROOT_ID" != "$CONV_ID" ] && done_quiet
+  fi
+  [ -f "$STATE_FILES" ] || done_quiet
   ALL=""
   while IFS= read -r f; do
     [ -z "$f" ] && continue
@@ -371,7 +392,7 @@ ${FILE#$ROOT/}$REPORT"
   BLOCKS="$(cat "$STATE_BLOCKS" 2>/dev/null || echo 0)"
   if [ -z "$ALL" ] || [ "$BLOCKS" -ge 2 ]; then
     rm -f "$STATE_FILES" "$STATE_BLOCKS"
-    exit 0
+    done_quiet
   fi
   BLOCKS=$((BLOCKS + 1))
   printf '%s' "$BLOCKS" > "$STATE_BLOCKS"
@@ -382,16 +403,19 @@ ${FILE#$ROOT/}$REPORT"
   fi
   MSG="app-standards end-of-turn check: files changed in this turn still break rules that must be fixed before finishing (dashes, separator characters, banned fonts, encoded images or pasted icon drawings, and vague section titles).$ALL
 $TAIL"
-  printf '{"decision":"block","reason":"%s"}\n' "$(json_escape "$MSG")"
+  DECISION="block"; [ "$AG" -eq 1 ] && DECISION="continue"
+  printf '{"decision":"%s","reason":"%s"}\n' "$DECISION" "$(json_escape "$MSG")"
   exit 0
 fi
 
-# Hook mode: Claude sends one file path; Codex sends the patch text of an apply_patch edit.
+# Hook mode: Claude and Antigravity send one file path; Codex sends the patch text of an apply_patch edit.
 TARGETS="$(json_str file_path)"
+[ -z "$TARGETS" ] && [ "$AG" -eq 1 ] && TARGETS="$(json_str Path)"
+[ -z "$TARGETS" ] && [ "$AG" -eq 1 ] && TARGETS="$(json_str TargetFile)"
 if [ -z "$TARGETS" ]; then
   TARGETS="$(printf '%s' "$INPUT" | grep -oE '\*\*\* (Add File|Update File|Move to): [^\\"]+' | sed -E 's/^\*\*\* (Add File|Update File|Move to): //; s/[[:space:]]+$//' | awk '!seen[$0]++')"
 fi
-[ -z "$TARGETS" ] && exit 0
+[ -z "$TARGETS" ] && done_quiet
 COUNT="$(printf '%s\n' "$TARGETS" | grep -c .)"
 ALL=""
 while IFS= read -r T; do
@@ -407,10 +431,20 @@ while IFS= read -r T; do
 done <<EOF
 $TARGETS
 EOF
-[ -z "$ALL" ] && exit 0
+[ -z "$ALL" ] && done_quiet
 WHAT="file"; [ "$COUNT" -gt 1 ] && WHAT="files"
 MSG="app-standards lint found possible rule violations in the $WHAT just edited.
 $ALL
 These are flags, not blocks. Each one is either fixed, or recorded as an exception in .app-standards.json if the user explicitly approved it."
+if [ "$AG" -eq 1 ]; then
+  # Antigravity can only replace the tool's output, so the findings go after it. The output stays in its JSON-escaped
+  # form. Versions that don't send it (before App 2.38 and CLI 1.5.22) get no message, so the output is never wiped.
+  RESULT_FIELD="$(printf '%s' "$INPUT" | grep -oE '"result"[[:space:]]*:[[:space:]]*"(\\.|[^"\\])*"' | head -1)"
+  [ -z "$RESULT_FIELD" ] && done_quiet
+  RESULT="$(printf '%s' "$RESULT_FIELD" | sed -E 's/^"result"[[:space:]]*:[[:space:]]*"//; s/"$//')"
+  [ -n "$RESULT" ] && RESULT="$RESULT\\n\\n"
+  printf '{"overwriteResult":"%s%s"}\n' "$RESULT" "$(json_escape "$MSG")"
+  exit 0
+fi
 printf '{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"%s"}}\n' "$(json_escape "$MSG")"
 exit 0

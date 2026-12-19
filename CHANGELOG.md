@@ -11,11 +11,20 @@
 - Every skill has an `agents/openai.yaml` with its Codex display name and default prompt. The four commands are explicit-only in Codex, so they only run when named (`$app-standards:audit` and so on).
 - `platforms.md` has an "OpenAI" section, with Codex (`request_user_input` as the question tool, the hooks once trusted, the optional agents, and the `$` commands) and ChatGPT (questions in text, chat mode, and the lint script only when its code environment can run Node.js).
 - The install guide covers Codex (installing, trusting the hooks, the optional agents, and an `AGENTS.md` snippet) and ChatGPT, and the README's table of where each part runs has Codex and ChatGPT columns.
+- Antigravity support. The plugin installs in Antigravity (the Antigravity App, Antigravity CLI, and the Antigravity IDE) from the plugin folder's GitHub link with `agy plugin install`, using a new Antigravity manifest (`plugin/app-standards/.antigravity-plugin/plugin.json`) that Antigravity reads ahead of the Codex one. The commands run as `/audit`, `/fix`, `/new-app`, and `/launch-tasks`.
+- Antigravity hooks: the lint check after edits, the end-of-turn check, and the session start note, from a new `hooks.json` at the top of the plugin folder that points at the same scripts.
+- The lint and session start scripts read Antigravity's hook input and reply in its format. After an edit, the findings are added to the end of the edit tool's output, in versions that send that output (App 2.38 and CLI 1.5.22 or later). The end-of-turn check counts edits made by subagents, and doesn't run when a subagent finishes.
+- Antigravity versions of the reviewer and fixer agents, in `plugin/app-standards/antigravity/agents/`, to copy into `~/.gemini/config/agents/` or a project's `.agents/agents/`. Antigravity can't read the Claude agent files, so this step is optional; without it, Antigravity runs audits and fixes in chat mode.
+- A Gemini app upload: `app-standards-gemini-3.0.zip` holds the standalone skill with `SKILL.md` at the top, `LICENSE` renamed to `LICENSE.txt`, and the Codex-only files left out, so it uploads on the Gemini app's Skills page.
+- `platforms.md` has a "Google" section, with Antigravity (`ask_question` as the question tool, the hooks, the optional agents, and the `/` commands), the Gemini app (questions in text, chat mode, and the lint script only when scripts can run), and Gemini CLI (the fallbacks).
+- The install guide covers Antigravity and the Gemini app, and notes that Gemini CLI now works only with enterprise licenses and API keys. The README's table has Antigravity and Gemini app columns.
 
 ### Changed
 - The session start note is sent as JSON, which both Claude Code and Codex accept, and names "the plugin's new-app command" instead of the Claude command.
+- The Codex reviewer agent's description has a missing space restored.
+- The audit command names the fix command the way `platforms.md` gives it for the current platform, instead of always using the Claude name.
 - The command skills refer to the standards skill's folder by its place next to them (`../standards/`), so their paths work in Codex as well as Claude Code.
-- CONTRIBUTING covers keeping both manifests, both hook files, and both sets of agents in step.
+- CONTRIBUTING covers keeping all three manifests, all three hook files, and all three sets of agents in step.
 
 ## 2.5
 

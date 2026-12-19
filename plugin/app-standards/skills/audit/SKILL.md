@@ -35,4 +35,4 @@ Then report:
 
 **Unverified checks:** every check that could not be run, and why. Note that this means the checks were skipped honestly rather than guessed, then ask which ones to check again (see Unverified Checks in the standards skill's `references/workflow.md`).
 
-End by telling the user that `/app-standards:fix` will fix these in phases, asking any needed decisions first.
+End by telling the user that the fix command will fix these in phases, asking any needed decisions first. Name the command the way `<standards folder>/references/platforms.md` gives it for this platform (`/app-standards:fix` in Claude).

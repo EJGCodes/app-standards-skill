@@ -2,7 +2,7 @@
 
 Install either the plugin or the standalone skill, not both. They hold the same rules, so installing both loads every rule twice.
 
-The plugin adds commands, two review agents, and hooks on top of the rules, in Claude and in Codex. Choose the standalone skill where plugins can’t be installed, or in other AI tools (see [Other AI tools](#other-ai-tools)).
+The plugin adds commands, two review agents, and hooks on top of the rules, in Claude, Codex, and Antigravity. Choose the standalone skill where plugins can’t be installed, or in other AI tools (see [Other AI tools](#other-ai-tools)).
 
 ## Claude Code
 
@@ -96,6 +96,53 @@ In the ChatGPT desktop app, install the plugin through Codex as described above,
 
 In ChatGPT outside Codex there are no hooks, agents, or commands: name the skill with `@`, and ask for an audit or fix in plain words. ChatGPT runs the lint script when its code environment can, and lists the lint checks as unverified when it can’t.
 
+## Antigravity
+
+Antigravity (the Antigravity App, Antigravity CLI, and the Antigravity IDE) installs the same plugin: the rules, the four commands, and the hooks. Antigravity can’t read the Claude agent files, so the reviewer and fixer agents are a separate, optional step.
+
+### Install the plugin
+
+In Antigravity CLI:
+
+```bash
+agy plugin install https://github.com/EJGCodes/app-standards-skill/tree/main/plugin/app-standards
+```
+
+Plugins installed with the CLI also show up in the Antigravity App. If the link doesn’t work, clone the repository and install from the folder:
+
+```bash
+git clone https://github.com/EJGCodes/app-standards-skill
+agy plugin install ./app-standards-skill/plugin/app-standards
+```
+
+Without the CLI, copy the `plugin/app-standards` folder into `~/.gemini/config/plugins/` (every project) or a project’s `.agents/plugins/` (that project only).
+
+Install from the link to the plugin folder, not the repository’s main link. From the main link, Antigravity may convert the Claude version of the plugin instead, which leaves out the agents and replaces the hooks with its own conversion.
+
+### Hooks
+
+The hooks run while the plugin is enabled, with no separate trust step. The lint findings appear at the end of the edit tool’s output in Antigravity App 2.38 or later and Antigravity CLI 1.5.22 or later. Older versions still run the end-of-turn check and the session start note, but show no lint findings after each edit. Remote Agents don’t load plugins installed from GitHub, so no hooks run there; for those, commit the standalone skill to the repository’s `.agents/skills/` folder.
+
+### Add the reviewer and fixer agents (optional)
+
+Copy the two files in `plugin/app-standards/antigravity/agents/` into `~/.gemini/config/agents/` (every project) or a project’s `.agents/agents/` (that project only). With them, audits and fixes use a separate reviewer and run every phase in one go. Without them, Antigravity runs audits and fixes in the conversation, one phase per message.
+
+`agy plugin validate` may warn about the Claude agent files in the plugin’s `agents/` folder. Antigravity skips them, and the rest of the plugin still loads.
+
+### Use it
+
+The commands are skills you name with `/`, without a plugin prefix: `/new-app`, `/audit`, `/fix` (add `next`, `status`, or another argument after it), and `/launch-tasks`. They never start on their own. The rules apply automatically when Antigravity builds or changes an interface. To make sure it always uses them in a project, add the snippet from the Codex section to the project’s `AGENTS.md` or `GEMINI.md`.
+
+## Gemini app
+
+The Gemini app on the web, on a Mac, and on phones uses the standalone skill. Uploading works on the web and on a Mac.
+
+1. Download `app-standards-gemini-3.0.zip` from the repository’s latest release. If there isn’t one, make it yourself: copy the `skills/professional-application-standards` folder, delete the `agents` folder inside the copy, and rename its `LICENSE` file to `LICENSE.txt`. The Gemini app turns down files without an extension.
+2. In the Gemini app, open Customize, then Skills.
+3. Choose Create, then Upload, and select the zip file, or the prepared folder.
+
+There are no hooks, agents, or commands in the Gemini app: pick the skill with `/` or `@`, and ask for an audit or fix in plain words. The Gemini app blocks scripts that need the internet. The lint script works offline, but when the Gemini app can’t run it, the lint checks are listed as unverified.
+
 ## The standalone skill
 
 In the Claude app, compress the `skills/professional-application-standards` folder itself into a zip file, then upload it under Customize, in the Skills tab.
@@ -104,7 +151,7 @@ In Claude Code, copy `skills/professional-application-standards` into `~/.claude
 
 ## Other AI tools
 
-The standalone skill follows the open Agent Skills format, so other AI tools that read `SKILL.md` can use it. The plugin’s hooks, agents, and commands only run in Claude and Codex, so other tools get the rules and the lint script but not the automatic checks. Without the review agents, the skill runs audits and fixes in the conversation instead (its “chat mode”), and the lint runs when the AI calls it.
+The standalone skill follows the open Agent Skills format, so other AI tools that read `SKILL.md` can use it. The plugin’s hooks, agents, and commands only run in Claude, Codex, and Antigravity, so other tools get the rules and the lint script but not the automatic checks. Without the review agents, the skill runs audits and fixes in the conversation instead (its “chat mode”), and the lint runs when the AI calls it.
 
 ### With the Skills CLI
 
@@ -116,25 +163,19 @@ npx skills add EJGCodes/app-standards-skill
 
 Add `-g` to install it for every project instead of the current one, or `-a` with a tool name (such as `-a codex`) to choose which tools get it. The CLI offers only the standalone skill. The plugin’s skills are marked internal so they stay out of the list, because they only work inside the Claude plugin.
 
-### Gemini CLI, Cursor, GitHub Copilot, VS Code, and Codex without the plugin
+### Gemini CLI, Cursor, GitHub Copilot, VS Code, and Codex or Antigravity without the plugin
 
 To install by hand, copy the `skills/professional-application-standards` folder into one of these:
 
 - `.agents/skills/` in a project, to use it in that project only.
 - `~/.agents/skills/` in your home folder, to use it in every project.
 
-Most tools that read skills check these folders. Gemini CLI also reads `.gemini/skills/`, Cursor reads `.cursor/skills/`, and GitHub Copilot reads `.github/skills/`. Cursor, GitHub Copilot, and VS Code also read `.claude/skills/`, so a project that already has the skill there doesn’t need a second copy for them.
+Most tools that read skills check these folders, including Antigravity. Gemini CLI also reads `.gemini/skills/`, Cursor reads `.cursor/skills/`, and GitHub Copilot reads `.github/skills/`. Cursor, GitHub Copilot, and VS Code also read `.claude/skills/`, so a project that already has the skill there doesn’t need a second copy for them.
 
-### Gemini app
-
-1. Compress the `skills/professional-application-standards` folder into a zip file. If you have the `.skill` file instead, rename it to `.zip`.
-2. In the Gemini app on the web or on a Mac, open Customize, then Skills.
-3. Choose Create, then Upload, and select the zip file.
-
-The Gemini app blocks scripts that need the internet. The lint script works offline, so it isn’t affected.
+Gemini CLI now works only with Gemini Code Assist Standard or Enterprise licenses and with API keys. With a personal Google account, use Antigravity instead.
 
 ## Requirements
 
 - Node.js 18 or later, for the plugin’s hooks. Without Node, the hooks fall back to bash and run a smaller set of checks.
-- On Windows, bash (Git for Windows includes it), which runs the hook commands in Claude Code and Codex.
+- On Windows, bash (Git for Windows includes it), which runs the hook commands in Claude Code, Codex, and Antigravity.
 - Playwright, optionally, for the reviewer’s browser checks. Without it, the reviewer reports those checks as unverified.

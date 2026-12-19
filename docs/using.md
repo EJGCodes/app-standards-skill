@@ -2,7 +2,7 @@
 
 The rules load whenever Claude builds or changes an application, so most of the time you just ask for what you want. The commands below cover starting a project, auditing one, fixing it, and preparing it for launch.
 
-In Codex, the commands are named with `$` instead of `/`, as in `$app-standards:audit`. In ChatGPT and other AI tools, ask for the same thing in plain words.
+In Codex, the commands are named with `$` instead of `/`, as in `$app-standards:audit`. In Antigravity, they have no plugin prefix, as in `/audit`. In ChatGPT, the Gemini app, and other AI tools, ask for the same thing in plain words.
 
 ## Starting a project
 
@@ -44,7 +44,8 @@ Where you run the fix changes how the phases run:
 | Where | How phases run | Who verifies |
 |---|---|---|
 | Claude Code or Cowork | All phases run in one go. Each phase gets a fresh fixer agent, which keeps your conversation short | The separate reviewer agent |
-| Regular chat | One phase per message. Type `next` or run `/app-standards:fix next` to continue. After about 8 phases, Claude suggests moving to a new chat with the saved file | The lint script and a rule-by-rule check, marked as not independent |
+| Codex or Antigravity, with the optional agents | All phases run in one go, as in Claude Code | The separate reviewer agent |
+| Regular chat, and anywhere without the agents | One phase per message. Type `next` or run `/app-standards:fix next` to continue. After about 8 phases, Claude suggests moving to a new chat with the saved file | The lint script and a rule-by-rule check, marked as not independent |
 
 These options narrow what a fix does:
 

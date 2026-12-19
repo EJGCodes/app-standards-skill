@@ -51,5 +51,25 @@ ChatGPT on the web, desktop, and phones (outside Codex).
 - **Lint script:** when the code environment can run Node.js, run `node scripts/lint.js --scan <folder>` on the files you have. Otherwise, list the lint checks as unverified, with the reason "Tool not available here."
 - **Files:** work only from files the user uploaded or shared in the chat, and say which files you checked.
 
+## Google
+
+### Antigravity
+Antigravity runs in the Antigravity App, Antigravity CLI (`agy`), and the Antigravity IDE.
+- **Question tool:** `ask_question`. Otherwise, ask in plain text.
+- **Reviewer and fixer agents:** the subagents `standards-reviewer` and `standards-fixer`, when the user has copied their files from the plugin's `antigravity/agents/` folder into `~/.gemini/config/agents/` or a project's `.agents/agents/`. Start one by asking for that subagent by name and waiting for its result. The reviewer can still run commands, so it keeps to its own read-only instructions. Without the agents, use the fallbacks.
+- **Lint hook, end-of-turn check, and session start:** the plugin's hooks, which run whenever the plugin is enabled. The lint findings are added to the end of the edit tool's output, and only in versions that send that output (App 2.38 or later, CLI 1.5.22 or later). Remote Agents don't load the plugin, so no hooks run there. If no lint feedback arrives after an edit, run the lint script yourself.
+- **Commands:** the plugin's command skills, which only run when the user names them, without a plugin prefix: `/new-app`, `/audit`, `/fix` (with its arguments after it, as in `/fix next`), and `/launch-tasks`.
+- **Project instructions:** a project's `AGENTS.md` or `GEMINI.md` can tell Antigravity to use this skill for every interface change.
+
+### Gemini app
+Gemini on the web, the Mac app, and phones, with this skill uploaded on the Skills page.
+- **Question tool:** none. Ask in plain text.
+- **Agents, hooks, and commands:** none. Audits and fixes run in chat mode, one phase per message. The user can pick this skill with `/` or `@`.
+- **Lint script:** when scripts can run, run `node scripts/lint.js --scan <folder>` on the files you have. Otherwise, list the lint checks as unverified, with the reason "Tool not available here."
+- **Files:** work only from files the user uploaded or shared in the chat, and say which files you checked.
+
+### Gemini CLI
+Use the fallbacks in the Neutral Names table.
+
 ## Other Platforms
 Other AI platforms don't have their own section yet. Use the fallbacks in the Neutral Names table.

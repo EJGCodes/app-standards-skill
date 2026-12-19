@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // app-standards lint
-// Hook mode (default): reads a PostToolUse event on stdin (a Claude file edit or a Codex apply_patch), checks the edited files,
-// and reports possible violations to Claude as non-blocking context (JSON on stdout).
+// Hook mode (default): reads a PostToolUse event on stdin (a Claude or Antigravity file edit, or a Codex apply_patch), checks the edited files,
+// and reports possible violations to the AI as non-blocking context (JSON on stdout).
 // Scan mode: `node lint.js --scan <folder>` checks every file and prints a report.
 // Stop mode: `node lint.js --stop` runs at the end of a turn. It re-checks the files edited
-// during the turn for the gate checks below and asks Claude to fix them, at most twice.
+// during the turn for the gate checks below and asks the AI to fix them, at most twice.
 // It only flags. It never blocks or changes files.
 'use strict';
 
@@ -686,12 +686,37 @@ function clearState(sessionId) {
   try { fs.unlinkSync(statePath(sessionId)); } catch (e) { /* nothing to clear */ }
 }
 
+// Antigravity sends camelCase fields (hookEventName, toolCall, conversationId) and expects a JSON reply every time.
+function isAntigravity(input) {
+  return typeof input.hookEventName === 'string' || (input.toolCall !== undefined && typeof input.toolCall === 'object');
+}
+
+// Edits made by an Antigravity subagent are recorded under the top-level conversation, so the end-of-turn check sees them.
+function sessionOf(input) {
+  return input.session_id || input.rootConversationId || input.conversationId;
+}
+
+function workingDir(input) {
+  if (input.cwd) return input.cwd;
+  if (Array.isArray(input.workspacePaths) && input.workspacePaths[0]) return input.workspacePaths[0];
+  return process.cwd();
+}
+
+// Ends a hook with no message. Antigravity logs an error for empty output, so it gets an empty JSON object.
+function done(ag) {
+  if (ag) process.stdout.write('{}\n');
+  process.exit(0);
+}
+
 function stop(raw) {
   let input;
   try { input = JSON.parse(raw || '{}'); } catch (e) { process.exit(0); }
-  const sessionId = input.session_id;
+  const ag = isAntigravity(input);
+  // An Antigravity subagent finishing is not the end of the user's turn.
+  if (ag && input.rootConversationId && input.conversationId && input.rootConversationId !== input.conversationId) done(ag);
+  const sessionId = sessionOf(input);
   const state = readState(sessionId);
-  if (!state.files.length) { clearState(sessionId); process.exit(0); }
+  if (!state.files.length) { clearState(sessionId); done(ag); }
   const reports = [];
   for (const entry of state.files) {
     const file = entry.file;
@@ -700,7 +725,7 @@ function stop(raw) {
     const results = lintFile(file, root, loadExceptions(root)).filter((r) => GATE_CHECKS.has(r.check.id));
     if (results.length) reports.push(formatFile(path.relative(root, file) || path.basename(file), results));
   }
-  if (!reports.length || state.blocks >= MAX_STOP_BLOCKS) { clearState(sessionId); process.exit(0); }
+  if (!reports.length || state.blocks >= MAX_STOP_BLOCKS) { clearState(sessionId); done(ag); }
   state.blocks += 1;
   writeState(sessionId, state);
   const last = state.blocks >= MAX_STOP_BLOCKS;
@@ -710,7 +735,7 @@ function stop(raw) {
       ? '\nThis is the final check for this turn. Fix what you can; anything left open goes under "Notes" in the delivery summary, or is recorded as an exception in .app-standards.json if the user explicitly approved it.'
       : '\nFix each one, or record it as an exception in .app-standards.json if the user explicitly approved it.');
   if (reason.length > MAX_MESSAGE_CHARS) reason = reason.slice(0, MAX_MESSAGE_CHARS) + '\n(truncated)';
-  process.stdout.write(JSON.stringify({ decision: 'block', reason }) + '\n');
+  process.stdout.write(JSON.stringify(ag ? { decision: 'continue', reason } : { decision: 'block', reason }) + '\n');
   process.exit(0);
 }
 
@@ -738,27 +763,35 @@ function patchFiles(command) {
 function hook(raw) {
   let input;
   try { input = JSON.parse(raw || '{}'); } catch (e) { process.exit(0); }
-  const toolInput = input.tool_input || {};
-  // Claude sends one file path; Codex sends the patch text of an apply_patch edit.
-  const direct = toolInput.file_path || toolInput.path;
+  const ag = isAntigravity(input);
+  const toolInput = input.tool_input || (input.toolCall && input.toolCall.args) || {};
+  // Claude and Antigravity send one file path; Codex sends the patch text of an apply_patch edit.
+  const direct = toolInput.file_path || toolInput.path || toolInput.Path || toolInput.TargetFile;
   const targets = typeof direct === 'string' && direct ? [direct] : patchFiles(toolInput.command);
-  if (!targets.length) process.exit(0);
-  const cwd = input.cwd || process.cwd();
+  if (!targets.length) done(ag);
+  const cwd = workingDir(input);
   const parts = [];
   for (let file of targets) {
     if (!path.isAbsolute(file)) file = path.resolve(cwd, file);
     if (!fs.existsSync(file)) continue;
     const root = findProjectRoot(path.dirname(file), cwd);
     if (shouldSkip(file, root)) continue;
-    recordEdit(input.session_id, file, root);
+    recordEdit(sessionOf(input), file, root);
     const results = lintFile(file, root, loadExceptions(root));
     if (results.length) parts.push(formatFile(path.relative(root, file) || path.basename(file), results));
   }
-  if (!parts.length) process.exit(0);
+  if (!parts.length) done(ag);
   let message = 'app-standards lint found possible rule violations in the ' + (targets.length > 1 ? 'files' : 'file') + ' just edited.\n' +
     parts.join('\n\n') +
     '\nThese are flags, not blocks. Each one is either fixed, or recorded as an exception in .app-standards.json if the user explicitly approved it.';
   if (message.length > MAX_MESSAGE_CHARS) message = message.slice(0, MAX_MESSAGE_CHARS) + '\n(truncated)';
+  if (ag) {
+    // Antigravity can only replace the tool's output, so the findings go after it. Versions that don't send
+    // the output (before App 2.38 and CLI 1.5.22) get no message, so the output is never wiped.
+    if (typeof input.result !== 'string') done(ag);
+    process.stdout.write(JSON.stringify({ overwriteResult: (input.result ? input.result + '\n\n' : '') + message }) + '\n');
+    process.exit(0);
+  }
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: message }
   }) + '\n');
