@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "command": "bash -c 'exec bash \"$CURSOR_PLUGIN_ROOT/hooks/scripts/run.sh\" lint'",
+        "matcher": "Write",
+        "timeout": 20
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "bash -c 'exec bash \"$CURSOR_PLUGIN_ROOT/hooks/scripts/run.sh\" session-start'",
+        "timeout": 10
+      }
+    ],
+    "stop": [
+      {
+        "command": "bash -c 'exec bash \"$CURSOR_PLUGIN_ROOT/hooks/scripts/run.sh\" stop'",
+        "timeout": 30,
+        "loop_limit": 2
+      }
+    ]
+  }
+}

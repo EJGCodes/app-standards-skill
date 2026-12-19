@@ -1,18 +1,24 @@
 #!/usr/bin/env bash
 # app-standards session start (bash fallback for machines without Node.js).
 INPUT="$(cat)"
-# Antigravity sends camelCase fields and expects a JSON reply every time.
-AG=0
-printf '%s' "$INPUT" | grep -q '"hookEventName"' && AG=1
+# Claude Code, Codex, and Grok Build's terminal app send Claude's snake_case fields (Grok adds camelCase copies).
+# Antigravity sends only camelCase fields, and Cursor and the Grok Build desktop app send cursor_version.
+# Both of those expect a JSON reply every time.
+PLATFORM=claude
+if printf '%s' "$INPUT" | grep -q '"cursor_version"'; then
+  PLATFORM=cursor
+elif ! printf '%s' "$INPUT" | grep -q '"hook_event_name"' && printf '%s' "$INPUT" | grep -q '"conversationId"'; then
+  PLATFORM=antigravity
+fi
 quiet() {
-  [ "$AG" -eq 1 ] && printf '{}\n'
+  [ "$PLATFORM" != claude ] && printf '{}\n'
   exit 0
 }
 DIR="$(printf '%s' "$INPUT" | grep -o '"cwd"[[:space:]]*:[[:space:]]*"[^"]*"' | head -1 | sed 's/^"cwd"[[:space:]]*:[[:space:]]*"//; s/"$//; s/\\\\/\\/g')"
 if [ -z "$DIR" ]; then
-  DIR="$(printf '%s' "$INPUT" | grep -o '"workspacePaths"[[:space:]]*:[[:space:]]*\[[[:space:]]*"[^"]*"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/; s/\\\\/\\/g')"
+  DIR="$(printf '%s' "$INPUT" | grep -oE '"(workspacePaths|workspace_roots)"[[:space:]]*:[[:space:]]*\[[[:space:]]*"[^"]*"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/; s/\\\\/\\/g')"
 fi
-[ -z "$DIR" ] && DIR="$(pwd)"
+[ -z "$DIR" ] && DIR="${CURSOR_PROJECT_DIR:-$(pwd)}"
 [ -d "$DIR" ] || quiet
 
 # In-game UIs are out of scope, so engine projects get no note.
@@ -36,10 +42,12 @@ if [ -e "$DIR/.app-standards.json" ]; then
 else
   NOTE="$NOTE No .app-standards.json exists yet; the plugin's new-app command creates one."
 fi
-# Claude Code and Codex read hookSpecificOutput; Antigravity adds the note as a message.
+# Claude Code, Codex, and Grok read hookSpecificOutput; Antigravity adds the note as a message.
 ESC="$(printf '%s' "$NOTE" | sed 's/\\/\\\\/g; s/"/\\"/g')"
-if [ "$AG" -eq 1 ]; then
+if [ "$PLATFORM" = antigravity ]; then
   printf '{"injectSteps":[{"userMessage":"%s"}]}\n' "$ESC"
+elif [ "$PLATFORM" = cursor ]; then
+  printf '{"additional_context":"%s"}\n' "$ESC"
 else
   printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$ESC"
 fi

@@ -22,10 +22,15 @@ function has(dir, name) { return fs.existsSync(path.join(dir, name)); }
 function main(raw) {
   let input = {};
   try { input = JSON.parse(raw || '{}'); } catch (e) { input = {}; }
-  // Antigravity sends camelCase fields and expects a JSON reply every time.
-  const ag = typeof input.hookEventName === 'string';
-  const quiet = () => { if (ag) process.stdout.write('{}\n'); };
-  const dir = input.cwd || (Array.isArray(input.workspacePaths) && input.workspacePaths[0]) || process.cwd();
+  // Claude Code, Codex, and Grok Build's terminal app send Claude's snake_case fields (Grok adds camelCase copies).
+  // Antigravity sends only camelCase fields, and Cursor and the Grok Build desktop app send cursor_version.
+  // Both of those expect a JSON reply every time.
+  const platform = typeof input.cursor_version === 'string' ? 'cursor'
+    : input.hook_event_name === undefined && input.conversationId !== undefined ? 'antigravity'
+    : 'claude';
+  const quiet = () => { if (platform !== 'claude') process.stdout.write('{}\n'); };
+  const roots = [input.workspacePaths, input.workspace_roots].find((l) => Array.isArray(l) && l[0]);
+  const dir = input.cwd || (roots && roots[0]) || process.env.CURSOR_PROJECT_DIR || process.cwd();
   let entries = [];
   try { entries = fs.readdirSync(dir); } catch (e) { quiet(); return; }
   if (GAME_MARKERS.some((m) => has(dir, m)) || entries.some((e) => e.endsWith('.uproject'))) { quiet(); return; }
@@ -34,9 +39,9 @@ function main(raw) {
   let note = 'This folder is an application project. The app-standards plugin\'s standards skill applies to building, editing or reviewing it, and is loaded before that work begins.';
   if (has(dir, '.app-standards.json')) note += ' Project settings and approved rule exceptions are recorded in .app-standards.json.';
   else note += ' No .app-standards.json exists yet; the plugin\'s new-app command creates one.';
-  // Claude Code and Codex read hookSpecificOutput; Antigravity adds the note as a message.
-  const out = ag
-    ? { injectSteps: [{ userMessage: note }] }
+  // Claude Code, Codex, and Grok read hookSpecificOutput; Antigravity adds the note as a message.
+  const out = platform === 'antigravity' ? { injectSteps: [{ userMessage: note }] }
+    : platform === 'cursor' ? { additional_context: note }
     : { hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: note } };
   process.stdout.write(JSON.stringify(out) + '\n');
 }

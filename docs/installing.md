@@ -2,7 +2,7 @@
 
 Install either the plugin or the standalone skill, not both. They hold the same rules, so installing both loads every rule twice.
 
-The plugin adds commands, two review agents, and hooks on top of the rules, in Claude, Codex, and Antigravity. Choose the standalone skill where plugins can’t be installed, or in other AI tools (see [Other AI tools](#other-ai-tools)).
+The plugin adds commands, two review agents, and hooks on top of the rules, in Claude, Codex, Antigravity, Grok Build, and Cursor. Choose the standalone skill where plugins can’t be installed, or in other AI tools (see [Other AI tools](#other-ai-tools)).
 
 ## Claude Code
 
@@ -44,6 +44,8 @@ The repository has two marketplace files with the same marketplace name:
 - `plugin/app-standards/.claude-plugin/marketplace.json`, which lets the plugin folder work as a repository of its own. If you copy that folder into a separate repository, its hidden `.claude-plugin` folder has to sit at the top of that repository.
 
 `plugin/app-standards/.claude-plugin/plugin.json` describes the plugin itself.
+
+Other tools have their own marketplace files at the top of the repository, all pointing to the same plugin folder: `.agents/plugins/marketplace.json` for Codex and `.cursor-plugin/marketplace.json` for Cursor and the Grok Build desktop app. Grok Build CLI reads the Claude one.
 
 ## Claude app and Cowork
 
@@ -137,11 +139,34 @@ The commands are skills you name with `/`, without a plugin prefix: `/new-app`, 
 
 The Gemini app on the web, on a Mac, and on phones uses the standalone skill. Uploading works on the web and on a Mac.
 
-1. Download `app-standards-gemini-3.0.zip` from the repository’s latest release. If there isn’t one, make it yourself: copy the `skills/professional-application-standards` folder, delete the `agents` folder inside the copy, and rename its `LICENSE` file to `LICENSE.txt`. The Gemini app turns down files without an extension.
+1. Download `app-standards-upload-3.0.zip` from the repository’s latest release. If there isn’t one, make it yourself: copy the `skills/professional-application-standards` folder, delete the `agents` folder inside the copy, and rename its `LICENSE` file to `LICENSE.txt`. The Gemini app turns down files without an extension.
 2. In the Gemini app, open Customize, then Skills.
 3. Choose Create, then Upload, and select the zip file, or the prepared folder.
 
 There are no hooks, agents, or commands in the Gemini app: pick the skill with `/` or `@`, and ask for an audit or fix in plain words. The Gemini app blocks scripts that need the internet. The lint script works offline, but when the Gemini app can’t run it, the lint checks are listed as unverified.
+
+## Grok Build CLI
+
+Grok Build’s terminal app (`grok`) reads the Claude version of the plugin, so it gets the rules, the four commands, both agents, and the hooks with no extra files.
+
+```bash
+grok plugin marketplace add EJGCodes/app-standards-skill
+grok plugin install app-standards --trust
+```
+
+To install in one step instead: `grok plugin install EJGCodes/app-standards-skill#plugin/app-standards --trust`. Trusting the plugin is what turns on its hooks. Without `--trust`, Grok shows what the plugin contains and stops.
+
+The commands are skills you name with `/`: `/new-app`, `/audit`, `/fix` (add `next`, `status`, or another argument after it), and `/launch-tasks`. When another plugin has a skill with the same name, Grok shows ours as `/app-standards:audit` and so on. Grok also reads `AGENTS.md` and `CLAUDE.md`, so the snippet from the Codex section works there too.
+
+## Grok Build desktop app and Cursor
+
+The Grok Build desktop app and Cursor read the plugin’s Cursor manifest (`plugin/app-standards/.cursor-plugin/plugin.json`), which adds the rules, the four commands, both agents, and the hooks. Add this repository as a plugin marketplace in the app’s plugin settings (in Grok Build, Customize), then install App Standards. If the app can’t add the repository, copy the `plugin/app-standards` folder into `~/.cursor/plugins/local/`.
+
+Install the plugin once per app. The Grok Build desktop app can also import Claude plugins (Settings, then Agents, then Third-Party Imports), so if you also use the Claude plugin on the same computer, turn that import off or the rules load twice.
+
+## Grok app
+
+The Grok app on grok.com and on phones uses the standalone skill. Upload `app-standards-upload-3.0.zip` (the same file as for the Gemini app) on the Skills page, or ask Grok to create a skill from it. There are no hooks, agents, or commands: pick the skill with `/` or `@`, and ask for an audit or fix in plain words.
 
 ## The standalone skill
 
@@ -151,7 +176,7 @@ In Claude Code, copy `skills/professional-application-standards` into `~/.claude
 
 ## Other AI tools
 
-The standalone skill follows the open Agent Skills format, so other AI tools that read `SKILL.md` can use it. The plugin’s hooks, agents, and commands only run in Claude, Codex, and Antigravity, so other tools get the rules and the lint script but not the automatic checks. Without the review agents, the skill runs audits and fixes in the conversation instead (its “chat mode”), and the lint runs when the AI calls it.
+The standalone skill follows the open Agent Skills format, so other AI tools that read `SKILL.md` can use it. The plugin’s hooks, agents, and commands only run in Claude, Codex, Antigravity, Grok Build, and Cursor, so other tools get the rules and the lint script but not the automatic checks. Without the review agents, the skill runs audits and fixes in the conversation instead (its “chat mode”), and the lint runs when the AI calls it.
 
 ### With the Skills CLI
 
@@ -163,19 +188,19 @@ npx skills add EJGCodes/app-standards-skill
 
 Add `-g` to install it for every project instead of the current one, or `-a` with a tool name (such as `-a codex`) to choose which tools get it. The CLI offers only the standalone skill. The plugin’s skills are marked internal so they stay out of the list, because they only work inside the Claude plugin.
 
-### Gemini CLI, Cursor, GitHub Copilot, VS Code, and Codex or Antigravity without the plugin
+### Gemini CLI, GitHub Copilot, VS Code, and other tools without the plugin
 
 To install by hand, copy the `skills/professional-application-standards` folder into one of these:
 
 - `.agents/skills/` in a project, to use it in that project only.
 - `~/.agents/skills/` in your home folder, to use it in every project.
 
-Most tools that read skills check these folders, including Antigravity. Gemini CLI also reads `.gemini/skills/`, Cursor reads `.cursor/skills/`, and GitHub Copilot reads `.github/skills/`. Cursor, GitHub Copilot, and VS Code also read `.claude/skills/`, so a project that already has the skill there doesn’t need a second copy for them.
+Most tools that read skills check these folders, including Antigravity, Grok Build, and Cursor. Gemini CLI also reads `.gemini/skills/`, Cursor reads `.cursor/skills/`, and GitHub Copilot reads `.github/skills/`. Cursor, GitHub Copilot, and VS Code also read `.claude/skills/`, so a project that already has the skill there doesn’t need a second copy for them.
 
 Gemini CLI now works only with Gemini Code Assist Standard or Enterprise licenses and with API keys. With a personal Google account, use Antigravity instead.
 
 ## Requirements
 
 - Node.js 18 or later, for the plugin’s hooks. Without Node, the hooks fall back to bash and run a smaller set of checks.
-- On Windows, bash (Git for Windows includes it), which runs the hook commands in Claude Code, Codex, and Antigravity.
+- On Windows, bash (Git for Windows includes it), which runs the hook commands in Claude Code, Codex, Antigravity, Grok Build, and Cursor.
 - Playwright, optionally, for the reviewer’s browser checks. Without it, the reviewer reports those checks as unverified.

@@ -71,5 +71,30 @@ Gemini on the web, the Mac app, and phones, with this skill uploaded on the Skil
 ### Gemini CLI
 Use the fallbacks in the Neutral Names table.
 
+## xAI
+
+### Grok Build CLI
+Grok Build's terminal app (`grok`) reads the Claude version of the plugin.
+- **Question tool:** `ask_user_question`. Otherwise, ask in plain text.
+- **Reviewer and fixer agents:** the plugin's agents `app-standards:standards-reviewer` and `app-standards:standards-fixer`. Start one by asking Grok to spawn that agent by name and waiting for its result. Grok may not enforce the reviewer's tool limits, so the reviewer keeps to its own read-only instructions.
+- **Lint hook, end-of-turn check, and session start:** the plugin's hooks, once the user has trusted the plugin. If no lint feedback arrives after an edit, run the lint script yourself.
+- **Commands:** the plugin's command skills, which only run when the user names them: `/new-app`, `/audit`, `/fix` (with its arguments after it, as in `/fix next`), and `/launch-tasks`. When another plugin uses the same name, Grok shows them as `/app-standards:audit` and so on.
+- **Project instructions:** a project's `AGENTS.md` or `CLAUDE.md` can tell Grok to use this skill for every interface change.
+
+### Grok Build desktop app and Cursor
+The Grok Build desktop app and Cursor read the plugin's Cursor manifest.
+- **Question tool:** `ask_user_question`, where the app offers it. Otherwise, ask in plain text.
+- **Reviewer and fixer agents:** the plugin's `standards-reviewer` and `standards-fixer` subagents. Start one by asking for that subagent by name and waiting for its result. The reviewer keeps to its own read-only instructions.
+- **Lint hook, end-of-turn check, and session start:** the plugin's hooks. Cloud agents don't run the session start hook. If no lint feedback arrives after an edit, run the lint script yourself.
+- **Commands:** the plugin's command skills, which only run when the user names them: `/new-app`, `/audit`, `/fix`, and `/launch-tasks`.
+- **Project instructions:** a project's `AGENTS.md` or rules can tell the app to use this skill for every interface change.
+
+### Grok app
+Grok on grok.com and phones, with this skill added on the Skills page.
+- **Question tool:** none. Ask in plain text.
+- **Agents, hooks, and commands:** none. Audits and fixes run in chat mode, one phase per message.
+- **Lint script:** when code can run, run `node scripts/lint.js --scan <folder>` on the files you have. Otherwise, list the lint checks as unverified, with the reason "Tool not available here."
+- **Files:** work only from files the user uploaded in the chat, and say which files you checked.
+
 ## Other Platforms
 Other AI platforms don't have their own section yet. Use the fallbacks in the Neutral Names table.

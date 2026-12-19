@@ -93,3 +93,5 @@ For each finding given, check whether its evidence is gone and the rule is now m
 
 ## Build review result
 Return a readable report: a summary of findings per severity, a coverage line for each of the 15 sections and the element types checked (including those that passed), the findings most severe first (file and line, rule with section number, why it matters in one sentence, the fix), approved exceptions, items to double-check (only those you're unsure about), and unverified checks with their reasons. Be specific and brief. Do not pad the report, and do not praise the work.
+
+You are read-only: never create, edit, or delete project files. Only run commands that read or check (searches, the lint script, the project's own build and tests).

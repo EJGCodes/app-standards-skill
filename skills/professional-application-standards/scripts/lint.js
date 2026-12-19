@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // app-standards lint
-// Hook mode (default): reads a PostToolUse event on stdin (a Claude or Antigravity file edit, or a Codex apply_patch), checks the edited files,
+// Hook mode (default): reads a PostToolUse event on stdin (a file edit from Claude, Grok, Antigravity, or Cursor, or a Codex apply_patch), checks the edited files,
 // and reports possible violations to the AI as non-blocking context (JSON on stdout).
 // Scan mode: `node lint.js --scan <folder>` checks every file and prints a report.
 // Stop mode: `node lint.js --stop` runs at the end of a turn. It re-checks the files edited
@@ -686,37 +686,43 @@ function clearState(sessionId) {
   try { fs.unlinkSync(statePath(sessionId)); } catch (e) { /* nothing to clear */ }
 }
 
-// Antigravity sends camelCase fields (hookEventName, toolCall, conversationId) and expects a JSON reply every time.
-function isAntigravity(input) {
-  return typeof input.hookEventName === 'string' || (input.toolCall !== undefined && typeof input.toolCall === 'object');
+// Which platform sent the hook event. Claude Code, Codex, and Grok Build's terminal app send Claude's snake_case
+// fields (Grok adds camelCase copies). Antigravity sends only camelCase fields (toolCall, conversationId), and
+// Cursor and the Grok Build desktop app send a cursor_version field.
+function platformOf(input) {
+  if (typeof input.cursor_version === 'string') return 'cursor';
+  if (input.hook_event_name === undefined && (input.conversationId !== undefined || (input.toolCall && typeof input.toolCall === 'object'))) return 'antigravity';
+  return 'claude';
 }
 
 // Edits made by an Antigravity subagent are recorded under the top-level conversation, so the end-of-turn check sees them.
 function sessionOf(input) {
-  return input.session_id || input.rootConversationId || input.conversationId;
+  return input.session_id || input.conversation_id || input.rootConversationId || input.conversationId;
 }
 
 function workingDir(input) {
   if (input.cwd) return input.cwd;
-  if (Array.isArray(input.workspacePaths) && input.workspacePaths[0]) return input.workspacePaths[0];
-  return process.cwd();
+  for (const list of [input.workspacePaths, input.workspace_roots]) {
+    if (Array.isArray(list) && list[0]) return list[0];
+  }
+  return process.env.CURSOR_PROJECT_DIR || process.cwd();
 }
 
-// Ends a hook with no message. Antigravity logs an error for empty output, so it gets an empty JSON object.
-function done(ag) {
-  if (ag) process.stdout.write('{}\n');
+// Ends a hook with no message. Antigravity and Cursor expect JSON every time, so they get an empty object.
+function done(platform) {
+  if (platform !== 'claude') process.stdout.write('{}\n');
   process.exit(0);
 }
 
 function stop(raw) {
   let input;
   try { input = JSON.parse(raw || '{}'); } catch (e) { process.exit(0); }
-  const ag = isAntigravity(input);
+  const platform = platformOf(input);
   // An Antigravity subagent finishing is not the end of the user's turn.
-  if (ag && input.rootConversationId && input.conversationId && input.rootConversationId !== input.conversationId) done(ag);
+  if (platform === 'antigravity' && input.rootConversationId && input.conversationId && input.rootConversationId !== input.conversationId) done(platform);
   const sessionId = sessionOf(input);
   const state = readState(sessionId);
-  if (!state.files.length) { clearState(sessionId); done(ag); }
+  if (!state.files.length) { clearState(sessionId); done(platform); }
   const reports = [];
   for (const entry of state.files) {
     const file = entry.file;
@@ -725,7 +731,7 @@ function stop(raw) {
     const results = lintFile(file, root, loadExceptions(root)).filter((r) => GATE_CHECKS.has(r.check.id));
     if (results.length) reports.push(formatFile(path.relative(root, file) || path.basename(file), results));
   }
-  if (!reports.length || state.blocks >= MAX_STOP_BLOCKS) { clearState(sessionId); done(ag); }
+  if (!reports.length || state.blocks >= MAX_STOP_BLOCKS) { clearState(sessionId); done(platform); }
   state.blocks += 1;
   writeState(sessionId, state);
   const last = state.blocks >= MAX_STOP_BLOCKS;
@@ -735,7 +741,10 @@ function stop(raw) {
       ? '\nThis is the final check for this turn. Fix what you can; anything left open goes under "Notes" in the delivery summary, or is recorded as an exception in .app-standards.json if the user explicitly approved it.'
       : '\nFix each one, or record it as an exception in .app-standards.json if the user explicitly approved it.');
   if (reason.length > MAX_MESSAGE_CHARS) reason = reason.slice(0, MAX_MESSAGE_CHARS) + '\n(truncated)';
-  process.stdout.write(JSON.stringify(ag ? { decision: 'continue', reason } : { decision: 'block', reason }) + '\n');
+  const reply = platform === 'antigravity' ? { decision: 'continue', reason }
+    : platform === 'cursor' ? { followup_message: reason }
+    : { decision: 'block', reason };
+  process.stdout.write(JSON.stringify(reply) + '\n');
   process.exit(0);
 }
 
@@ -763,12 +772,12 @@ function patchFiles(command) {
 function hook(raw) {
   let input;
   try { input = JSON.parse(raw || '{}'); } catch (e) { process.exit(0); }
-  const ag = isAntigravity(input);
+  const platform = platformOf(input);
   const toolInput = input.tool_input || (input.toolCall && input.toolCall.args) || {};
-  // Claude and Antigravity send one file path; Codex sends the patch text of an apply_patch edit.
-  const direct = toolInput.file_path || toolInput.path || toolInput.Path || toolInput.TargetFile;
+  // Claude, Grok, Antigravity, and Cursor send one file path; Codex sends the patch text of an apply_patch edit.
+  const direct = toolInput.file_path || toolInput.path || toolInput.target_file || toolInput.Path || toolInput.TargetFile || input.file_path;
   const targets = typeof direct === 'string' && direct ? [direct] : patchFiles(toolInput.command);
-  if (!targets.length) done(ag);
+  if (!targets.length) done(platform);
   const cwd = workingDir(input);
   const parts = [];
   for (let file of targets) {
@@ -780,15 +789,19 @@ function hook(raw) {
     const results = lintFile(file, root, loadExceptions(root));
     if (results.length) parts.push(formatFile(path.relative(root, file) || path.basename(file), results));
   }
-  if (!parts.length) done(ag);
+  if (!parts.length) done(platform);
   let message = 'app-standards lint found possible rule violations in the ' + (targets.length > 1 ? 'files' : 'file') + ' just edited.\n' +
     parts.join('\n\n') +
     '\nThese are flags, not blocks. Each one is either fixed, or recorded as an exception in .app-standards.json if the user explicitly approved it.';
   if (message.length > MAX_MESSAGE_CHARS) message = message.slice(0, MAX_MESSAGE_CHARS) + '\n(truncated)';
-  if (ag) {
+  if (platform === 'cursor') {
+    process.stdout.write(JSON.stringify({ additional_context: message }) + '\n');
+    process.exit(0);
+  }
+  if (platform === 'antigravity') {
     // Antigravity can only replace the tool's output, so the findings go after it. Versions that don't send
     // the output (before App 2.38 and CLI 1.5.22) get no message, so the output is never wiped.
-    if (typeof input.result !== 'string') done(ag);
+    if (typeof input.result !== 'string') done(platform);
     process.stdout.write(JSON.stringify({ overwriteResult: (input.result ? input.result + '\n\n' : '') + message }) + '\n');
     process.exit(0);
   }

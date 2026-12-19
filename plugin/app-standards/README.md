@@ -12,7 +12,7 @@
 
 app-standards is a set of rules Claude follows when it builds or changes a website, web app, or desktop or mobile app. The rules cover design, UX, writing, accessibility, SEO, legal and privacy, security, sign-in, and performance.
 
-It comes in two forms. The plugin, for Claude, Codex, and Antigravity, adds commands, a separate reviewer that checks the AI’s work, and hooks that flag problems while it edits files. The standalone skill holds the same rules on their own, for places where plugins can’t be installed, and works in other AI tools that read `SKILL.md`, such as the Gemini app, GitHub Copilot, and Cursor. Install it in those with `npx skills add EJGCodes/app-standards-skill`. In-game interfaces are out of scope.
+It comes in two forms. The plugin, for Claude, Codex, Antigravity, Grok Build, and Cursor, adds commands, a separate reviewer that checks the AI’s work, and hooks that flag problems while it edits files. The standalone skill holds the same rules on their own, for places where plugins can’t be installed, and works in other AI tools that read `SKILL.md`, such as the Gemini app, the Grok app, and GitHub Copilot. Install it in those with `npx skills add EJGCodes/app-standards-skill`. In-game interfaces are out of scope.
 
 ## Quick start
 
@@ -28,6 +28,8 @@ In the Claude app or Cowork, download `app-standards.plugin` from the [latest re
 In Codex CLI, run `codex plugin marketplace add EJGCodes/app-standards-skill`, install App Standards from `/plugins`, and trust its hooks in `/hooks`.
 
 In Antigravity CLI, run `agy plugin install https://github.com/EJGCodes/app-standards-skill/tree/main/plugin/app-standards`.
+
+In Grok Build CLI, run `grok plugin marketplace add EJGCodes/app-standards-skill`, then `grok plugin install app-standards --trust`.
 
 After that, ask Claude to build something as you normally would. For a new project, `/app-standards:new-app` followed by a sentence about the project sets up the project file first. Other ways to install, including the standalone skill, are in [docs/installing.md](https://github.com/EJGCodes/app-standards-skill/blob/main/docs/installing.md).
 
@@ -112,13 +114,35 @@ Each rule carries a tag such as Accounts, Payments, or Web, and the project file
 
 ## Where each part runs
 
-| Part | Claude chat | Cowork | Claude Code | Codex | ChatGPT | Antigravity | Gemini app | Other AI tools (standalone skill) |
-|---|---|---|---|---|---|---|---|---|
-| Rules | Yes | Yes | Yes | Yes | Desktop app now; web and phones once listed | Yes | Yes, uploaded on the web or a Mac | Yes |
-| Commands | Yes | Yes | Yes | Yes, named with `$` | No. Ask in plain words instead | Yes, named with `/` and no prefix | No. Ask in plain words instead | No. Ask in plain words instead |
-| Audit and fix | One phase per message | All phases in one go | All phases in one go | All phases with the optional agents, otherwise one per message | One phase per message | All phases with the optional agents, otherwise one per message | One phase per message | One phase per message |
-| Reviewer and fixer agents | No. Claude checks its own work with the lint script | Yes | Yes | Optional, installed separately | No | Optional, installed separately | No | No. The AI checks its own work with the lint script |
-| Hooks | No | Yes | Yes | Yes, once you trust them (desktop app and CLI) | No | Yes (lint findings in App 2.38 and CLI 1.5.22 or later) | No | No |
+In Claude:
+
+| Part | Claude chat | Cowork | Claude Code |
+|---|---|---|---|
+| Rules | Yes | Yes | Yes |
+| Commands | Yes | Yes | Yes |
+| Audit and fix | One phase per message | All phases in one go | All phases in one go |
+| Reviewer and fixer agents | No. Claude checks its own work with the lint script | Yes | Yes |
+| Hooks | No | Yes | Yes |
+
+In other coding tools, with the plugin:
+
+| Part | Codex | Antigravity | Grok Build CLI | Grok Build desktop and Cursor |
+|---|---|---|---|---|
+| Rules | Yes | Yes | Yes | Yes |
+| Commands | Yes, named with `$` | Yes, named with `/` and no prefix | Yes, named with `/` | Yes, named with `/` |
+| Audit and fix | All phases with the optional agents, otherwise one per message | All phases with the optional agents, otherwise one per message | All phases in one go | All phases in one go |
+| Reviewer and fixer agents | Optional, installed separately | Optional, installed separately | Yes | Yes |
+| Hooks | Yes, once you trust them (desktop app and CLI) | Yes (lint findings in App 2.38 and CLI 1.5.22 or later) | Yes, once you trust the plugin | Yes |
+
+In chat apps and other tools, with the standalone skill:
+
+| Part | ChatGPT | Gemini app | Grok app | Other AI tools |
+|---|---|---|---|---|
+| Rules | Desktop app now; web and phones once listed | Yes, uploaded on the web or a Mac | Yes | Yes |
+| Commands | No. Ask in plain words instead | No. Ask in plain words instead | No. Ask in plain words instead | No. Ask in plain words instead |
+| Audit and fix | One phase per message | One phase per message | One phase per message | One phase per message |
+| Reviewer and fixer agents | No | No | No | No. The AI checks its own work with the lint script |
+| Hooks | No | No | No | No |
 
 ## Documentation
 

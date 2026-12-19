@@ -1,0 +1,16 @@
+{
+  "name": "app-standards-marketplace",
+  "owner": {
+    "name": "EJGCodes"
+  },
+  "metadata": {
+    "description": "The app-standards plugin: professional standards for websites, web apps, and software."
+  },
+  "plugins": [
+    {
+      "name": "app-standards",
+      "source": "plugin/app-standards",
+      "description": "Professional design, UX, writing, accessibility, SEO, legal, security, sign-in, and performance standards for websites, web apps, and software."
+    }
+  ]
+}

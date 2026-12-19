@@ -15,16 +15,22 @@
 - Antigravity hooks: the lint check after edits, the end-of-turn check, and the session start note, from a new `hooks.json` at the top of the plugin folder that points at the same scripts.
 - The lint and session start scripts read Antigravity's hook input and reply in its format. After an edit, the findings are added to the end of the edit tool's output, in versions that send that output (App 2.38 and CLI 1.5.22 or later). The end-of-turn check counts edits made by subagents, and doesn't run when a subagent finishes.
 - Antigravity versions of the reviewer and fixer agents, in `plugin/app-standards/antigravity/agents/`, to copy into `~/.gemini/config/agents/` or a project's `.agents/agents/`. Antigravity can't read the Claude agent files, so this step is optional; without it, Antigravity runs audits and fixes in chat mode.
-- A Gemini app upload: `app-standards-gemini-3.0.zip` holds the standalone skill with `SKILL.md` at the top, `LICENSE` renamed to `LICENSE.txt`, and the Codex-only files left out, so it uploads on the Gemini app's Skills page.
+- An upload zip for chat apps: `app-standards-upload-3.0.zip` holds the standalone skill with `SKILL.md` at the top, `LICENSE` renamed to `LICENSE.txt`, and the Codex-only files left out, so it uploads on the Skills page of the Gemini app and the Grok app.
 - `platforms.md` has a "Google" section, with Antigravity (`ask_question` as the question tool, the hooks, the optional agents, and the `/` commands), the Gemini app (questions in text, chat mode, and the lint script only when scripts can run), and Gemini CLI (the fallbacks).
 - The install guide covers Antigravity and the Gemini app, and notes that Gemini CLI now works only with enterprise licenses and API keys. The README's table has Antigravity and Gemini app columns.
+- Grok Build CLI support. Grok's terminal app reads the Claude version of the plugin, so it installs from the same marketplace with `grok plugin marketplace add EJGCodes/app-standards-skill` and gets the rules, commands, agents, and hooks with no new manifest. The lint hook's matcher also names Grok's edit tools (`search_replace` and `write`).
+- Cursor and Grok Build desktop app support, through a new Cursor manifest (`plugin/app-standards/.cursor-plugin/plugin.json`), a Cursor marketplace file (`.cursor-plugin/marketplace.json`), and `hooks/cursor-hooks.json`, which runs the same scripts on Cursor's events. Both apps read the Claude agents directly.
+- The lint and session start scripts reply in Cursor's format (`additional_context` and `followup_message`) when Cursor or the Grok Build desktop app sends the event.
+- `platforms.md` has an "xAI" section, with Grok Build CLI (`ask_user_question` as the question tool, the plugin's agents, and the hooks once trusted), the Grok Build desktop app and Cursor, and the Grok app (chat mode).
+- The install guide covers Grok Build CLI, the Grok Build desktop app and Cursor, and the Grok app. The README's table of where each part runs is split into three tables (Claude, other coding tools, and chat apps), since one table no longer fit.
 
 ### Changed
 - The session start note is sent as JSON, which both Claude Code and Codex accept, and names "the plugin's new-app command" instead of the Claude command.
 - The Codex reviewer agent's description has a missing space restored.
 - The audit command names the fix command the way `platforms.md` gives it for the current platform, instead of always using the Claude name.
 - The command skills refer to the standards skill's folder by its place next to them (`../standards/`), so their paths work in Codex as well as Claude Code.
-- CONTRIBUTING covers keeping all three manifests, all three hook files, and all three sets of agents in step.
+- CONTRIBUTING covers keeping all four manifests, all four hook files, and all three sets of agents in step.
+- The Claude reviewer agent states that it's read-only in its instructions too, for platforms that load it without enforcing its tool limits.
 
 ## 2.5
 
