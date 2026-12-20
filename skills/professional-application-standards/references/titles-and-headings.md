@@ -27,6 +27,7 @@ Read this before writing or styling any page title, section heading, card title,
 - App screens that act as a welcome screen (a start, sign-in, or first-run screen in an app or web app) never have a tagline under the title. Hero sections on websites keep theirs.
 - When supporting text for a section is genuinely helpful, it goes at the bottom of the section, after its content, never at the top under the heading. Hero taglines stay directly under the H1, and empty states keep their short explanation under their heading.
   - Test for helpful: the text tells the reader something they need in order to act, and it isn't stated anywhere else on the page.
+- Only complex sections get supporting text at all, such as plan comparisons, multi-step tools, or data with unusual units or terms. Simple forms, simple lists, and plain information pages get none, even when the text would pass the test for helpful.
 
 ## Section Titles
 Section titles describe the actual content, ideally as a specific statement or a "how" or "what" question about it.

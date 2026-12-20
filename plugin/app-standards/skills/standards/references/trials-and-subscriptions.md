@@ -1,8 +1,45 @@
 # Trials and Subscriptions
 
-Read this before building a free trial, a subscription, or any plan that renews automatically. These rules apply to **[Trials]** and **[Payments]** builds with recurring charges.
+Read this before taking any payment, or building a free trial, a subscription, or any plan that renews automatically. Payments with Stripe applies to every **[Payments]** build. The rest applies to **[Trials]** and **[Payments]** builds with recurring charges.
 
 US law requires clear terms before payment details are taken, explicit consent to recurring charges, and a simple way to cancel (the federal ROSCA law), and many states add their own rules. California's automatic renewal law is among the strictest, so these rules are written to meet it. Laws change and vary by region, so recommend legal review of trial and subscription terms before launch, and list it in the delivery summary.
+
+## Payments with Stripe
+Use Stripe's own features for each part of payment handling, instead of building them by hand:
+- **Taking payments:** Stripe Checkout or the Payment Element, never a hand-built card form. Both handle 3D Secure and other bank checks, and card details never touch the app's servers.
+- **Subscriptions:** Stripe Billing, with the price and plan defined in Stripe.
+- **Failed payments:** Smart Retries during the grace period, with Stripe's failed payment email and its hosted page for updating the card.
+- **Billing area:** the Customer Portal for updating the card, viewing invoices, changing plans, and cancelling, set up so cancelling follows the easy-exit rules in `accounts-and-onboarding.md`. The app's own billing area links to it and shows the server's record of the plan.
+- **Taxes:** Stripe Tax, so the full total shown before paying includes tax (see `legal-and-privacy.md`).
+- **Fraud:** Radar, with its default rules on.
+- **Refunds:** issued through Stripe, which sends the refund receipt.
+- **Trial reminders:** Stripe's `trial_will_end` event fires 3 days before a trial ends, which matches the reminder for trials of 31 days or less. Longer trials schedule their own 7-day reminder.
+- Stripe's webhooks are the final word on every payment (see `connectivity-and-requests.md`), and every webhook is verified and processed once (see `security.md`).
+
+## Emails and Notifications
+Every billing event sends the email below and shows its result in the app. Stripe sends receipts, invoices, failed payment emails, and card expiring emails, turned on in its email settings. The app sends everything else through Resend, following `email.md`. All of them are required transactional messages.
+
+| Event | Email | Sent by | In the app |
+|---|---|---|---|
+| Trial started | Confirmation with the trial terms and a cancel link | App | The billing area shows the trial dates |
+| Trial reminder | The charge date, price, and a cancel link (see Reminders) | App | The trial ending banner in the last 3 days |
+| Trial cancelled | Confirmation that no charge will be made | App | The billing area shows the end date |
+| Trial ended without a card | What changed and the upgrade option | App | The billing area shows the new plan |
+| Subscription started | Confirmation with the terms and a cancel link | App | The billing area shows the plan |
+| Each charge, including renewals and trial conversions | Receipt | Stripe | The invoice appears in the billing area |
+| Renewal notice (plans of a year or longer) | See Subscriptions and Renewals | App | The billing area shows the renewal date |
+| Price or terms change | See Subscriptions and Renewals | App | The billing area shows the change and its date |
+| Upgrade | The new plan, its price, and when it applies | App | A form result toast, and the billing area updates |
+| Downgrade | The new plan, when it applies, and what changes | App | The billing area shows the scheduled change |
+| Cancellation | The exact end date and how to resume | App | The billing area shows the end date and a resume button |
+| Subscription ended | What happens to access and data, and how to come back | App | The billing area shows the free or limited plan |
+| Resumed or reactivated | The plan, price, and next charge date | App | A form result toast, and the billing area updates |
+| Payment failed | The problem and a link to update the card | Stripe | The payment problem banner |
+| Card expiring | A link to update the card before it expires | Stripe | The billing area shows the expiry date |
+| Card updated | Confirmation, like a security alert | App | A form result toast |
+| Refund issued | Refund receipt | Stripe | The billing area shows the refund |
+
+Shorter plans renew with the receipt only, and no reminder before each charge.
 
 ## Setting Up a Trial
 - At project start, ask whether the trial collects a payment card at sign-up (converting to paid automatically) or collects no card (asking the user to upgrade at the end). Always recommend collecting a card, while supporting either.

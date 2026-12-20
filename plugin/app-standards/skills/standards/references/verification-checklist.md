@@ -57,10 +57,12 @@ Record the measured value from the tool for every check that measures something 
 - Screenshot at each test width and while resizing. Check alignment, spacing consistency, and long-text handling.
 - At mobile and narrow widths, confirm tables render as cards with the same fields in the same order as the table headers.
 - In mobile emulation, focus each input, reduce the visual viewport height to simulate the keyboard, and confirm the input stays visible, nothing overlaps it, and Cumulative Layout Shift stays below 0.1.
-- On landing pages and home pages, confirm the opening has a title, a tagline, one or two buttons, and a grand visual (a large product picture on physical product pages), and that sections animate in on small screens where smooth scrolling is used.
+- On landing pages and home pages, confirm the opening has a title, a tagline, one or two buttons, and a grand visual (a large product picture on physical product pages), and that scroll-driven feature sections stack on small screens.
 - Confirm each section has equal space above and below and equal side margins, and grid gaps match horizontally and vertically where that fits.
 - Load each page on a throttled connection. Confirm nothing shifts as images, fonts, and data arrive, nothing is inserted above what's being read, and notices overlay instead of pushing content.
 - Confirm text longer than three lines is left-aligned.
+- Confirm the layout changes at the standard breakpoints (640, 768, 1024, and 1280 px) and nowhere the content doesn't need it, and that hover effects sit behind `@media (hover: hover)`.
+- On a phone-sized screen with touch emulation, confirm every hover reveal is visible or opens with a tap, pinned and sideways-scrolling sections stack, heavy animations use their simpler version, wide comparisons become tabs or cards, and large interactive visuals become an image with one control.
 
 ## 4. Icons, Images, and Media
 - Search markup, CSS, and package files for Lucide and for paid Font Awesome styles, packages, and Kit scripts. Expect zero. Confirm the project uses one icon set, recorded in `iconSet` (Font Awesome Free by default, then Tabler or Solar).
@@ -117,6 +119,10 @@ Record the measured value from the tool for every check that measures something 
 - Deny, dismiss, and allow each permission the app asks for. Confirm each response is handled, a denied permission explains how to turn it on in settings, and a fallback exists.
 - Leave the app in the background for over 30 minutes, then return. Confirm it opens fresh at the home screen with feeds refreshed, while drafts, the cart, and the sign-in remain. Confirm a quick return or a refresh keeps the user's place.
 - Confirm every kind of temporary data (drafts, offline work, carts, held checkouts, and recent searches) has a lifetime and is removed when it expires.
+- For each screen and component, list its states (loading, empty, partly filled, error, success, and offline) and force each one. Confirm each has a design and none falls back to a blank area or a browser default.
+- Submit each form and each create or update action. Confirm a designed result appears with a way forward and a way back. Press Back, then reload. Confirm nothing is sent again and the filled-in form doesn't reappear as if unsent.
+- Count the sections on each page that animate as they scroll into view. Confirm at most one in three do, nothing visible on first load does, forms, footers, and legal text never do, and the animation fits the content (staggered cards, scaled images, ordered steps, plain fades for text).
+- Upload a large file on a throttled connection. Confirm the progress bar shows the percentage and the size so far, with `role="progressbar"`. Run each AI feature. Confirm text streams in, and longer generations show the provider's percentage or a step count with the stage's name, never a made-up percentage.
 - Empty every list and search. Confirm each empty state has an icon, a heading, an explanation, and one button naming the first action, and no-results states offer to clear filters.
 - In apps, confirm the main action sits in the same spot on every screen of the same kind.
 - Fully quit the app and reopen it. Confirm it opens on the home screen, while links and notifications still open their targets.
@@ -150,6 +156,7 @@ Record the measured value from the tool for every check that measures something 
 - Delete an item with attached data. Confirm the data that belongs only to it is gone, other people's replies remain under a "[deleted]" placeholder, its notifications are gone, and old links show that it is no longer available.
 - Type never-valid characters (such as letters in a phone or code field). Confirm they're blocked with a short hint. Type a valid value in the wrong format and confirm it's accepted, then explained.
 - **[Uploads]** Upload a photo with location data and confirm the stored and displayed copy has none.
+- For each form with more than 8 fields across 2 or more topics, confirm it is split into titled expandable sections, the first is open, several can be open at once, and each header shows its status. Submit it with errors in two sections. Confirm both open and focus moves to the first incorrect field.
 
 ## 7. Writing and Content
 - Confirm every stat, price, testimonial, customer name, and company, legal, or contact detail is from the user, a marked placeholder, or marked `app-standards: temporary`, and that each appears under Content sources in the delivery summary. Confirm none of them sits in JSON-LD, Open Graph, or security.txt.
@@ -185,9 +192,10 @@ Record the measured value from the tool for every check that measures something 
 - Request a nonexistent URL and confirm the custom 404 page with a 404 status. Trigger a server error and confirm the 500 page.
 - Confirm every page has a unique title in the "Site Name - Page Name" format.
 - **[Web]** Confirm no page URL shows a file extension or trailing slash, and that the www variant, trailing slash, and extension URLs each 301-redirect in one step to the canonical URL.
-- **[Web]** Confirm every page has a canonical tag and an accurate meta description within the length limits.
+- **[Web]** Confirm every page has a canonical tag and a meta description of one or two sentences within the length limits, saying what the page offers without repeating the title or listing keywords.
 - **[Web] [Public]** Fetch each public page's raw HTML without running JavaScript. Confirm the main content and links are present.
 - **[Web] [Public]** Run every page through the Rich Results Test or Schema Markup Validator. Expect zero errors and no placeholder values.
+- **[Web] [Public]** Open the default preview image at full size and at about 300 px wide. Confirm it shows the logo or name and at most one short line, stays readable small, has nothing important near the edges, and is a PNG or JPEG under 5 MB.
 - **[Web] [Public]** Confirm every page has the full Open Graph and Twitter Card set. For shareable items, confirm tags come from the item, preview images are 1200×630, and private items fall back to generic tags.
 - **[Web] [Public]** Confirm sitemap.xml lists every public page and no private ones, robots.txt blocks private routes and points to the sitemap, and humans.txt exists and is linked.
 - **[Web]** If a security contact was confirmed, confirm /.well-known/security.txt has valid `Contact` and `Expires` fields.
@@ -231,6 +239,8 @@ Record the measured value from the tool for every check that measures something 
 - Confirm the builder was asked for legal details at the project start, and asked again after the first build if they did not answer.
 - Search legal pages for open fields. Confirm each is listed in the delivery summary and no invented details appear.
 - **[Web] [Data]** Load the site fresh and confirm no non-essential cookie or tracker is set before consent.
+- Find every form or feature that collects personal data. Confirm each has a one-line notice under its submit button saying what's collected and why, linking to the privacy policy, that sign-up uses the standard Terms and Privacy Policy wording, and that marketing consent is a separate unchecked box.
+- **[Web]** Load each page with a third-party embed. Confirm it shows a static preview until clicked or consented to, reserves its space, has a `title`, `loading="lazy"`, a `sandbox`, and a `frame-src` entry, and shows a plain link when the service is blocked.
 - **[Web] [Data]** Enable one cookie category, save, and confirm only that category's cookies load. Visit another subdomain and confirm the choice carries over.
 - **[Web] [Data]** Confirm the footer "Cookie settings" link reopens the preferences.
 - **[Accounts]** Delete a test account. Confirm the confirmation shows the completion date, signing in during the grace period cancels deletion, and after deletion only legally required records remain, with personal details removed.
@@ -262,7 +272,8 @@ Record the measured value from the tool for every check that measures something 
 - Search the production build for `.map` files, `console.log`, `debugger`, `localhost`, test keys, and seed data. Expect zero.
 - **[Web]** Request `/.git/`, `/.env`, and common directory paths on the deployed site. Expect 404 or 403.
 - Search the frontend bundle, frontend environment variables, network responses, console output, and browser storage for secrets. Expect none, except keys a service designs to be public (such as the Supabase anon key and the Stripe publishable key).
-- Confirm rate limits apply per user and per IP address, return 429 with `Retry-After`, and that the host's DDoS protection is on.
+- Confirm rate limits apply per user and per IP address through Upstash (or the chosen store) on the server, hold across server instances, return 429 with `Retry-After`, and that the host's DDoS protection is on.
+- **[Accounts]** Confirm refresh token rotation and reuse detection are on. Sign out, then try the old refresh token. Confirm it's refused. Use "Sign out of all other devices" and confirm the other sessions' tokens stop working. Leave the app idle past its timeout and confirm token refreshes don't keep the session alive.
 - Try SQL, HTML, script, shell, path, header, and spreadsheet formula input in every field. Confirm each is stored and shown as plain text and never runs.
 - Change the password, email, two-factor settings, and payment details. Confirm each asks for the password (and a two-factor check when it's on), and sends a security email, with an email change notifying both addresses.
 - Confirm reset and verification links work once and expire after 15 minutes, and that 5 wrong attempts start a cooldown with the time to wait shown. Trigger the cooldown 3 times in a row and confirm the account locks, the owner gets an unlock email, and the lock lifts after 24 hours.
@@ -276,7 +287,7 @@ Record the measured value from the tool for every check that measures something 
 - **[Web]** Measure first-party initial JavaScript. Confirm it is at or under 170 KB compressed.
 - Throttle the network and force request failures. Confirm retries stop at three and a clear message with a retry option appears.
 - Take heap snapshots before and after opening and closing each major view several times. Confirm memory returns to baseline.
-- If Sentry is used, trigger a test error and confirm the captured event contains no personal data.
+- Trigger a test error and confirm Sentry captures it with no personal data, sets no cookies, and has Session Replay off.
 - **[Accounts]** Sit idle past the warning time. Confirm the warning appears and a server-side draft is saved.
 - **[Accounts]** Log out, press the back button, and confirm no private page or data appears.
 - **[Accounts]** Reuse an expired session token against the API. Expect rejection.
@@ -351,4 +362,6 @@ Record the measured value from the tool for every check that measures something 
 - **[Trials]** For trials without a card, confirm data is kept after the trial ends and a deletion warning is scheduled.
 - **[Payments]** For plans of a year or longer, confirm a renewal notice is scheduled 30 days before renewal. Confirm price changes trigger a notice at least 30 days ahead.
 - **[Payments]** Fail a renewal payment. Confirm retries, a banner, and an email with an update link, and that the account is limited, not deleted.
+- **[Payments]** Confirm payments use Stripe Checkout or the Payment Element (no hand-built card form), with Stripe Tax, Radar, Smart Retries, and the Customer Portal set up, and that cancelling through the portal follows the easy-exit rules.
+- **[Payments]** With Stripe test clocks, run each event in the Emails and Notifications table in `trials-and-subscriptions.md`. Confirm each sends its email from the listed sender and shows its result in the app.
 

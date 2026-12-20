@@ -53,7 +53,7 @@ These rules keep applications professional, secure, and clean, and avoid the com
 | `references/accessibility-and-theming.md` | Building any page, control, or theme |
 | `references/legal-and-privacy.md` | Building legal pages, cookie consent, deletion, or analytics |
 | `references/email.md` | Sending any email or text message |
-| `references/trials-and-subscriptions.md` | Building a free trial, a subscription, or any plan that renews automatically |
+| `references/trials-and-subscriptions.md` | Taking any payment, or building a free trial, a subscription, or any plan that renews automatically |
 | `references/security.md` | Building any backend, authentication, session, or data storage |
 | `references/accounts-and-onboarding.md` | Building sign-up, sign-in, onboarding, or account pages |
 | `references/components.md` | Building buttons, cards, bento grids, timelines, tooltips, or download buttons |
@@ -90,14 +90,15 @@ Read `references/typography.md` and `references/titles-and-headings.md` first.
 - One main typeface, two at most: an approved font, the user's font, or one that passes every criterion, always self-hosted. Never Inter, Geist, Space Grotesk, monospace UI fonts, or a listed lookalike.
 - Tabular numbers wherever numbers are compared, aligned, or change in place.
 - Titles fit on one line (two on small screens), with no eyebrow labels, italics for emphasis, double-accented phrases, or orphan words.
-- Section and card titles are 2 to 4 words (hero headlines up to 9). No low-value subtitle under a page title, under the app's name in a side menu, or under the title of an app's welcome screen; helpful section text goes at the bottom of the section.
+- Section and card titles are 2 to 4 words (hero headlines up to 9). No low-value subtitle under a page title, under the app's name in a side menu, or under the title of an app's welcome screen. Only complex sections get supporting text, and it goes at the bottom of the section.
 
 ## 3. Layout and Responsiveness
 
 Read `references/layout-patterns.md` and `references/spacing.md` first.
 
 - The standard layout for the app type, unless the user approves another.
-- Fully responsive with relative units and symmetric spacing. No dead space and no horizontal page scroll. Verify at the widths it lists.
+- Fully responsive with relative units and symmetric spacing, at the standard breakpoints. No dead space and no horizontal page scroll. Verify at the widths it lists.
+- Anything that can't work the same way on a small screen (hover reveals, pinned sections, heavy animations, wide comparisons) gets its own small-screen version.
 - The layout stays stable when content loads or changes: reserved space, nothing inserted above what the user is reading, and font fallbacks sized to match. Long text (over three lines) is left-aligned.
 
 ## 4. Icons, Images, and Media
@@ -118,6 +119,8 @@ Read `references/ux-patterns.md`, `references/notices-and-toasts.md`, and the in
 - Prevent double-clicks from repeating an action: lock the control, send an idempotency key, and roll back with a clear message if the server refuses.
 - Handle every content and state change cleanly, with no abrupt jumps in layout. Animate with `transform` and `opacity`, with the same type of animation at the same speed in both directions. Never `transition: all`, and always respect reduced motion.
 - No looping arrow loaders, bars along the top edge of the page, popups on page load beyond the allowed notices, or dark patterns.
+- Every screen and component has a design for each of its states. After submitting, the user lands on a designed result with a way forward and back, and pressing Back never sends it again.
+- Scroll reveals on at most one in three sections, with the animation chosen by content. Uploads and AI generations show progress in numbers.
 - Every empty state teaches the first action with one clear button. In apps, the main action stays in the same spot, and a fully quit app reopens on the home screen.
 - Text that changes because of a button ("Copied," "Nothing saved yet") sits under that button, in space reserved for it, never in a toast.
 - After 30 minutes without interaction, the app returns to the home screen, and every kind of temporary data has a lifetime.
@@ -134,6 +137,7 @@ Read `references/forms-and-data.md` first.
 - Backspace never clears a whole field, and search ignores case, accents, extra spaces, and small typos.
 - Never rely on the device's clock for any check.
 - Deleting something deletes the data that belongs only to it.
+- Forms with more than 8 fields across 2 or more topics are split into expandable sections, several of which can be open at once.
 
 ## 7. Writing and Content
 
@@ -152,7 +156,7 @@ Read `references/navigation.md`, `references/web-developer-checklist.md`, and `r
 - The standard navbar order and spacing, a mobile menu panel, a logo linking home, and a working footer.
 - A "go back" link always sits at the top left of the content, above the page title.
 - Link text that matches its destination, custom error pages with real status codes, and page titles in the form "Site Name - Page Name," with a one- or two-word page name.
-- **[Web]** Clean URLs, canonical tags, meta descriptions, and real `<a href>` links. **[Web] [Public]** JSON-LD, Open Graph tags, a sitemap, robots.txt, and humans.txt.
+- **[Web]** Clean URLs, canonical tags, meta descriptions of one or two sentences, and real `<a href>` links. **[Web] [Public]** JSON-LD, Open Graph tags with a clean preview image made for sharing, a sitemap, robots.txt, and humans.txt.
 - The starting language comes from browser settings, never the IP address.
 - Articles show a real author only when the user names one, published and updated dates, and a table of contents when long. No `llms.txt` or AI-specific files for Google, which uses the normal SEO rules for AI search.
 
@@ -171,8 +175,8 @@ Read `references/legal-and-privacy.md` first, and `references/email.md` for any 
 
 - **[Data]** A privacy policy, terms of service, and a data deletion system. **[Web] [Data]** Cookie consent with per-category toggles for non-essential cookies. **[Payments]** A refund policy, and the full total shown before paying.
 - Legal pages contain only confirmed details. Never invent names, addresses, jurisdictions, retention periods, or services.
-- Collect only the data a feature requires. **[Messaging]** One-click unsubscribe in every message.
-- **[Trials] [Payments]** Read `references/trials-and-subscriptions.md` first: disclose the price, renewal terms, and how to cancel before taking payment details, and track trials on the server.
+- Collect only the data a feature requires, with a short collection notice under the submit button wherever personal data is collected. **[Messaging]** One-click unsubscribe in every message.
+- **[Trials] [Payments]** Read `references/trials-and-subscriptions.md` first: take payments through Stripe's own features, disclose the price, renewal terms, and how to cancel before taking payment details, send every billing email, and track trials on the server.
 
 ## 11. Security
 
@@ -180,8 +184,8 @@ Read `references/security.md` first.
 
 - **[Backend]** Supabase by default, with row-level security on every table, and authorization on every endpoint on the server.
 - Secrets never reach the frontend in any form. Only keys a service designs to be public (such as Supabase's anon key and Stripe's publishable key) may.
-- Rate limits by user and IP address, and every input treated as data, never code.
-- HttpOnly, Secure, SameSite session cookies, and no user data or tokens in browser storage, URLs, page source, or logs.
+- Rate limits by user and IP address (Upstash by default, behind the host's firewall), and every input treated as data, never code.
+- HttpOnly, Secure, SameSite session cookies, short-lived access tokens renewed with rotating refresh tokens, and no user data or tokens in browser storage, URLs, page source, or logs.
 - **[MCP]** MCP servers run on the backend, with OAuth sign-in and a consent screen the first time an AI tool connects (see `references/security.md`).
 - **[Web]** A strict Content-Security-Policy and the full security header set. Cover the OWASP Top 10, and ship nothing on the Never Ship list.
 
@@ -190,7 +194,7 @@ Read `references/security.md` first.
 Read `references/connectivity-and-requests.md` first for anything that calls a server.
 
 - The app keeps working through connection loss and network changes, resumes from the background without losing the user's place, never charges twice, and handles failing APIs without an endless spinner.
-- Requests run only as often as needed, and slow work goes to background jobs.
+- Requests run only as often as needed, and slow work goes to background jobs. Sentry reports production errors, with personal data stripped.
 - **[Web]** PageSpeed or Lighthouse scores of 90+, Core Web Vitals in the "good" range, and at most 170 KB of first-party initial JavaScript (see `references/web-developer-checklist.md`). **[Backend]** Create, update, and delete requests in under 500 ms.
 - **[Accounts]** Sessions follow the idle timeouts in `references/security.md`, ending only when the user is truly inactive.
 
@@ -200,6 +204,7 @@ Read `references/web-developer-checklist.md` first. All rules here are **[Web]**
 
 - The last two versions of every major browser, with feature detection and fallbacks. **[Public]** Public pages still work when JavaScript fails.
 - Never disable zoom. Print styles on every page.
+- Third-party embeds load on click or after consent, reserve their space, and fall back to a plain link when they fail.
 - Correct caching and security headers, a full favicon set, and a valid Vercel configuration.
 
 ## 14. Accounts, Sign-In, and Onboarding

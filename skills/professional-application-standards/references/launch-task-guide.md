@@ -44,6 +44,12 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 - **How:** Create the provider account, buy or verify a sending number, and add the credentials in Supabase's phone authentication settings. Restrict sending to the countries the app serves.
 - **Done when:** A test phone number receives a code and signs in.
 
+### Create the Sentry and Upstash projects
+- **What:** Create a Sentry project for error monitoring and an Upstash Redis database for rate limits, and add their keys to the host.
+- **Why:** Without them, production errors go unreported and rate limits don't apply across server instances.
+- **How:** In Sentry, create a project for the framework, turn off Session Replay, and copy the DSN. In Upstash, create a Redis database in the region closest to the host, and copy its REST URL and token. Add all three to the host's environment settings (the Upstash token as a server-only secret).
+- **Done when:** A test error appears in Sentry with no personal data, and exceeding a rate limit returns a 429.
+
 ### Review Supabase production settings
 - **What:** Confirm the Supabase project is ready for real users.
 - **Why:** Development defaults (built-in email, localhost redirect URLs) break or weaken production.
@@ -58,8 +64,14 @@ Read this before explaining builder launch tasks. Each task lists what it is, wh
 - **How:** In the payment provider's dashboard, activate the account, copy the live keys into the host's environment settings, and add a webhook endpoint pointing to the production webhook URL. Copy its signing secret into the environment settings too.
 - **Done when:** A real low-value purchase completes, appears in the app, and can be refunded.
 
+### Set up Stripe's billing features
+- **What:** Turn on the Stripe features the app relies on in the live account: customer emails, Smart Retries, the Customer Portal, Stripe Tax, and Radar.
+- **Why:** These are dashboard settings, and test mode settings don't carry over to live mode.
+- **How:** In the Stripe dashboard, turn on the customer emails for successful payments, refunds, failed payments, and expiring cards. Turn on Smart Retries, set up the Customer Portal (allowed plan changes, cancelling, and the business details), register for Stripe Tax where the business collects tax, and review Radar's default rules.
+- **Done when:** A test purchase in live mode shows tax, sends a Stripe receipt, and the Customer Portal opens from the billing area.
+
 ### Confirm trial and renewal emails
-- **What:** Check that trial reminders, renewal notices, price change notices, and receipts send from the live account.
+- **What:** Check that every billing email in the Emails and Notifications table of `trials-and-subscriptions.md` sends from the live accounts.
 - **Why:** These emails are legally required for trials and renewing plans, and a missing one can mean an unexpected charge.
 - **How:** Start a trial with a real card on a short test plan, or use the payment provider's test tools on the live configuration, and confirm each email arrives with the price, date and cancel link.
 - **Done when:** Every reminder and notice arrives on time with correct details and a working cancel link.

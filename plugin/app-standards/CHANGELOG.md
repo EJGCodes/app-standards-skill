@@ -23,6 +23,20 @@
 - The lint and session start scripts reply in Cursor's format (`additional_context` and `followup_message`) when Cursor or the Grok Build desktop app sends the event.
 - `platforms.md` has an "xAI" section, with Grok Build CLI (`ask_user_question` as the question tool, the plugin's agents, and the hooks once trusted), the Grok Build desktop app and Cursor, and the Grok app (chat mode).
 - The install guide covers Grok Build CLI, the Grok Build desktop app and Cursor, and the Grok app. The README's table of where each part runs is split into three tables (Claude, other coding tools, and chat apps), since one table no longer fit.
+- Every State in `ux-patterns.md`: every screen and component has a design for each of its states. After submitting data, the user lands on a designed result with a way forward and a way back, and pressing Back never sends the data again (the Post/Redirect/Get pattern).
+- Scroll Reveals in `ux-patterns.md`: at most one in three sections on a page animates as it scrolls into view, nothing visible on first load does, and the animation is chosen by the content (staggered cards, scaled images, ordered steps, plain fades for text).
+- Progress in Numbers in `ux-patterns.md`: upload progress shows the percentage and size, AI text streams in, and longer AI generations show the provider's percentage or a step count with the stage's name.
+- Breakpoints and Small-Screen Alternatives in `layout-patterns.md`: the standard breakpoints (640, 768, 1024, and 1280 px), and a designed small-screen version of anything that can't work the same way on a phone.
+- The default link preview image in `seo.md` is made for sharing: the logo or name and at most one short line, readable when small, PNG or JPEG under 5 MB.
+- Collection Notices in `legal-and-privacy.md`: a one-line notice under the submit button wherever personal data is collected, the standard sign-up wording, and marketing consent as a separate unchecked box.
+- Payments with Stripe in `trials-and-subscriptions.md`: Checkout or the Payment Element, Stripe Billing, Smart Retries, the Customer Portal, Stripe Tax, Radar, and refunds through Stripe. The file now applies to every payment build.
+- Emails and Notifications in `trials-and-subscriptions.md`: a table of every billing event, with its email, who sends it (Stripe for receipts, invoices, failed payments, and expiring cards; the app for the rest), and what the app shows.
+- Third-Party Embeds in `web-developer-checklist.md`: embeds load on click or after consent, reserve their space, use titled, lazy, sandboxed iframes listed in the CSP, and fall back to a plain link.
+- Long Forms in `forms-and-data.md`: forms with more than 8 fields across 2 or more topics are split into expandable sections, several of which can be open at once, each showing its status.
+- Refresh Tokens in `security.md`: short-lived access tokens with rotating refresh tokens and reuse detection, revoked on sign-out, never extending a session past its idle timeout.
+- Sentry and Upstash join the default stack: Sentry for error monitoring (personal data stripped, no cookies, Session Replay off, so it loads before consent) and Upstash for server-side rate limits, with the host's firewall still handling DDoS protection.
+- New launch tasks: create the Sentry and Upstash projects, and set up Stripe's billing features in the live account.
+- New verification checks for each of these rules.
 
 ### Changed
 - The session start note is sent as JSON, which both Claude Code and Codex accept, and names "the plugin's new-app command" instead of the Claude command.
@@ -31,6 +45,11 @@
 - The command skills refer to the standards skill's folder by its place next to them (`../standards/`), so their paths work in Codex as well as Claude Code.
 - CONTRIBUTING covers keeping all four manifests, all four hook files, and all three sets of agents in step.
 - The Claude reviewer agent states that it's read-only in its instructions too, for platforms that load it without enforcing its tool limits.
+- Supporting text under a section title is allowed only in complex sections. Simple forms, lists, and information pages get none.
+- Meta descriptions are one or two sentences that say what the page offers, without repeating the title or listing keywords.
+- The required transactional messages in `email.md` now include every billing email.
+- The Sentry DSN is listed among the keys designed to be public, and the Sentry SDK is bundled with its ingest domain in `connect-src`.
+- A vague request for card animation now gets a scroll reveal that fits the content, and scroll-driven product sections stack on small screens instead of animating in.
 
 ## 2.5
 

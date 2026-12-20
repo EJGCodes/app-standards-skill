@@ -35,6 +35,8 @@ Creative applications are those whose main purpose is art, design, media, games,
 | Payments | Stripe |
 | Email | Resend, with React Email for templates |
 | Analytics | PostHog |
+| Error monitoring | Sentry, with personal data stripped and Session Replay off |
+| Rate limiting | Upstash (`@upstash/ratelimit` with Upstash Redis) on the server, behind the host's firewall |
 | Routing AI model calls | A production AI gateway: the Vercel AI Gateway by default, or OpenRouter |
 | Hosting | Vercel |
 
@@ -49,7 +51,7 @@ Creative applications are those whose main purpose is art, design, media, games,
 ## Native and Desktop Applications
 
 ### Native Stacks
-Recommend these for new native projects, alongside the shared services in the Default Stack (Supabase, Stripe, Resend from the server, PostHog, and the AI gateway, each through its official SDK for the platform):
+Recommend these for new native projects, alongside the shared services in the Default Stack (Supabase, Stripe, Resend and Upstash from the server, PostHog, Sentry, and the AI gateway, each through its official SDK for the platform):
 
 | Platform | Default |
 |---|---|

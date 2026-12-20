@@ -54,7 +54,7 @@ Every interactive element has every state below that applies to it. A component 
 
 ### Hover and animation
 - Clickable cards use the clickable card states in the interaction table.
-- Cards that aren't clickable never animate on hover unless the user asks for it. When the user asks vaguely for animation in an area, fade the section in as it enters the screen instead.
+- Cards that aren't clickable never animate on hover unless the user asks for it. When the user asks vaguely for animation in an area, use a scroll reveal that fits the content instead, within the limits in Scroll Reveals in `ux-patterns.md`.
 - When the user does ask for hover animation on cards, it plays once, or has a cooldown before it can play again.
 
 ### Spacing and text

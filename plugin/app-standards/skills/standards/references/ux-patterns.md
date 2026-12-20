@@ -9,6 +9,12 @@ Use only these:
 - **A centered spinner over a lightly tinted page** while a form submits (details in `forms-and-data.md`).
 - **A determinate progress bar** for measurable progress, such as uploads or onboarding steps. It sits within the content, never as a strip along the top edge of the page. Step counts ("Step 2 of 4") live inside the progress component, never in a separate chip or above a heading.
 
+### Progress in Numbers
+Uploads and generative AI features show their progress in numbers, inside the progress bar:
+- **Uploads:** the percentage and the size so far ("42%, 4.2 of 10 MB"), with `role="progressbar"` and `aria-valuenow`, and tabular numbers so the text doesn't shift.
+- **AI text:** streams in as it is generated, so the text itself shows the progress. Before the first words arrive, the usual loader rules apply.
+- **AI images, video, and other long generations:** a percentage when the provider reports one. Otherwise, a step count with the stage's name ("Step 2 of 3: Rendering"), only for stages the app can actually track. Never a made-up percentage.
+
 Every loader:
 - Waits 150 to 300 ms before appearing, so fast responses show no loader at all.
 - Once shown, stays visible for at least 300 to 500 ms, so it never flickers. (React's `<Suspense>` handles this.)
@@ -38,6 +44,12 @@ Payments, deletions, and other irreversible actions wait for the server before u
 ## Interaction States
 Every interactive element has distinct hover, active/pressed, focus-visible, disabled, and loading states, as defined in `components.md`.
 
+## Every State
+- Every screen and component has a design for each state it can be in: loading, empty, partly filled, error, success, and offline. None is left to the browser's default or a blank area.
+- After the user submits data (a form, an order, a post, a settings change), they land on a designed result: a page or panel that says what happened, with a way forward and a way back, such as "View order" and "Back to orders." Never a dead end, a blank form, or a page that looks unchanged.
+- Pressing Back after a submission never sends it again and never shows the filled-in form as if nothing was sent. The server answers a submitted form with a redirect to the result (the Post/Redirect/Get pattern), and single-page apps replace the form's history entry.
+- The result follows While a Form Submits in `forms-and-data.md`, and empty states follow Empty States below.
+
 ## No Dead Zones
 - Anything that looks interactive is interactive, across its whole visible area.
 - Never leave gaps inside a control (between an icon and its text, or a checkbox and its label) that don't respond to clicks.
@@ -64,6 +76,17 @@ Every interactive element has distinct hover, active/pressed, focus-visible, dis
 - Animate movement and scaling with CSS `transform`, and fades with `opacity`. Simple color transitions are allowed. JavaScript is only a helper, never the main source of an animation.
 - Animate only when it clarifies cause and effect (such as interaction states and items entering or leaving) or adds deliberate, occasional delight. Never animate just to decorate.
 - Choose easing for what is changing: ease-out for things entering or responding to input, ease-in for things leaving, and a gentler curve for large movements.
+
+### Scroll Reveals
+A scroll reveal is an animation that plays as a section or element enters the screen.
+- At most one in three sections on a page uses a scroll reveal. Nothing visible when the page first loads reveals on scroll.
+- Choose the animation by what the content is, instead of the same one everywhere:
+  - Card grids and lists: the items fade in one after another, a short moment apart.
+  - Images and product visuals: a fade with a slight scale.
+  - Steps and timelines: each step appears in order.
+  - Plain text: a short fade with no movement, or no animation.
+- Forms, footers, legal text, and anything the user came to read or act on right away never reveal on scroll.
+- A reveal plays once per page view, and with reduced motion on, the content is simply there.
 
 ### Handle Every Change Cleanly
 This matters most in this section.

@@ -21,7 +21,7 @@ With a different backend, apply the equivalent per-user authorization check on e
 - Keep API keys and sensitive info on the server, and allow changes only through server-side access.
 - Secrets never reach the frontend in any form: not in frontend environment variables (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, and similar), the bundle, network responses, console output, logs, or browser storage.
 - Server functions read keys from the host's secret store when they run, never baked in at build time.
-- Keys that a service designs to be public and requires in the frontend are the exception, used only as that service documents: the Supabase anon (publishable) key with row-level security on, and the Stripe publishable key. Follow each external service's own requirements here.
+- Keys that a service designs to be public and requires in the frontend are the exception, used only as that service documents: the Supabase anon (publishable) key with row-level security on, the Stripe publishable key, and the Sentry DSN. Follow each external service's own requirements here.
 - The server makes the final decision on every action.
 - Protect admin routes and permission-restricted content on the server, not only by hiding them in the UI.
 - Encrypt sensitive data in transit and at rest, and lock record access.
@@ -31,7 +31,8 @@ With a different backend, apply the equivalent per-user authorization check on e
 ## Rate Limiting
 - Rate-limit everything possible, strictest on sign-in, sign-up, password reset, and form submissions.
 - Limit by user and by IP address, and return `429 Too Many Requests` with a `Retry-After` header.
-- Use the host's firewall and DDoS protection (such as the Vercel Firewall) in front of the app, with rate limit rules for the most-used and most expensive routes.
+- Enforce the limits on the server with Upstash by default (`@upstash/ratelimit` with Upstash Redis), with its token kept on the server. It counts requests across every server instance, which in-memory counters can't.
+- Upstash limits requests inside the app but can't stop a network-level DDoS attack, so the host's firewall and DDoS protection (such as the Vercel Firewall) also sit in front of the app, with rate limit rules for the most-used and most expensive routes.
 - AI model calls go through a production AI gateway from the server (the Vercel AI Gateway by default, or OpenRouter), never from the browser, and never through a local developer proxy or an unofficial "free" model route.
 - Rate-limit every feature that connects to an external API or service (AI, email, SMS, payments, maps, and similar), with per-user limits and an overall cap, within each provider's limits.
 - Sign-in and code-sending limits are in `accounts-and-onboarding.md` (brute-force protection).
@@ -43,6 +44,13 @@ With a different backend, apply the equivalent per-user authorization check on e
 - Browser storage (localStorage, sessionStorage, IndexedDB) holds only non-sensitive interface preferences, plus the encrypted unsent work described in `connectivity-and-requests.md`.
 - Drafts and onboarding progress for logged-in users save to the server. While offline, and for logged-out users, unsent work is saved on the device, encrypted (see `connectivity-and-requests.md`). Every kind of saved draft expires (lifetimes in `ux-patterns.md`).
 - PWA offline caching covers only public pages and the app shell, never user data.
+
+### Refresh Tokens
+- Keep access tokens short-lived and renew them with refresh tokens: Supabase Auth's defaults, with refresh token rotation and reuse detection on, so a stolen refresh token stops working once the real one is used.
+- Refresh tokens live only in HttpOnly cookies on the web and in the keychain or platform secure storage in native apps, never in browser storage or URLs.
+- Signing out revokes the session's refresh token on the server. "Sign out of all other devices" (see `accounts-and-onboarding.md`) revokes every other one.
+- Refreshing never keeps a session alive past the idle timeouts below. Only user activity does.
+- Tokens from outside services that the app keeps using for a user (such as Google APIs) and the MCP server's OAuth tokens follow the same pattern: short-lived access tokens, rotating refresh tokens, and refresh tokens stored encrypted on the server.
 
 ## Client-Only Frontends
 When the app has accounts and the user chooses a client-only frontend (such as React with Vite):
@@ -76,6 +84,8 @@ Never expose user data, tokens, or secure database content anywhere a user could
 - Server-rendered dynamic pages use a nonce-based CSP, set in middleware so each response gets a fresh nonce.
 - Allow `'unsafe-inline'` for styles only when the framework requires it, and note it in the delivery summary.
 - Auth and payment provider scripts (Google and Apple sign-in, Stripe.js) must load from the provider's servers. They are allowed by name in the CSP, exempt from self-hosting and Subresource Integrity, and loaded only on the pages that use them.
+- The Sentry SDK is installed through npm and bundled, never loaded from its CDN. Its ingest domain is the only Sentry entry in `connect-src`.
+- Third-party embeds are allowed by domain in `frame-src` (see Third-Party Embeds in `web-developer-checklist.md`).
 
 ## OWASP Top 10
 - **Injection:** treat every user input as data, never as code or commands, whatever field it comes from:

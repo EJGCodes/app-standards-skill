@@ -27,7 +27,7 @@ Read this before testing performance, accessibility, or security.
 | Dependencies | `npm audit`, GitHub Dependabot |
 | Secrets | Gitleaks |
 | Image and GIF optimization | ffmpeg, gifsicle, SVGO |
-| Production errors (optional) | Sentry, configured to strip personal data |
+| Production errors | Sentry, configured to strip personal data |
 
 ## Testing Conditions
 - Profile with CPU and network throttling turned on in the browser's developer tools.

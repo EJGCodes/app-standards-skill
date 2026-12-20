@@ -13,6 +13,7 @@ Read this before building any [Public] page: URLs, page titles and descriptions,
 - Every page is linked from at least one other page.
 - Breadcrumbs on pages more than two levels deep, with BreadcrumbList structured data.
 - Page titles (the browser tab) follow the format "Site Name - Page Name", with the page name one or two words at most (such as "Acme - Pricing"), so the title fits the tab cleanly. The home page uses the site name alone. Titles stay about 60 characters or fewer; meta descriptions stay about 155 characters or fewer; both are unique per page and describe the page accurately.
+- Every page, the home page included, has a meta description of one or two sentences that says what the page offers. It doesn't repeat the page title, list keywords, or open with the site name. `og:description` follows the same rule.
 
 ## Crawlability
 - Public pages are server-rendered or statically generated.
@@ -65,6 +66,12 @@ Use JSON-LD only, never microdata. Never put placeholder values in structured da
 - `og:title`, `og:description`, `og:url`, `og:type` and `og:site_name`.
 - `og:image` at 1200×630 with `og:image:alt`.
 - `twitter:card` set to `summary_large_image`.
+
+**The default preview image** (used by every page without its own):
+- Made for previews, not taken from the page: the logo or product name and at most one short line, on a plain background in the brand colors or with a product image.
+- Readable when shown small: no small text, no screenshot of a whole page, and nothing important near the edges, which some apps crop.
+- PNG or JPEG under 5 MB, served from the site with an absolute URL.
+- When the user has no images, build it from the logo and brand colors. That's a designed graphic, so the image rules in `icons-and-media.md` still hold.
 
 **Multi-user content sharing apps:** every shareable item (post, profile, listing) gets its own server-rendered tags built from that item's content.
 - The preview image is the item's own image. When it has none, use the site's default image.

@@ -127,9 +127,19 @@ An input shakes briefly when something the user did in it is wrong. It is on by 
 - With reduced motion on, the field doesn't move. Its border pulses its error color once instead.
 - In native apps, pair the shake with the platform's error vibration where available (such as the error notification haptic on iOS), following the device's vibration settings. Websites don't vibrate.
 
+## Long Forms
+A form with more than 8 fields that cover 2 or more topics (such as contact details and shipping) is split into expandable sections:
+- Each section has a short title naming its topic, and opens and closes like an accordion, with motion (see `ux-patterns.md`). The first section starts open.
+- Several sections can be open at once. Opening one never closes another.
+- Each section's header shows its status: nothing yet, "Done" when its required fields are filled, or "2 fields need attention" when it has errors.
+- The form has one submit button, after the last section, and it is never disabled for an incomplete form (see Submit Button).
+- On a failed submit, every section with an error opens, and focus moves to the first incorrect field (which shakes, as in Error Shake).
+- Progress saves as a draft, following Sessions and Storage in `security.md`.
+- Onboarding keeps its own steps with a progress bar (see `accounts-and-onboarding.md`). Shorter forms stay on one page without sections.
+
 ## Enter Key
 - In a form with a single text field, Enter submits.
-- In a form with several fields, Enter in the last field submits.
+- In a form with several fields, Enter in the last field submits. In a long form with sections, that's the last field of the last section.
 - Textareas follow the convention for their purpose:
   - **Message and prompt composers** (chat, comments in a conversation, AI prompts): Enter sends; Shift + Enter adds a new line.
   - **Long-form text** (descriptions, notes, articles, bios): Enter adds a new line; ⌘ + Enter (Mac) or Ctrl + Enter (Windows and Linux) submits.

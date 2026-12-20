@@ -26,6 +26,19 @@ Read this before laying out any page or app shell. The navbar and footer are in 
 - No horizontal page scroll at any width.
 - Verify at 320, 375, 768, 1024, 1440, and 1920 px, and while resizing between them.
 
+### Breakpoints
+- Use the standard breakpoints: 640, 768, 1024, and 1280 px (Tailwind's defaults), designing for small screens first. Add a breakpoint only where the content itself starts to break.
+- Tell devices apart by what they can do, not only by width: `@media (hover: hover)` for hover effects, and `@media (pointer: coarse)` for touch-sized controls.
+
+### Small-Screen Alternatives
+Content that can't work the same way on a small screen gets its own designed version, never a squeezed or cut-off copy of the large one:
+- Hover reveals and hover-only details are visible, or open with a tap.
+- Pinned, sideways-scrolling, and scroll-driven sections become stacked sections, which may use the scroll reveals in `ux-patterns.md`.
+- Heavy or large-scale animations get a simpler version, or a still frame.
+- Wide comparisons (plans, features, specs) become tabs or one card per option.
+- Large interactive visuals (3D models, maps, diagrams) become an image with one control to open the full version.
+- Multi-column layouts stack in reading order.
+
 ## Layout Stability
 The layout stays put when content loads, changes, or moves:
 - Reserve space for anything that arrives late: images and video by their dimensions, and loading content with skeletons the same size as what replaces them.
@@ -82,5 +95,5 @@ Landing pages are the one place these effects are allowed:
 **Physical products** follow the style of a new phone or laptop launch page:
 - The opening shows a large picture of the product as its grand visual.
 - Scrolling then presents each part or feature of the product in turn.
-- On small screens, where smooth scrolling may not work well, the sections and cards animate in slowly as they appear instead.
+- On small screens, where scroll-driven animation may not work well, the feature sections stack instead (see Small-Screen Alternatives).
 

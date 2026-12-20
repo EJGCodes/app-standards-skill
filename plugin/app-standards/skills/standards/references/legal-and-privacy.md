@@ -11,7 +11,7 @@ Read this before building legal pages, cookie consent, deletion, or analytics. E
 At the start of the project, ask the builder whether they want to provide these details, so they don't have to fill them in manually later:
 - Legal business name, address, and contact email.
 - Countries or regions where the site operates or has users.
-- Third-party services that receive user data (payments, analytics, email, error monitoring, and similar).
+- Third-party services that receive user data (payments, analytics, email, error monitoring, rate limiting, and similar).
 - Data retention periods.
 - **[Payments]** Refund window, cancellation terms, and dispute process.
 
@@ -50,7 +50,15 @@ If the builder does not answer, build with labeled placeholder fields and ask ag
 - When the site needs only simple page counts, privacy-friendly analytics that need no consent (such as Plausible or Fathom) are fine instead.
 - List the analytics service in the privacy policy.
 - Use Google Analytics only when the user asks for it, and only behind the cookie consent categories.
-- Sentry is optional for error monitoring. When used, configure it to strip personal data and list it in the privacy policy.
+- Sentry handles error monitoring by default. Configure it to strip personal data, set no cookies, and keep Session Replay off (PostHog handles replays). Set up this way, it counts as essential and loads before consent. List it in the privacy policy.
 
 ## Data Collection
 Collect only what a feature requires.
+
+## Collection Notices
+Wherever a form or feature collects personal data, show a short notice at that point:
+- **Where:** sign-up, newsletter and waitlist forms, contact and checkout forms, uploads, and AI features that keep what users send. Account settings that only change existing data don't need one.
+- **How it looks:** one line of small text directly under the submit button, in the normal text color (not faded below the contrast rules), saying what is collected and why, with a link to the privacy policy. For example: "We'll use your email only to send launch updates. See our Privacy Policy."
+- **Sign-up:** use the standard wording, "By creating an account, you agree to our Terms and Privacy Policy," with both linked.
+- **Marketing:** consent to marketing email is a separate, unchecked checkbox, never part of the notice or the sign-up wording (see `email.md`).
+- Links in the notice open in a new tab, following the link rules in `web-developer-checklist.md`.

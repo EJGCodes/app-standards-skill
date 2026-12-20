@@ -5,7 +5,7 @@ Read this before sending any email or text message: account emails, receipts, no
 ## Unsubscribing and Preferences
 - **[Messaging]** Every email and text includes an unsubscribe link. Unsubscribing takes one click, requires no login, and is honored immediately.
 - **[Messaging]** When more than one message type is sent, provide a preferences page where users choose which types they still want, alongside an option to unsubscribe from all.
-- Required transactional messages (receipts, password resets, verification, security alerts, trial reminders, renewal notices, and price change notices) are not part of unsubscribe options.
+- Required transactional messages (receipts, password resets, verification, security alerts, and every billing email in the Emails and Notifications table in `trials-and-subscriptions.md`) are not part of unsubscribe options.
 
 ## Email Deliverability
 **[Accounts] [Messaging]** Configure a production email system that reliably delivers password resets, email confirmations, sign-in links, and security alerts:

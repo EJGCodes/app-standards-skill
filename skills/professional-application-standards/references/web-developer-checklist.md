@@ -152,6 +152,17 @@ Every page scores 90 or more in Performance, Accessibility, and Best Practices, 
 
 The SEO score target applies only to indexable public pages. Performance, Accessibility, and Best Practices apply everywhere.
 
+## Third-Party Embeds
+Videos, maps, social posts, booking widgets, chat widgets, and other embedded services:
+- **Click to load:** show a static preview (a thumbnail with a play button, or a still map image) and load the real embed only when the user clicks. Use YouTube's privacy-enhanced domain (`youtube-nocookie.com`).
+- **Space:** reserve the embed's exact space with `aspect-ratio` or set dimensions, so nothing shifts when it loads.
+- **Iframes:** every iframe has a `title`, `loading="lazy"`, a `sandbox` that allows only what the embed needs, and its domain listed in the CSP `frame-src`.
+- **Consent:** an embed that sets cookies or tracks visitors waits for the matching cookie consent category, or for the click above, with a line saying it loads content from that service.
+- **Failure:** if an embed fails, times out, or is blocked, a plain link to the content takes its place, never an empty box or a broken frame.
+- **Chat and support widgets:** load when the user first opens them, from a button the site draws itself.
+- **Look:** match the site's theme where the provider allows it (such as a dark map style in dark mode).
+- List each embedded service that receives visitor data in the privacy policy.
+
 ## HTTP Headers
 **Caching and validation:**
 
@@ -231,6 +242,7 @@ Tasks the AI cannot complete. Add each applicable one to the delivery summary, e
 - Connect the domain and any subdomains in Vercel (or the chosen host), and create their DNS records.
 - Check the deployed headers after the first deployment.
 - Set the production environment variables in the host.
+- Create the Sentry project and the Upstash Redis database, and add their keys to the host.
 
 **Email**
 - Add the email DNS records (SPF, DKIM, DMARC) and verify the sending domain with the email provider.
@@ -242,7 +254,8 @@ Tasks the AI cannot complete. Add each applicable one to the delivery summary, e
 
 **Payments**
 - Switch payments to live mode and register the production webhook.
-- **[Trials]** Confirm trial reminder, renewal notice, and receipt emails send from the live account.
+- Set up Stripe's billing features in the live account (customer emails, Smart Retries, the Customer Portal, Stripe Tax, and Radar).
+- **[Trials]** Confirm every billing email (trial reminders, renewal notices, receipts, and the rest) sends from the live accounts.
 
 **Search and sharing**
 - Submit the sitemap in Google Search Console and Bing Webmaster Tools.
